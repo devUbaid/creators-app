@@ -19,12 +19,13 @@ export function CheckerAvatar() {
   );
 }
 
-/** The 560px auth card (Figma "Auth Card"): radius 24, 1px Border/Default, Elevation/MD. */
-export function AuthCard({ children, className }: { children: ReactNode; className?: string }) {
+/** The 560px auth card (Figma "Auth Card"): radius 24, 1px Border/Default, Elevation/MD. `narrow` = 440px (3f). */
+export function AuthCard({ children, className, narrow }: { children: ReactNode; className?: string; narrow?: boolean }) {
   return (
     <div
       className={cn(
-        "mx-auto w-full max-w-[560px] overflow-hidden rounded-2xl border border-border-default bg-surface-raised shadow-elevation-md",
+        "mx-auto w-full overflow-hidden rounded-2xl border border-border-default bg-surface-raised shadow-elevation-md",
+        narrow ? "max-w-[440px]" : "max-w-[560px]",
         className,
       )}
     >

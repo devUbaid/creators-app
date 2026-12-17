@@ -1,10 +1,17 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 
 const FOCUSABLE =
   'a[href],button:not([disabled]),textarea:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
+
+/** Open dialogs, topmost last. Only the topmost one reacts to Esc / Tab (e.g. crop modal over the profile card). */
+const openPanels: HTMLElement[] = [];
+
+/** false during SSR and hydration, true afterwards – the portal target only exists in the browser. */
+const useIsClient = () => useSyncExternalStore(() => () => {}, () => true, () => false);
 
 export interface ModalProps {
   onClose: () => void;
@@ -30,6 +37,7 @@ export function Modal({
   panelClassName,
   closeOnBackdrop = true,
 }: ModalProps) {
+  const isClient = useIsClient();
   const panelRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
   useEffect(() => {
@@ -38,22 +46,26 @@ export function Modal({
 
   // scroll lock
   useEffect(() => {
+    if (!isClient) return;
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previous;
     };
-  }, []);
+  }, [isClient]);
 
   // focus management + Esc + Tab trap
   useEffect(() => {
     const panel = panelRef.current;
+    if (!isClient || !panel) return;
     const opener = document.activeElement as HTMLElement | null;
     const focusables = () => Array.from(panel?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []);
     // Focus the dialog itself (no visible ring); the first Tab then lands on its first control.
     if (!panel?.contains(document.activeElement)) panel?.focus({ preventScroll: true });
+    if (panel) openPanels.push(panel);
 
     function onKeyDown(event: KeyboardEvent) {
+      if (openPanels[openPanels.length - 1] !== panel) return;
       if (event.key === "Escape") {
         event.stopPropagation();
         onCloseRef.current();
@@ -78,12 +90,15 @@ export function Modal({
     }
     document.addEventListener("keydown", onKeyDown);
     return () => {
+      const index = panel ? openPanels.indexOf(panel) : -1;
+      if (index >= 0) openPanels.splice(index, 1);
       document.removeEventListener("keydown", onKeyDown);
       opener?.focus?.({ preventScroll: true });
     };
-  }, []);
+  }, [isClient]);
 
-  return (
+  if (!isClient) return null;
+  return createPortal(
     <div
       className={cn("fixed inset-0 z-50 flex animate-fade-in overflow-y-auto p-4 transition-[background-color,backdrop-filter] duration-200", backdropClassName)}
       onMouseDown={(event) => {
@@ -100,6 +115,7 @@ export function Modal({
       >
         {children}
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

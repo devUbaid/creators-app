@@ -8,6 +8,7 @@ import { AuthCard } from "./AuthShell";
 import { PasswordStep } from "./PasswordStep";
 import { InboxStep, ResetStep } from "./ResetSteps";
 import { OtpStep } from "./OtpStep";
+import { ProfileStep } from "./ProfileStep";
 import { SignInStep } from "./SignInStep";
 import { SignupStep } from "./SignupStep";
 
@@ -48,6 +49,8 @@ function renderStep(step: AuthStep, titleId: string) {
       return <InboxStep titleId={titleId} />;
     case "otp":
       return <OtpStep titleId={titleId} />;
+    case "profile":
+      return <ProfileStep titleId={titleId} />;
     case "signup":
       return <SignupStep titleId={titleId} />;
     default:

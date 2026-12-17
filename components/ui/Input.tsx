@@ -7,10 +7,12 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   /** Element rendered inside the field on the right (e.g. the password eye toggle). */
   trailing?: ReactNode;
   wrapperClassName?: string;
+  /** "profile" = the roomier 3f fields (16px side padding, 16.5px text). */
+  fieldStyle?: "default" | "profile";
 }
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
-  { invalid, trailing, className, wrapperClassName, ...props },
+  { invalid, trailing, className, wrapperClassName, fieldStyle = "default", ...props },
   ref,
 ) {
   return (
@@ -19,7 +21,8 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         ref={ref}
         aria-invalid={invalid || undefined}
         className={cn(
-          "block h-14 w-full rounded-md border bg-surface-raised px-3.5 text-body text-text-primary outline-none transition-colors duration-150",
+          "block h-14 w-full rounded-md border bg-surface-raised text-text-primary outline-none transition-colors duration-150",
+          fieldStyle === "profile" ? "px-[15px] text-input" : "px-3.5 text-body",
           "placeholder:text-text-placeholder focus-visible:outline-none",
           invalid ? "border-border-error" : "border-border-default focus:border-text-secondary",
           trailing ? "pr-12" : null,

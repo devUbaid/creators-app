@@ -86,3 +86,90 @@ export function EyeIcon({ size = 22, ...props }: IconProps) {
   );
 }
 
+
+/** Empty-avatar silhouette (head + shoulders), 3f. Drawn in a 40×40 box with a 3px stroke. */
+export function UserIcon({ size = 40, ...props }: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={3}
+      strokeLinejoin="round"
+      {...base(size, props)}
+    >
+      <circle cx="20" cy="10.5" r="7.5" />
+      <path d="M6.5 36.5V31c0-5.5 6-8.5 13.5-8.5S33.5 25.5 33.5 31v5.5Z" />
+    </svg>
+  );
+}
+
+export function PlusIcon({ size = 8, ...props }: IconProps) {
+  return (
+    <svg viewBox="0 0 8 8" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" {...base(size, props)}>
+      <path d="M4 .8v6.4M.8 4h6.4" />
+    </svg>
+  );
+}
+
+/** Picture glyph used at both ends of the crop zoom slider. */
+export function ImageIcon({ size = 16, ...props }: IconProps) {
+  return (
+    <svg {...stroke(size, props)}>
+      <rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.75" />
+      <circle cx="5.5" cy="6.25" r="1" />
+      <path d="m2 12 3.75-3.5 2.5 2.25 2-1.75L14 11.5" />
+    </svg>
+  );
+}
+
+export function CardIcon({ size = 16, ...props }: IconProps) {
+  return (
+    <svg {...stroke(size, props)}>
+      <rect x="1.75" y="3" width="12.5" height="10" rx="1.75" />
+      <path d="M1.75 6.5h12.5M4.5 10.25h2.25" />
+    </svg>
+  );
+}
+
+export function LinkIcon({ size = 16, ...props }: IconProps) {
+  return (
+    <svg {...stroke(size, props)}>
+      <path d="M6.75 9.25a2.75 2.75 0 0 0 3.9 0l2.1-2.1a2.75 2.75 0 0 0-3.9-3.9l-.6.6" />
+      <path d="M9.25 6.75a2.75 2.75 0 0 0-3.9 0l-2.1 2.1a2.75 2.75 0 0 0 3.9 3.9l.6-.6" />
+    </svg>
+  );
+}
+
+export function PinIcon({ size = 8, ...props }: IconProps) {
+  return (
+    <svg {...stroke(size, props)} strokeWidth={1.4}>
+      <path d="m9.5 1.75 4.75 4.75-1.5.75-2 2 .25 2.5-1 1L6.25 9.75 2.5 13.5M6.25 9.75l-1.5-1.5 1-1 2.5.25 2-2 .75-1.5Z" />
+    </svg>
+  );
+}
+
+export function VerifiedIcon({ size = 9, ...props }: IconProps) {
+  return (
+    <svg {...stroke(size, props)} strokeWidth={1.3}>
+      <path d="M8 1.5 9.6 2.7l2 .1.7 1.9 1.4 1.3-.5 1.9.5 1.9-1.4 1.3-.7 1.9-2 .1L8 14.5l-1.6-1.2-2-.1-.7-1.9-1.4-1.3.5-1.9-.5-1.9 1.4-1.3.7-1.9 2-.1L8 1.5Z" />
+      <path d="m5.6 8.1 1.7 1.7 3.1-3.3" />
+    </svg>
+  );
+}
+
+export function SendIcon({ size = 8, ...props }: IconProps) {
+  return (
+    <svg {...stroke(size, props)} strokeWidth={1.3}>
+      <path d="M14 2 7 9M14 2l-4.5 12-2.5-5-5-2.5L14 2Z" />
+    </svg>
+  );
+}
+
+export function ChevronDownIcon({ size = 8, ...props }: IconProps) {
+  return (
+    <svg {...stroke(size, props)} strokeWidth={1.6}>
+      <path d="m4 6 4 4 4-4" />
+    </svg>
+  );
+}

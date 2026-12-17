@@ -36,6 +36,7 @@
   --color-text-inverse-muted: #c8c7d0; /* Text/Inverse Muted (sampled) */
   --color-text-inverse-subtle: #a1a0a9; /* Text/Inverse Subtle (sampled) */
   --color-text-error: #db332e; /* Text/Error – auth validation (sampled) */
+  --color-text-error-strong: #9c2226; /* Text/Error Strong – upload error under the avatar (sampled) */
   --color-text-danger: #be2828; /* Text/Danger – "Live" pill (sampled) */
   --color-text-success: #339933; /* Text/Success – "+12 from last week" (sampled) */
   --color-text-success-strong: #2e9260; /* Text/Success Strong – "Starts in 8 min" (sampled) */
@@ -212,6 +213,42 @@
   --text-field-error: 12px;
   --text-field-error--line-height: 16px;
   --text-field-error--font-weight: 600;
+  /* Typography/Subtitle – supporting line under the 3f / crop titles (width-fitted: 14.5/400) */
+  --text-subtitle: 14.5px;
+  --text-subtitle--line-height: 20px;
+  --text-subtitle--font-weight: 400;
+  /* Typography/Title Medium – crop-photo modal title (width-fitted: 22/700) */
+  --text-title-md: 22px;
+  --text-title-md--line-height: 28px;
+  --text-title-md--font-weight: 700;
+  /* Typography/Modal Subtitle – 2-line hint under the crop title (width-fitted: 13.5/16/400) */
+  --text-modal-sub: 13.5px;
+  --text-modal-sub--line-height: 16px;
+  --text-modal-sub--font-weight: 400;
+  /* Typography/Input – text in the 3f profile fields (width-fitted: 16.5/400) */
+  --text-input: 16.5px;
+  --text-input--line-height: 24px;
+  --text-input--font-weight: 400;
+  /* Typography/Button Roomy – primary buttons on the 3f profile + crop screens (width-fitted: 17/400) */
+  --text-button-roomy: 17px;
+  --text-button-roomy--line-height: 24px;
+  --text-button-roomy--font-weight: 400;
+  /* Typography/Link Small – "Replace Photo" (width-fitted: 13.5/500) */
+  --text-link-sm: 13.5px;
+  --text-link-sm--line-height: 20px;
+  --text-link-sm--font-weight: 500;
+  /* Typography/Lead – supporting line under the 3g page title (width-fitted: 15.5/400) */
+  --text-lead: 15.56px;
+  --text-lead--line-height: 20px;
+  --text-lead--font-weight: 400;
+  /* Typography/Picker Copy – 3g panel description (width-fitted: 13.5/20/400) */
+  --text-picker-copy: 13.5px;
+  --text-picker-copy--line-height: 20px;
+  --text-picker-copy--font-weight: 400;
+  /* Typography/Heading Medium – "Make it yours" (width-fitted: 20/28/700) */
+  --text-heading-md: 20px;
+  --text-heading-md--line-height: 28px;
+  --text-heading-md--font-weight: 700;
   /* Typography/Small – "Didn't get a code? Resend in 00:30" (width-fitted: 12/400) */
   --text-small: 12px;
   --text-small--line-height: 16px;
@@ -270,4 +307,42 @@
     outline: 2px solid var(--color-border-focus);
     outline-offset: 2px;
   }
+}
+
+/* Crop-photo zoom slider: 4px track (#e2e0e6), 18px #d9d9d9 thumb – sampled from the 3f crop frame. */
+.zoom-slider {
+  appearance: none;
+  height: 18px;
+  background: transparent;
+  cursor: pointer;
+}
+.zoom-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--color-border-default);
+}
+.zoom-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--color-border-default);
+}
+.zoom-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -7px;
+  border-radius: 9999px;
+  background: #d9d9d9;
+  border: 0;
+}
+.zoom-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #d9d9d9;
+  border: 0;
+}
+.zoom-slider:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }

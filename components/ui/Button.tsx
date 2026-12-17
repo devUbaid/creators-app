@@ -1,8 +1,8 @@
 import { forwardRef, type ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
-export type ButtonVariant = "primary" | "accent" | "danger" | "outline" | "social" | "ghost";
-export type ButtonSize = "lg" | "social" | "md" | "sm";
+export type ButtonVariant = "primary" | "accent" | "muted" | "danger" | "outline" | "social" | "ghost";
+export type ButtonSize = "lg" | "roomy" | "social" | "md" | "sm";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -15,6 +15,8 @@ const variants: Record<ButtonVariant, string> = {
     "bg-button-primary text-text-inverse hover:bg-button-primary-hover disabled:bg-button-disabled disabled:text-text-disabled",
   accent:
     "bg-button-accent text-text-inverse hover:bg-button-accent-hover disabled:bg-button-disabled disabled:text-text-disabled",
+  // Dark-grey "blocked" look (3f after a missing-photo error).
+  muted: "bg-button-disabled-dark text-text-inverse disabled:cursor-not-allowed",
   danger: "bg-button-danger text-text-inverse hover:opacity-90 disabled:bg-button-disabled disabled:text-text-disabled",
   outline:
     "border border-border-default bg-surface-raised text-text-strong hover:bg-surface-hover disabled:text-text-disabled",
@@ -25,6 +27,7 @@ const variants: Record<ButtonVariant, string> = {
 
 const sizes: Record<ButtonSize, string> = {
   lg: "h-12 rounded-md px-4 pt-0.5 text-button-lg",
+  roomy: "h-12 rounded-md px-4 text-button-roomy",
   social: "h-[42px] rounded-md px-4 text-button-lg",
   md: "h-10 rounded-md px-4 text-button-md",
   sm: "h-8 rounded-md px-3 text-button-sm",
