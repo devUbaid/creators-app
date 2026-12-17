@@ -71,6 +71,7 @@
   --color-border-error-soft: #e5484d; /* Border/Error Soft – avatar ring (sampled) */
   --color-border-warning: #ebd1b0; /* Border/Warning (sampled) */
   --color-border-focus: #592eff; /* Border/Focus – keyboard focus ring */
+  --color-border-sidebar: #c0bebc; /* Border/Sidebar – 1px right edge of the sidebar (sampled) */
 
   /* Button/* */
   --color-button-primary: #18171d; /* Button/Primary – near-black (sampled) */
@@ -275,6 +276,27 @@
   --text-overline--line-height: 16px;
   --text-overline--font-weight: 500;
   --text-overline--letter-spacing: 0.05em;
+  /* Typography/Page Title – "Bookings" (width-fitted: 28/38/600) */
+  --text-page-title: 28px;
+  --text-page-title--line-height: 38px;
+  --text-page-title--font-weight: 600;
+  /* Typography/Eyebrow Wide – hero eyebrow + "GET STARTED" card header (12/500, tracking .15em) */
+  --text-eyebrow-wide: 12px;
+  --text-eyebrow-wide--line-height: 16px;
+  --text-eyebrow-wide--font-weight: 500;
+  --text-eyebrow-wide--letter-spacing: 0.17em;
+  /* Typography/Chip – "Optional" tag (11.5/500) */
+  --text-chip: 11.5px;
+  --text-chip--line-height: 16px;
+  --text-chip--font-weight: 500;
+  /* Typography/Nav – sidebar items (16/400) */
+  --text-nav: 16px;
+  --text-nav--line-height: 24px;
+  --text-nav--font-weight: 400;
+  /* Typography/Hero – C0 hero headline (38/46/600) */
+  --text-hero: 38px;
+  --text-hero--line-height: 46px;
+  --text-hero--font-weight: 600;
 }
 
 @keyframes modal-in {

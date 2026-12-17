@@ -1,0 +1,172 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import { ChevronRight, ChevronsUpDown, LogOut } from "lucide-react";
+import { cn } from "@/lib/cn";
+import { useSession } from "@/store/sessionStore";
+import { Avatar } from "./Avatar";
+import { NAV_GROUPS } from "./nav";
+
+interface SidebarProps {
+  /** Called after navigating, so the mobile drawer can close. */
+  onNavigate?: () => void;
+}
+
+function isActive(pathname: string, href: string) {
+  if (href === "/dashboard") return pathname === "/dashboard";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+
+export function Sidebar({ onNavigate }: SidebarProps) {
+  const pathname = usePathname();
+  return (
+    <div className="flex h-full w-full flex-col bg-surface-sidebar pb-[25px] pl-[21px] pr-5 pt-[25px]">
+      <Link
+        href="/dashboard"
+        onClick={onNavigate}
+        className="flex items-center gap-2 rounded-sm text-button-lg text-text-strong"
+      >
+        <span aria-hidden="true" className="size-6 rounded-sm bg-surface-inverse" />
+        Creators.app
+      </Link>
+
+      <nav aria-label="Main" className="mt-[23px] flex-1 overflow-y-auto">
+        <WebsiteCard onNavigate={onNavigate} />
+        {NAV_GROUPS.map((group, index) => (
+          <div key={group.label} className={index === 0 ? "mt-[23px]" : "mt-[22px]"}>
+            <p className="h-4 pl-2.5 text-overline uppercase text-text-placeholder">
+              {group.label}
+            </p>
+            <ul className="mt-[9px] flex flex-col gap-[2.5px]">
+              {group.items.map((item) => {
+                const active = isActive(pathname, item.href);
+                const Icon = item.icon;
+                return (
+                  <li key={item.href}>
+                    <Link
+                      href={item.href}
+                      onClick={onNavigate}
+                      aria-current={active ? "page" : undefined}
+                      className={cn(
+                        "flex items-center gap-[9px] rounded-md border pl-[10px] pr-[9px] text-nav text-text-primary transition-colors",
+                        active
+                          ? "h-11 border-border-default bg-surface-raised"
+                          : "h-[42px] border-transparent hover:bg-surface-hover",
+                      )}
+                    >
+                      <Icon aria-hidden="true" size={16} strokeWidth={1.25} className="shrink-0" />
+                      <span className="flex-1 truncate">{item.label}</span>
+                      {item.badge ? (
+                        <span className="flex size-[18px] items-center justify-center rounded-full bg-surface-badge text-micro-medium text-text-inverse">
+                          <span className="sr-only">{item.badge} new</span>
+                          <span aria-hidden="true">{item.badge}</span>
+                        </span>
+                      ) : null}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ))}
+      </nav>
+
+      <UserCard />
+    </div>
+  );
+}
+
+function WebsiteCard({ onNavigate }: { onNavigate?: () => void }) {
+  const user = useSession((state) => state.user);
+  return (
+    <div>
+      <p className="h-4 text-overline uppercase text-text-placeholder">
+        Your website
+      </p>
+      <Link
+        href="/onboarding/website"
+        onClick={onNavigate}
+        className="mt-[15px] flex h-14 items-center gap-[10px] rounded-md border border-border-default bg-surface-raised px-[11px] transition-colors hover:bg-surface-hover"
+      >
+        <Avatar firstName={user?.firstName ?? ""} lastName={user?.lastName ?? ""} src={user?.avatarUrl} />
+        <span className="min-w-0 flex-1 truncate text-link-sm font-normal text-text-primary">
+          creators.app/{user?.username}
+        </span>
+        <ChevronRight aria-hidden="true" size={16} strokeWidth={1.25} className="shrink-0 text-text-secondary" />
+      </Link>
+    </div>
+  );
+}
+
+function UserCard() {
+  const user = useSession((state) => state.user);
+  const signOut = useSession((state) => state.signOut);
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const menuId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointer = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("mousedown", onPointer);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onPointer);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  if (!user) return null;
+
+  return (
+    <div ref={rootRef} className="relative mt-4">
+      {open ? (
+        <div
+          id={menuId}
+          role="menu"
+          className="absolute inset-x-0 bottom-[calc(100%+6px)] animate-fade-in rounded-md border border-border-default bg-surface-raised p-1 shadow-elevation-md"
+        >
+          <button
+            type="button"
+            role="menuitem"
+            onClick={() => {
+              signOut();
+              router.replace("/");
+            }}
+            className="flex h-9 w-full items-center gap-2 rounded-sm px-2.5 text-body-sm text-text-primary hover:bg-surface-hover"
+          >
+            <LogOut aria-hidden="true" size={16} strokeWidth={1.25} />
+            Sign out
+          </button>
+        </div>
+      ) : null}
+      <button
+        type="button"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={open ? menuId : undefined}
+        onClick={() => setOpen((value) => !value)}
+        className="flex h-[63px] w-full items-center gap-3 rounded-md border border-border-default bg-surface-raised px-[10px] text-left transition-colors hover:bg-surface-hover"
+      >
+        <Avatar firstName={user.firstName} lastName={user.lastName} src={user.avatarUrl} />
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-[14.5px] leading-5 text-text-primary">
+            {user.firstName} {user.lastName}
+          </span>
+          <span className="mt-1 block overflow-hidden whitespace-nowrap text-micro text-text-placeholder">
+            {user.email}
+          </span>
+        </span>
+        <ChevronsUpDown aria-hidden="true" size={14} strokeWidth={1.25} className="shrink-0 text-text-secondary" />
+      </button>
+    </div>
+  );
+}
