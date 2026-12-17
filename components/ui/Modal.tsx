@@ -23,6 +23,8 @@ export interface ModalProps {
   /** Classes for the dialog panel itself. */
   panelClassName?: string;
   closeOnBackdrop?: boolean;
+  /** "center" (default) floats the panel in the middle; "right" docks it to the right edge as a full-height drawer. */
+  placement?: "center" | "right";
 }
 
 /**
@@ -36,6 +38,7 @@ export function Modal({
   backdropClassName,
   panelClassName,
   closeOnBackdrop = true,
+  placement = "center",
 }: ModalProps) {
   const isClient = useIsClient();
   const panelRef = useRef<HTMLDivElement>(null);
@@ -93,14 +96,20 @@ export function Modal({
       const index = panel ? openPanels.indexOf(panel) : -1;
       if (index >= 0) openPanels.splice(index, 1);
       document.removeEventListener("keydown", onKeyDown);
-      opener?.focus?.({ preventScroll: true });
+      // Give focus back to the trigger, unless another dialog already took it (drawer -> decline modal hand-over).
+      const active = document.activeElement;
+      if (!active || active === document.body || panel.contains(active)) opener?.focus?.({ preventScroll: true });
     };
   }, [isClient]);
 
   if (!isClient) return null;
   return createPortal(
     <div
-      className={cn("fixed inset-0 z-50 flex animate-fade-in overflow-y-auto p-4 transition-[background-color,backdrop-filter] duration-200", backdropClassName)}
+      className={cn(
+        "fixed inset-0 z-50 flex animate-fade-in overflow-y-auto transition-[background-color,backdrop-filter] duration-200",
+        placement === "center" ? "p-4" : "justify-end",
+        backdropClassName,
+      )}
       onMouseDown={(event) => {
         if (closeOnBackdrop && event.target === event.currentTarget) onClose();
       }}
@@ -111,7 +120,11 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={labelledBy}
         tabIndex={-1}
-        className={cn("m-auto w-full animate-modal-in outline-none", panelClassName)}
+        className={cn(
+          "w-full outline-none",
+          placement === "center" ? "m-auto animate-modal-in" : "ml-auto min-h-full animate-drawer-in",
+          panelClassName,
+        )}
       >
         {children}
       </div>

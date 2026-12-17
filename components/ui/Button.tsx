@@ -2,7 +2,7 @@ import { forwardRef, type ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
 export type ButtonVariant = "primary" | "accent" | "muted" | "danger" | "outline" | "social" | "ghost" | "light";
-export type ButtonSize = "lg" | "roomy" | "social" | "md" | "sm" | "cta" | "hero";
+export type ButtonSize = "lg" | "roomy" | "social" | "md" | "sm" | "cta" | "hero" | "action";
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: ButtonVariant;
@@ -33,6 +33,7 @@ const sizes: Record<ButtonSize, string> = {
   social: "h-[42px] rounded-md px-4 text-button-lg",
   md: "h-10 rounded-md px-4 text-button-md",
   sm: "h-8 rounded-md px-3 text-button-sm",
+  action: "h-[34px] rounded-md px-4 text-button-sm",
   cta: "h-[34px] rounded-md px-3.5 text-button-sm",
   hero: "h-12 rounded-md px-[23px] text-card-title",
 };

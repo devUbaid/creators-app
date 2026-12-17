@@ -1,0 +1,149 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { CalendarDays, ChevronRight } from "lucide-react";
+import { PageContainer } from "@/components/layout/PageContainer";
+import { formatInr, parseLocal } from "@/lib/time";
+import { useCalls } from "@/store/callsStore";
+import { useClock } from "@/store/clockStore";
+import { useToast } from "@/store/toastStore";
+import type { BookingRequest, UpcomingCall } from "@/types/bookings";
+import { CallDrawer } from "./CallDrawer";
+import { DeclineModal } from "./DeclineModal";
+import { AiAgentCard, NextCallCard } from "./NextCallCard";
+import { RequestCard } from "./RequestCard";
+import { RequestDrawer } from "./RequestDrawer";
+import { SectionHeading } from "./parts";
+import { SEED_REQUESTS } from "./seed";
+import { StatCards } from "./StatCards";
+import { SummaryCards } from "./SummaryCards";
+import { UpcomingList } from "./UpcomingList";
+
+/** C1 (and its C23 / C36 / C32 states): requests that need an answer, upcoming calls and the next-call card. */
+export function BookingsLanding() {
+  const requests = useCalls((state) => state.requests);
+  const upcoming = useCalls((state) => state.upcoming);
+  const acceptRequest = useCalls((state) => state.accept);
+  const declineRequest = useCalls((state) => state.decline);
+  const undo = useCalls((state) => state.undo);
+  const now = useClock((state) => state.now);
+  const showToast = useToast((state) => state.show);
+
+  const [viewingId, setViewingId] = useState<string | null>(null);
+  const [decliningId, setDecliningId] = useState<string | null>(null);
+  const [callDetails, setCallDetails] = useState<UpcomingCall | null>(null);
+
+  const viewing = requests.find((request) => request.id === viewingId) ?? null;
+  const declining = requests.find((request) => request.id === decliningId) ?? null;
+  const nextCall = upcoming.find((call) => parseLocal(call.start) > now) ?? null;
+  // The summary tiles from the after-decline frame show up once a request has been answered.
+  const showSummary = requests.length < SEED_REQUESTS.length;
+
+  function accept(request: BookingRequest) {
+    acceptRequest(request.id);
+    setViewingId(null);
+    showToast(`Request accepted · ${request.name.split(" ")[0]}’s call is booked`, { label: "Undo", onClick: undo });
+  }
+
+  function confirmDecline(request: BookingRequest) {
+    declineRequest(request.id);
+    setDecliningId(null);
+    setViewingId(null);
+    showToast(`Request declined · ${request.name.split(" ")[0]} is refunded ${formatInr(request.price)}`, {
+      label: "Undo",
+      onClick: undo,
+    });
+  }
+
+  return (
+    <PageContainer
+      title="Bookings"
+      subtitle="Manage 1:1 call requests from fans and brands, and your upcoming calls."
+      actions={
+        <Link
+          href="/dashboard/bookings/availability"
+          className="flex h-[41px] items-center gap-[9px] rounded-md border border-border-default bg-surface-raised px-[18px] text-button-md text-text-strong transition-colors hover:bg-surface-hover"
+        >
+          <CalendarDays aria-hidden="true" size={15} strokeWidth={1.25} />
+          Manage availability &amp; Pricing
+        </Link>
+      }
+    >
+      <div className="mt-[31px]">
+        <StatCards />
+        <hr className="mt-[23px] border-border-subtle lg:mr-[7px]" />
+      </div>
+
+      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+        <div className="min-w-0">
+          <div className="-mt-px -mr-0.5 flex justify-end">
+            <Link
+              href="/dashboard/bookings/past"
+              className="flex h-5 items-center gap-1 rounded-sm text-body-sm-medium text-text-primary"
+            >
+              Past calls
+              <ChevronRight aria-hidden="true" size={14} strokeWidth={1.5} />
+            </Link>
+          </div>
+
+          <div className="mt-[22px] flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+            <SectionHeading count={requests.length}>Needs your response</SectionHeading>
+            <p className="text-small text-text-muted">Unanswered requests expire after 48h, or 2h before the call</p>
+          </div>
+          <div className="mt-[11px] flex flex-col gap-3">
+            {requests.length === 0 ? (
+              <p className="rounded-lg border border-border-default px-5 py-8 text-center text-body-sm text-text-secondary">
+                You’re all caught up. New requests show up here.
+              </p>
+            ) : (
+              requests.map((request) => (
+                <RequestCard
+                  key={request.id}
+                  request={request}
+                  focused={viewingId === request.id}
+                  onView={() => setViewingId(request.id)}
+                  onAccept={() => accept(request)}
+                  onDecline={() => setDecliningId(request.id)}
+                />
+              ))
+            )}
+          </div>
+
+          <div className="mt-6">
+            <SectionHeading count={upcoming.length}>Upcoming</SectionHeading>
+            <div className="mt-[11px]">
+              <UpcomingList calls={upcoming} onDetails={setCallDetails} />
+            </div>
+          </div>
+        </div>
+
+        <aside aria-label="Summary" className="order-first flex min-w-0 flex-col gap-4 lg:order-none">
+          {showSummary ? (
+            <SummaryCards
+              fanRequests={requests.length}
+              upcomingCount={upcoming.length}
+              nextStart={nextCall?.start}
+              now={now}
+            />
+          ) : null}
+          {nextCall ? <NextCallCard call={nextCall} /> : null}
+          <AiAgentCard />
+        </aside>
+      </div>
+
+      {viewing && !declining ? (
+        <RequestDrawer
+          request={viewing}
+          onClose={() => setViewingId(null)}
+          onDecline={() => setDecliningId(viewing.id)}
+          onAccept={() => accept(viewing)}
+        />
+      ) : null}
+      {declining ? (
+        <DeclineModal request={declining} onCancel={() => setDecliningId(null)} onConfirm={() => confirmDecline(declining)} />
+      ) : null}
+      {callDetails ? <CallDrawer call={callDetails} onClose={() => setCallDetails(null)} /> : null}
+    </PageContainer>
+  );
+}

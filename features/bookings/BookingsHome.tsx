@@ -3,6 +3,7 @@
 import { PageContainer } from "@/components/layout/PageContainer";
 import { useBookings } from "@/store/bookingsStore";
 import { BookingsIntro } from "./BookingsIntro";
+import { BookingsLanding } from "./BookingsLanding";
 
 /** /dashboard/bookings: the C0 first-time intro until bookings setup has started, then the C1 landing. */
 export function BookingsHome() {
@@ -17,12 +18,5 @@ export function BookingsHome() {
     );
   }
 
-  return (
-    <PageContainer
-      title="Bookings"
-      subtitle="Manage 1:1 call requests from fans and brands, and your upcoming calls."
-    >
-      <p className="mt-8 text-body-sm text-text-secondary">Calls landing (C1) is built in the next batch.</p>
-    </PageContainer>
-  );
+  return <BookingsLanding />;
 }

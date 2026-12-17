@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { useRequireAuth } from "@/features/auth/useRequireAuth";
+import { ToastHost } from "@/components/ui/ToastHost";
 import { Sidebar } from "./Sidebar";
 
 /** Signed-in layout: fixed 266px sidebar on desktop, top bar + slide-in drawer below 1024px. */
@@ -111,6 +112,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <main id="main" className="min-w-0">
         {children}
       </main>
+      <ToastHost />
     </div>
   );
 }
