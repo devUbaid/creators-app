@@ -1,0 +1,265 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens — Creators.app
+   Source of truth: Figma file "Assignment" (Inspect) + the exported PNGs.
+   Names follow the Figma style/variable names:  Group/Name  →  --<kind>-<group>-<name>
+   Colours marked (sampled) were read from the PNG pixels; everything else was
+   confirmed in Figma Inspect.
+   ========================================================================== */
+
+:root {
+  /* Typography/Font family — the ONLY place the family is declared */
+  --font-family: var(--font-geist), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@theme {
+  /* ---------------------------------------------------------------- Font */
+  --font-sans: var(--font-family);
+
+  /* --------------------------------------------------------------- Colour */
+  --color-*: initial; /* drop Tailwind's default palette: only Figma colours exist */
+  --color-white: #ffffff;
+  --color-black: #000000;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  /* Text/* */
+  --color-text-primary: #353241; /* Text/Primary – headings, input text */
+  --color-text-secondary: #5f5f69; /* Text/Secondary – body copy, labels */
+  --color-text-tertiary: #73737c; /* Text/Tertiary – captions, helper (sampled) */
+  --color-text-placeholder: #6c6c77; /* Text/Placeholder – input placeholder (sampled) */
+  --color-text-muted: #8a8a96; /* Text/Muted – "Copy" links, quiet meta (sampled) */
+  --color-text-disabled: #a6a6ad; /* Text/Disabled – disabled button label (sampled) */
+  --color-text-strong: #18171d; /* Text/Strong – dashboard titles, names (sampled) */
+  --color-text-inverse: #ffffff; /* Text/Inverse – on dark surfaces */
+  --color-text-inverse-muted: #c8c7d0; /* Text/Inverse Muted (sampled) */
+  --color-text-inverse-subtle: #a1a0a9; /* Text/Inverse Subtle (sampled) */
+  --color-text-error: #db332e; /* Text/Error – auth validation (sampled) */
+  --color-text-danger: #be2828; /* Text/Danger – "Live" pill (sampled) */
+  --color-text-success: #339933; /* Text/Success – "+12 from last week" (sampled) */
+  --color-text-success-strong: #2e9260; /* Text/Success Strong – "Starts in 8 min" (sampled) */
+  --color-text-warning: #b06810; /* Text/Warning – "Respond in 22h", warning box (sampled) */
+  --color-text-accent: #592eff; /* Text/Accent – links on the website preview (sampled) */
+
+  /* Surface/* */
+  --color-surface-raised: #ffffff; /* Surface/Raised – cards, modals, inputs */
+  --color-surface-page: #fafafa; /* Surface/Page – lo-fi landing background (sampled) */
+  --color-surface-sidebar: #f5f6f9; /* Surface/Sidebar – sidebar + info notes (sampled) */
+  --color-surface-muted: #f1f0ec; /* Surface/Muted – email chip, option rows (sampled) */
+  --color-surface-subtle: #fafaf8; /* Surface/Subtle – social buttons (sampled) */
+  --color-surface-hover: #f3f2f0; /* Surface/Hover – dropdown / chip hover (sampled) */
+  --color-surface-chip: #f2f2f5; /* Surface/Chip – suggestion chips (sampled) */
+  --color-surface-stat: #f5f5f5; /* Surface/Stat – stat-card inner panel (sampled) */
+  --color-surface-skeleton: #d8d5cf; /* Surface/Skeleton – loading bars (sampled) */
+  --color-surface-placeholder: #d9d9d9; /* Surface/Placeholder – lo-fi image + avatar (sampled) */
+  --color-surface-inverse: #18171d; /* Surface/Inverse – dark hero + next-call card (sampled) */
+  --color-surface-inverse-raised: #2e2d34; /* Surface/Inverse Raised – button on dark card (sampled) */
+  --color-surface-success: #1a9e58; /* Surface/Success – toast (sampled) */
+  --color-surface-success-subtle: #eafaf0; /* Surface/Success Subtle – "Starts in 8 min" pill (sampled) */
+  --color-surface-danger: #d94848; /* Surface/Danger – Join now / Decline request (sampled) */
+  --color-surface-danger-subtle: #ffebeb; /* Surface/Danger Subtle – "Live" pill (sampled) */
+  --color-surface-badge: #e5484d; /* Surface/Badge – sidebar count badge (sampled) */
+  --color-surface-warning: #fff4e5; /* Surface/Warning – warning box, respond badge (sampled) */
+
+  /* Border/* */
+  --color-border-default: #e2e0e6; /* Border/Default */
+  --color-border-strong: #dddde2; /* Border/Strong (sampled) */
+  --color-border-subtle: #efedeb; /* Border/Subtle – auth card divider (sampled) */
+  --color-border-error: #db332e; /* Border/Error – input error (sampled) */
+  --color-border-error-soft: #e5484d; /* Border/Error Soft – avatar ring (sampled) */
+  --color-border-warning: #ebd1b0; /* Border/Warning (sampled) */
+  --color-border-focus: #592eff; /* Border/Focus – keyboard focus ring */
+
+  /* Button/* */
+  --color-button-primary: #18171d; /* Button/Primary – near-black (sampled) */
+  --color-button-primary-hover: #353439; /* Button/Primary Hover (sampled) */
+  --color-button-accent: #592eff; /* Button/Accent – purple (sampled) */
+  --color-button-accent-hover: #4a22e0; /* Button/Accent Hover */
+  --color-button-danger: #d94848; /* Button/Danger (sampled) */
+  --color-button-disabled: #e5e5e8; /* Button/Disabled – auth card (sampled) */
+  --color-button-disabled-dark: #8a8a94; /* Button/Disabled Dark – profile "Continue" w/ upload error (sampled) */
+  --color-button-disabled-save: #eceae7; /* Button/Disabled Save – "Save availability" (sampled) */
+
+  /* Theme swatches for the website preview (3g) */
+  --color-theme-purple: #592eff;
+  --color-theme-charcoal: #000000;
+  --color-theme-orange: #ff4d00;
+  --color-theme-red: #e9281f;
+
+  /* Overlay/* */
+  --color-overlay-auth: rgb(255 255 255 / 0.5); /* Overlay/Auth – white veil behind auth steps 2+ (sampled) */
+  --color-overlay-auth-light: rgb(255 255 255 / 0.8); /* Overlay/Auth Light – veil behind 3a email/phone (sampled) */
+  --color-overlay-dim: rgb(0 0 0 / 0.2); /* Overlay/Dim – dashboard modal + drawer */
+
+  /* --------------------------------------------------------------- Radius */
+  --radius-*: initial;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px; /* inputs, buttons */
+  --radius-lg: 12px; /* dashboard cards */
+  --radius-xl: 16px;
+  --radius-2xl: 24px; /* Auth card (Figma) */
+  --radius-full: 9999px;
+
+  /* --------------------------------------------------------------- Blur (backdrop) */
+  --blur-auth-light: 3px; /* Background blur/Auth Light – 3a */
+  --blur-auth: 14px; /* Background blur/Auth – 3b onwards */
+
+  /* --------------------------------------------------------------- Motion */
+  --animate-modal-in: modal-in 200ms ease-out;
+  --animate-fade-in: fade-in 200ms ease-out;
+
+  /* --------------------------------------------------------------- Shadow */
+  --shadow-*: initial;
+  --shadow-elevation-md: 0 4px 12px 0 rgb(0 0 0 / 0.08); /* Elevation/MD – auth card (sampled) */
+  --shadow-elevation-lg: 0 8px 32px 0 rgb(0 0 0 / 0.2); /* Elevation/LG – crop modal (sampled) */
+
+  /* ----------------------------------------------------------- Typography
+     Typography/<Name>: size / line-height / weight / letter-spacing.
+     Sizes were fitted by rendering Geist in Chrome and matching the text widths
+     and cap-heights measured on the 1440px PNGs. */
+
+  /* Typography/Display – C0 hero */
+  --text-display: 40px;
+  --text-display--line-height: 44px;
+  --text-display--font-weight: 600;
+  --text-display--letter-spacing: -1px;
+  /* Typography/Heading XL – "Here's your website" */
+  --text-heading-xl: 30px;
+  --text-heading-xl--line-height: 36px;
+  --text-heading-xl--font-weight: 700;
+  /* Typography/Heading LG – "Complete your profile" */
+  --text-heading-lg: 28px;
+  --text-heading-lg--line-height: 36px;
+  --text-heading-lg--font-weight: 700;
+  /* Typography/Title XL – C0 page title */
+  --text-title-xl: 28px;
+  --text-title-xl--line-height: 36px;
+  --text-title-xl--font-weight: 600;
+  /* Typography/Title LG – "Bookings", "Availability & pricing" */
+  --text-title-lg: 24px;
+  --text-title-lg--line-height: 32px;
+  --text-title-lg--font-weight: 600;
+  /* Typography/Subheading Large – CONFIRMED in Figma: "Welcome to Creators.app" */
+  --text-subheading-lg: 20px;
+  --text-subheading-lg--line-height: 28px;
+  --text-subheading-lg--font-weight: 600;
+  --text-subheading-lg--letter-spacing: 0;
+  /* Typography/Subheading Medium – "Enter your password", "Enter verification code" */
+  --text-subheading-md: 18px;
+  --text-subheading-md--line-height: 24px;
+  --text-subheading-md--font-weight: 500;
+  /* Typography/Modal Title – "Save changes to availability?" */
+  --text-modal-title: 18px;
+  --text-modal-title--line-height: 24px;
+  --text-modal-title--font-weight: 600;
+  /* Typography/Step Title – "Set your hours & prices" */
+  --text-step-title: 17px;
+  --text-step-title--line-height: 24px;
+  --text-step-title--font-weight: 600;
+  /* Typography/OTP – single-digit boxes */
+  --text-otp: 20px;
+  --text-otp--line-height: 28px;
+  --text-otp--font-weight: 400;
+
+  /* Typography/Body – CONFIRMED in Figma: "Please sign in or sign up below." */
+  --text-body: 16px;
+  --text-body--line-height: 24px;
+  --text-body--font-weight: 400;
+  --text-body--letter-spacing: 0;
+  /* Typography/Button LG – buttons AND 16px labels ("Email", "Use Mobile Number", social buttons) */
+  --text-button-lg: 16px;
+  --text-button-lg--line-height: 24px;
+  --text-button-lg--font-weight: 600;
+  /* Typography/Card Title – "Priya Sharma", "₹1,500", "Unavailable days" */
+  --text-card-title: 15px;
+  --text-card-title--line-height: 20px;
+  --text-card-title--font-weight: 600;
+  /* Typography/Body MD – stat label */
+  --text-body-md: 15px;
+  --text-body-md--line-height: 20px;
+  --text-body-md--font-weight: 400;
+  /* Typography/Body SM – subtitles, modal body */
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 20px;
+  --text-body-sm--font-weight: 400;
+  /* Typography/Body SM Medium – "Past calls", range labels */
+  --text-body-sm-medium: 14px;
+  --text-body-sm-medium--line-height: 20px;
+  --text-body-sm-medium--font-weight: 500;
+  /* Typography/Button MD – "Save availability", "Manage availability & Pricing" */
+  --text-button-md: 14px;
+  --text-button-md--line-height: 20px;
+  --text-button-md--font-weight: 600;
+  /* Typography/Caption – handle, card description */
+  --text-caption: 13px;
+  --text-caption--line-height: 20px;
+  --text-caption--font-weight: 400;
+  /* Typography/Caption Medium – "First Name", dates, "View details" */
+  --text-caption-medium: 13px;
+  --text-caption-medium--line-height: 20px;
+  --text-caption-medium--font-weight: 500;
+  /* Typography/Button SM – "Decline", "Accept", "Set hours & prices" */
+  --text-button-sm: 13px;
+  --text-button-sm--line-height: 16px;
+  --text-button-sm--font-weight: 600;
+  /* Typography/Helper – 12px helper + auth error text */
+  --text-helper: 12px;
+  --text-helper--line-height: 16px;
+  --text-helper--font-weight: 400;
+  /* Typography/Helper Medium – error text, "Resend", "Starts in 2h 15m" */
+  --text-helper-medium: 12px;
+  --text-helper-medium--line-height: 16px;
+  --text-helper-medium--font-weight: 500;
+  /* Typography/Micro – 11px pills, conflict line */
+  --text-micro: 11px;
+  --text-micro--line-height: 16px;
+  --text-micro--font-weight: 400;
+  /* Typography/Micro Medium – "Respond in 22h" badge */
+  --text-micro-medium: 11px;
+  --text-micro-medium--line-height: 16px;
+  --text-micro-medium--font-weight: 500;
+  /* Typography/Eyebrow – "BOOKINGS · 1:1 CALLS", "GET STARTED · …" (uppercase) */
+  --text-eyebrow: 12px;
+  --text-eyebrow--line-height: 16px;
+  --text-eyebrow--font-weight: 500;
+  --text-eyebrow--letter-spacing: 0.1em;
+  /* Typography/Overline – "NEEDS YOUR RESPONSE" (uppercase) */
+  --text-overline: 11px;
+  --text-overline--line-height: 16px;
+  --text-overline--font-weight: 500;
+  --text-overline--letter-spacing: 0.05em;
+}
+
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}
+
+@layer base {
+  html {
+    font-family: var(--font-family);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-surface-raised);
+    color: var(--color-text-primary);
+    font-size: 16px;
+    line-height: 24px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-border-focus);
+    outline-offset: 2px;
+  }
+}
