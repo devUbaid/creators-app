@@ -148,7 +148,7 @@
   --text-subheading-lg--letter-spacing: 0;
   /* Typography/Subheading Medium – "Enter your password", "Enter verification code" */
   --text-subheading-md: 18px;
-  --text-subheading-md--line-height: 24px;
+  --text-subheading-md--line-height: 28px;
   --text-subheading-md--font-weight: 500;
   /* Typography/Modal Title – "Save changes to availability?" */
   --text-modal-title: 18px;
@@ -204,11 +204,19 @@
   --text-button-sm: 13px;
   --text-button-sm--line-height: 16px;
   --text-button-sm--font-weight: 600;
-  /* Typography/Helper – 12px helper + auth error text */
-  --text-helper: 12px;
+  /* Typography/Helper – helper text under fields ("Use 8+ characters…") */
+  --text-helper: 12.5px;
   --text-helper--line-height: 16px;
   --text-helper--font-weight: 400;
-  /* Typography/Helper Medium – error text, "Resend", "Starts in 2h 15m" */
+  /* Typography/Field Error – validation messages (width-fitted: 12/600) */
+  --text-field-error: 12px;
+  --text-field-error--line-height: 16px;
+  --text-field-error--font-weight: 600;
+  /* Typography/Small – "Didn't get a code? Resend in 00:30" (width-fitted: 12/400) */
+  --text-small: 12px;
+  --text-small--line-height: 16px;
+  --text-small--font-weight: 400;
+  /* Typography/Helper Medium – "Starts in 2h 15m", small meta */
   --text-helper-medium: 12px;
   --text-helper-medium--line-height: 16px;
   --text-helper-medium--font-weight: 500;

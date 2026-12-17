@@ -5,7 +5,11 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Modal } from "@/components/ui/Modal";
 import { isAuthStep, type AuthStep } from "@/types/auth";
 import { AuthCard } from "./AuthShell";
+import { PasswordStep } from "./PasswordStep";
+import { InboxStep, ResetStep } from "./ResetSteps";
+import { OtpStep } from "./OtpStep";
 import { SignInStep } from "./SignInStep";
+import { SignupStep } from "./SignupStep";
 
 /** Backdrop per step, sampled from the PNGs: 3a is a light veil + slight blur, later steps a stronger blur. */
 function backdropFor(step: AuthStep) {
@@ -26,16 +30,34 @@ export function AuthModalHost() {
 
   return (
     <Modal onClose={close} labelledBy={titleId} backdropClassName={backdropFor(raw)}>
-      {raw === "email" || raw === "phone" ? (
-        <SignInStep mode={raw} titleId={titleId} />
-      ) : (
+      {renderStep(raw, titleId)}
+    </Modal>
+  );
+}
+
+function renderStep(step: AuthStep, titleId: string) {
+  switch (step) {
+    case "email":
+    case "phone":
+      return <SignInStep mode={step} titleId={titleId} />;
+    case "password":
+      return <PasswordStep titleId={titleId} />;
+    case "reset":
+      return <ResetStep titleId={titleId} />;
+    case "inbox":
+      return <InboxStep titleId={titleId} />;
+    case "otp":
+      return <OtpStep titleId={titleId} />;
+    case "signup":
+      return <SignupStep titleId={titleId} />;
+    default:
+      return (
         <AuthCard className="p-12">
           <h2 id={titleId} className="text-subheading-lg text-text-primary">
-            Next step: {raw}
+            Next step: {step}
           </h2>
           <p className="mt-1 text-body text-text-secondary">This screen is built in the next iteration.</p>
         </AuthCard>
-      )}
-    </Modal>
-  );
+      );
+  }
 }

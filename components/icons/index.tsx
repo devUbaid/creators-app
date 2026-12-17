@@ -72,7 +72,17 @@ export function WarningIcon({ size = 14, ...props }: IconProps) {
 export function ArrowLeftIcon({ size = 16, ...props }: IconProps) {
   return (
     <svg {...stroke(size, props)}>
-      <path d="M13 8H3M7 4 3 8l4 4" />
+      <path d="M14 8H2.25M6.5 3.75 2.25 8l4.25 4.25" />
     </svg>
   );
 }
+
+export function EyeIcon({ size = 22, ...props }: IconProps) {
+  return (
+    <svg {...base(size, props)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2.25 12S5.6 5.75 12 5.75 21.75 12 21.75 12 18.4 18.25 12 18.25 2.25 12 2.25 12Z" />
+      <circle cx="12" cy="12" r="2.75" />
+    </svg>
+  );
+}
+

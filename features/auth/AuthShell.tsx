@@ -1,3 +1,4 @@
+import { ArrowLeftIcon } from "@/components/icons";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
@@ -29,5 +30,43 @@ export function AuthCard({ children, className }: { children: ReactNode; classNa
     >
       {children}
     </div>
+  );
+}
+
+/** Back arrow at the top of steps 3b–3e. */
+export function BackButton({ onClick, label = "Back" }: { onClick: () => void; label?: string }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={label}
+      className="-m-1 block rounded-sm p-1 text-text-secondary transition-colors hover:text-text-primary"
+    >
+      <ArrowLeftIcon size={16} />
+    </button>
+  );
+}
+
+/** Grey chip that repeats the email the user entered, with an "Edit" action. */
+export function EmailChip({ email, onEdit }: { email: string; onEdit: () => void }) {
+  return (
+    <div className="mt-6 flex h-14 items-center justify-between rounded-md bg-surface-muted px-4 pt-0.5">
+      <span className="min-w-0 truncate text-body text-text-primary">{email}</span>
+      <button type="button" onClick={onEdit} className="ml-3 shrink-0 rounded-sm text-button-lg text-text-strong hover:underline">
+        Edit
+      </button>
+    </div>
+  );
+}
+
+/** Heading + supporting line used by 3b, 3c and the recovery steps. */
+export function StepHeading({ id, title, description }: { id: string; title: string; description: ReactNode }) {
+  return (
+    <>
+      <h2 id={id} className="mt-6 text-subheading-md text-text-primary">
+        {title}
+      </h2>
+      <p className="mt-[5px] text-body text-text-secondary">{description}</p>
+    </>
   );
 }

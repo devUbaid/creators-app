@@ -27,7 +27,7 @@ type Mode = "email" | "phone";
 export function SignInStep({ mode, titleId }: { mode: Mode; titleId: string }) {
   return (
     <AuthCard>
-      <div className="px-12 pb-8 pt-12">
+      <div className="px-6 pb-6 pt-8 sm:px-12 sm:pb-8 sm:pt-12">
         <CheckerAvatar />
         <h2 id={titleId} className="mt-6 text-center text-subheading-lg text-text-primary">
           Welcome to Creators.app
@@ -169,7 +169,7 @@ function PhoneForm() {
 function SocialButtons() {
   // Mock: social sign-in is not wired to a provider in this demo.
   return (
-    <div className="flex flex-col gap-3 border-t border-border-subtle px-12 pb-12 pt-8">
+    <div className="flex flex-col gap-3 border-t border-border-subtle px-6 pb-8 pt-6 sm:px-12 sm:pb-12 sm:pt-8">
       <Button variant="social" size="social" className="gap-2.5" fullWidth>
         <GoogleIcon size={20} />
         Sign in with Google
