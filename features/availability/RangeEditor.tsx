@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { CheckIcon, TrashIcon, XIcon } from "@phosphor-icons/react/ssr";
 import { Select, type SelectOption } from "@/components/ui/Select";
 import { formatMinutes, isMinuteInUse, overlapsOthers, TIME_STEPS, type TimeRange } from "@/lib/availability";
@@ -11,7 +10,9 @@ interface RangeEditorProps {
   ranges: TimeRange[];
   /** Index being edited, or null when adding a new range. */
   index: number | null;
-  initial: TimeRange;
+  /** The range as picked so far (not yet applied to the day). */
+  value: TimeRange;
+  onValueChange: (range: TimeRange) => void;
   onConfirm: (range: TimeRange) => void;
   onCancel: () => void;
   onRemove?: () => void;
@@ -19,13 +20,16 @@ interface RangeEditorProps {
 
 const LAST_MINUTE = 24 * 60 - 1;
 
+export function isRangeValid(ranges: TimeRange[], { from, to }: TimeRange, index: number | null) {
+  return to > from && !overlapsOthers(ranges, from, to, index ?? -1);
+}
+
 const triggerClass =
   "h-[34px] w-full gap-1 whitespace-nowrap rounded-md border border-border-default bg-surface-raised px-2.5 text-[13px] text-text-strong aria-expanded:border-button-primary aria-expanded:shadow-[inset_0_0_0_1px_var(--color-button-primary)]";
 
 /** C25: inline "from – to" editor with the time dropdowns and ✓ / × buttons. */
-export function RangeEditor({ day, ranges, index, initial, onConfirm, onCancel, onRemove }: RangeEditorProps) {
-  const [from, setFrom] = useState(initial.from);
-  const [to, setTo] = useState(initial.to);
+export function RangeEditor({ day, ranges, index, value, onValueChange, onConfirm, onCancel, onRemove }: RangeEditorProps) {
+  const { from, to } = value;
   const ignore = index ?? -1;
 
   const fromOptions: SelectOption[] = TIME_STEPS.map((minute) => {
@@ -38,7 +42,7 @@ export function RangeEditor({ day, ranges, index, initial, onConfirm, onCancel, 
     disabled: minute <= from || overlapsOthers(ranges, from, minute, ignore),
   }));
 
-  const valid = to > from && !overlapsOthers(ranges, from, to, ignore);
+  const valid = isRangeValid(ranges, value, index);
 
   return (
     <div className="flex max-w-full flex-wrap items-center gap-2 rounded-lg bg-surface-sidebar p-1">
@@ -48,8 +52,7 @@ export function RangeEditor({ day, ranges, index, initial, onConfirm, onCancel, 
         ariaLabel={`${day} start time`}
         onChange={(value) => {
           const next = Number(value);
-          setFrom(next);
-          if (to <= next) setTo(Math.min(next + 120, LAST_MINUTE));
+          onValueChange({ from: next, to: to <= next ? Math.min(next + 120, LAST_MINUTE) : to });
         }}
         triggerClassName={triggerClass}
         className="min-w-[92px]"
@@ -65,7 +68,7 @@ export function RangeEditor({ day, ranges, index, initial, onConfirm, onCancel, 
         value={String(to)}
         options={toOptions}
         ariaLabel={`${day} end time`}
-        onChange={(value) => setTo(Number(value))}
+        onChange={(value) => onValueChange({ from, to: Number(value) })}
         triggerClassName={triggerClass}
         className="min-w-[92px]"
         menuClassName="mt-[41px] w-[150px]"

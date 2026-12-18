@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CalendarIcon, CaretRightIcon } from "@phosphor-icons/react/ssr";
+import { CalendarIcon, CaretRightIcon, HandshakeIcon } from "@phosphor-icons/react/ssr";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { sendJson } from "@/lib/api";
 import { activeCalls, firstName } from "@/lib/calls";
@@ -12,6 +12,7 @@ import { useCalls } from "@/store/callsStore";
 import { useClock } from "@/store/clockStore";
 import { useToast } from "@/store/toastStore";
 import type { BookingRequest, UpcomingCall } from "@/types/bookings";
+import { BookingLinkCard } from "./BookingLinkCard";
 import { CallDrawer } from "./CallDrawer";
 import { CancelCallsModal } from "./CancelCallsModal";
 import { DeclineModal, type DeclineDetails } from "./DeclineModal";
@@ -36,6 +37,7 @@ export function BookingsLanding() {
   const now = useClock((state) => state.now);
   const showToast = useToast((state) => state.show);
 
+  const [audience, setAudience] = useState<"brands" | "fans">("fans");
   const [viewingId, setViewingId] = useState<string | null>(null);
   const [decliningId, setDecliningId] = useState<string | null>(null);
   const [callDetails, setCallDetails] = useState<UpcomingCall | null>(null);
@@ -108,13 +110,23 @@ export function BookingsLanding() {
       title="Bookings"
       subtitle="Manage 1:1 call requests from fans and brands, and your upcoming calls."
       actions={
-        <Link
-          href="/dashboard/bookings/availability"
-          className="flex h-[41px] items-center gap-[9px] rounded-md border border-border-default bg-surface-raised px-[18px] text-button-md text-text-strong transition-colors hover:bg-surface-hover"
-        >
-          <CalendarIcon aria-hidden="true" size={16} />
-          Manage availability &amp; Pricing
-        </Link>
+        <div className="flex flex-wrap gap-3">
+          <Link
+            href="/dashboard/bookings/availability"
+            className="flex h-[41px] items-center gap-[9px] rounded-md border border-border-default bg-surface-raised px-[18px] text-button-md text-text-strong transition-colors hover:bg-surface-hover"
+          >
+            <CalendarIcon aria-hidden="true" size={16} />
+            Manage availability &amp; Pricing
+          </Link>
+          <button
+            type="button"
+            onClick={() => showToast("Scheduling a brand call isn’t part of this demo")}
+            className="flex h-[41px] items-center gap-[9px] rounded-md bg-button-primary px-[18px] text-button-md text-text-inverse transition-colors hover:bg-button-primary-hover"
+          >
+            <HandshakeIcon aria-hidden="true" size={16} />
+            Schedule a brand call
+          </button>
+        </div>
       }
     >
       {/* C32 draws everything a little tighter than C1 once the summary tiles are showing. */}
@@ -125,51 +137,78 @@ export function BookingsLanding() {
 
       <div className={cn("grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]", showSummary ? "mt-[25px]" : "mt-8")}>
         <div className="min-w-0">
-          <div className={cn("-mr-0.5 flex justify-end", showSummary ? "-mt-[3px]" : "-mt-px")}>
+          <div className="flex items-center justify-between gap-3">
+            <div
+              role="group"
+              aria-label="Who is booking"
+              className="inline-flex h-11 items-center gap-1 rounded-xl border border-border-default p-1"
+            >
+              {(["brands", "fans"] as const).map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={audience === id}
+                  onClick={() => setAudience(id)}
+                  className={cn(
+                    "h-[34px] rounded-lg px-[19px] text-button-md capitalize transition-colors",
+                    audience === id
+                      ? "bg-button-primary text-text-inverse"
+                      : "font-medium text-text-secondary hover:text-text-strong",
+                  )}
+                >
+                  {id}
+                </button>
+              ))}
+            </div>
             <Link
               href="/dashboard/bookings/past"
-              className="flex h-5 items-center gap-1 rounded-sm text-body-sm-medium text-text-primary"
+              className="-mr-0.5 flex h-5 items-center gap-1 rounded-sm text-body-sm-medium text-text-primary"
             >
               Past calls
               <CaretRightIcon aria-hidden="true" size={12} />
             </Link>
           </div>
 
-          <div
-            className={cn(
-              "flex flex-wrap items-center justify-between gap-x-4 gap-y-1",
-              showSummary ? "mt-[18px]" : "mt-[22px]",
-            )}
-          >
-            <SectionHeading count={requests.length}>Needs your response</SectionHeading>
-            <p className="text-small text-text-muted">Unanswered requests expire after 48h, or 2h before the call</p>
-          </div>
-          <div className={cn("flex flex-col gap-3", showSummary ? "mt-[10px]" : "mt-[11px]")}>
-            {requests.length === 0 ? (
-              <p className="rounded-lg border border-border-default px-5 py-8 text-center text-body-sm text-text-secondary">
-                You’re all caught up. New requests show up here.
-              </p>
-            ) : (
-              requests.map((request) => (
-                <RequestCard
-                  key={request.id}
-                  request={request}
-                  focused={viewingId === request.id}
-                  showCheck={showSummary}
-                  onView={() => setViewingId(request.id)}
-                  onAccept={() => accept(request)}
-                  onDecline={() => setDecliningId(request.id)}
-                />
-              ))
-            )}
-          </div>
+          {audience === "brands" ? (
+            <p className="mt-5 rounded-lg border border-border-default px-5 py-8 text-center text-body-sm text-text-secondary">
+              Brand calls aren’t part of this demo. Switch to Fans to see your requests.
+            </p>
+          ) : (
+            <>
+              <div className="mt-[19px] flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                <SectionHeading count={requests.length}>Needs your response</SectionHeading>
+                <p className="text-small text-text-muted">Unanswered requests expire after 48h, or 2h before the call</p>
+              </div>
+              <div className="mt-[11px] flex flex-col gap-3">
+                {requests.length === 0 ? (
+                  <p className="rounded-lg border border-border-default px-5 py-8 text-center text-body-sm text-text-secondary">
+                    You’re all caught up. New requests show up here.
+                  </p>
+                ) : (
+                  requests.map((request) => (
+                    <RequestCard
+                      key={request.id}
+                      request={request}
+                      focused={viewingId === request.id}
+                      showCheck={showSummary}
+                      onView={() => setViewingId(request.id)}
+                      onAccept={() => accept(request)}
+                      onDecline={() => setDecliningId(request.id)}
+                    />
+                  ))
+                )}
+              </div>
 
-          <div className={showSummary ? "mt-[18px]" : "mt-6"}>
-            <SectionHeading count={calls.length}>Upcoming</SectionHeading>
-            <div className="mt-[11px]">
-              <UpcomingList calls={calls} onDetails={setCallDetails} onCancel={setCancelling} />
-            </div>
-          </div>
+              <div className={showSummary ? "mt-[18px]" : "mt-6"}>
+                <SectionHeading count={calls.length}>Upcoming</SectionHeading>
+                <div className="mt-[11px]">
+                  <UpcomingList calls={calls} onDetails={setCallDetails} onCancel={setCancelling} />
+                </div>
+              </div>
+            </>
+          )}
+          {/* On narrow screens the link card sits after the lists so it doesn't push the requests down. */}
+          <BookingLinkCard className="mt-6 lg:hidden" />
         </div>
 
         <aside aria-label="Summary" className="order-first flex min-w-0 flex-col gap-4 lg:order-none">
@@ -183,6 +222,7 @@ export function BookingsLanding() {
           ) : null}
           {nextCall ? <NextCallCard call={nextCall} /> : null}
           <AiAgentCard />
+          <BookingLinkCard className="hidden lg:block" />
         </aside>
       </div>
 

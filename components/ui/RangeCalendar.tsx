@@ -93,7 +93,7 @@ export function RangeCalendar({ minDay, initialMonth, start, end, isDisabled, on
                       "h-[34px] w-full text-body-sm-medium font-normal transition-colors",
                       disabled && "cursor-not-allowed text-text-disabled",
                       !disabled && !isEdge && !inRange && "rounded-md text-text-strong hover:bg-surface-hover",
-                      inRange && "bg-border-default text-text-strong",
+                      inRange && "bg-border-default font-semibold text-text-strong",
                       isEdge && "bg-button-primary text-text-inverse",
                       isEdge && key === lo && "rounded-l-md",
                       isEdge && key === hi && "rounded-r-md",

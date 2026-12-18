@@ -138,6 +138,7 @@ I checked the screens at 375, 768, 1024 and 1440 px for sideways overflow.
 
 ### Where the frames disagree with each other
 
+- **Bookings header area:** the landing frames draw the stat cards, while the request-panel and decline frames draw the Brands/Fans toggle in their place. The page has both.
 - **Sidebar:** some availability frames draw a shorter sidebar. The full one is used everywhere.
 - **Availability header:** some frames show "Availability" without tabs, others "Availability & pricing" with tabs. The tabbed version is used everywhere, so content sits lower than in the first group.
 - **Request cards:** the fan's message is shown on every card, although one bookings frame omits it.
@@ -148,19 +149,19 @@ I checked the screens at 375, 768, 1024 and 1440 px for sideways overflow.
 
 ### Intentionally different from the frames
 
-- The Brands/Fans toggle, "Schedule a brand call" and the "Your booking link" card are left out of the main bookings page.
 - A typo is fixed: "GET STARTED · 2 STEPS · 1 OPTIONAL".
 - The sidebar shows the signed-in user, not the name drawn in the frames.
 - Only dates before the demo "now" are greyed out in the calendar; the frame greys through October 11.
 - Countdowns and counts come from the app's data, so they can differ from the frames' sample values.
 - The booked-call warning also counts two calls from its frame (Ananya Rao on October 21 and Mamaearth on October 22), which are not in the Upcoming list.
-- "Save availability" stays disabled until something changes, except before the first save, so the starting hours can be saved as they are.
+- "Save availability" stays disabled until something changes. It is also active before the first save, and while you edit hours, copy them or add days off, as the frames draw it. Saving with the hours editor open includes the range in it.
 - Cancelling calls asks for confirmation and offers Undo.
 
 ### Not in the design, so kept minimal
 
 - **Pricing tab, Past calls and other sidebar sections:** placeholders.
-- **Call room and public booking page:** the Join and Open buttons say they are not part of the demo.
+- **Brand calls:** the Brands tab and "Schedule a brand call" say they are not part of the demo, as no frame draws what they open.
+- **Call room and public booking page:** the Join, Open and "Preview booking page" buttons say they are not part of the demo.
 - **Messages I wrote:** the accept confirmation, the wrong-file-type error and the messages for a failed save or booking change.
 
 ### Assets and fonts

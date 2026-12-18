@@ -8,7 +8,7 @@ import { Select } from "@/components/ui/Select";
 import { sendJson } from "@/lib/api";
 import { activeCalls } from "@/lib/calls";
 import { cn } from "@/lib/cn";
-import { cloneAvailability, TIMEZONES, type AvailabilityState } from "@/lib/availability";
+import { cloneAvailability, TIMEZONES, type AvailabilityState, type DayName } from "@/lib/availability";
 import { LATER_CALLS } from "@/features/bookings/seed";
 import { useAvailability } from "@/store/availabilityStore";
 import { useBookings } from "@/store/bookingsStore";
@@ -24,7 +24,7 @@ import { BookingRulesCard } from "./BookingRulesCard";
 import { UnavailableDaysCard } from "./UnavailableDaysCard";
 import { UnsavedModal } from "./UnsavedModal";
 import { useBackGuard } from "./useBackGuard";
-import { WeeklyHours } from "./WeeklyHours";
+import { applyEditing, WeeklyHours, type EditingState } from "./WeeklyHours";
 
 type Tab = "availability" | "pricing";
 const SAVE_DELAY_MS = 1200;
@@ -49,13 +49,19 @@ export function AvailabilityPage() {
   const [saving, setSaving] = useState(false);
   const [addingDays, setAddingDays] = useState(false);
   const [pending, setPending] = useState<Pending>(null);
+  const [editing, setEditing] = useState<EditingState | null>(null);
+  const [copyFrom, setCopyFrom] = useState<DayName | null>(null);
   /** Bumped to drop a save that is still in flight (the user discarded, or left the page). */
   const generation = useRef(0);
 
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
 
+  // C25 – C27 draw Save active while hours are being edited or copied and while days off are being added. Saving then
+  // includes the range in the open editor, so it has to be a valid one.
+  const pendingWeekly = editing ? applyEditing(draft.weekly, editing) : null;
+  const inProgress = copyFrom !== null || addingDays || pendingWeekly !== null;
   // Until the first save, the starting hours can be saved as they are: that is what completes the bookings setup.
-  const canSave = dirty || !setupStarted;
+  const canSave = editing && !pendingWeekly ? false : dirty || !setupStarted || inProgress;
 
   useEffect(
     () => () => {
@@ -66,10 +72,10 @@ export function AvailabilityPage() {
 
   // `then` runs in the same tick as the store update, so the leave guards are released before React re-renders.
   const commit = useCallback(
-    async (then?: () => void, minimumMs = 0) => {
+    async (then?: () => void, minimumMs = 0, value: AvailabilityState = draft) => {
       const started = generation.current;
       const [ok] = await Promise.all([
-        sendJson("/api/availability", "PUT", draft),
+        sendJson("/api/availability", "PUT", value),
         new Promise((resolve) => window.setTimeout(resolve, minimumMs)),
       ]);
       if (started !== generation.current) return;
@@ -77,7 +83,7 @@ export function AvailabilityPage() {
         showToast("Couldn’t save your availability. Please try again.");
         return;
       }
-      save(draft);
+      save(value);
       startSetup();
       showToast("Availability saved · Your booked calls stay as they are", undefined, "saved");
       then?.();
@@ -89,7 +95,12 @@ export function AvailabilityPage() {
   async function saveWithDelay() {
     if (saving || !canSave) return;
     setSaving(true);
-    await commit(undefined, SAVE_DELAY_MS);
+    const value = pendingWeekly ? { ...draft, weekly: pendingWeekly } : draft;
+    if (pendingWeekly) {
+      setDraft(value);
+      setEditing(null);
+    }
+    await commit(undefined, SAVE_DELAY_MS, value);
     setSaving(false);
   }
 
@@ -120,7 +131,14 @@ export function AvailabilityPage() {
   function goToTab(next: Tab) {
     if (next === tab) return;
     if (dirty) setPending({ kind: "tab", tab: next });
-    else setTab(next);
+    else showTab(next);
+  }
+
+  // Leaving the Availability tab also closes whatever was open on it.
+  function showTab(next: Tab) {
+    setEditing(null);
+    setCopyFrom(null);
+    setTab(next);
   }
 
   function finishPending(action: "discard" | "save") {
@@ -129,7 +147,7 @@ export function AvailabilityPage() {
     setPending(null);
     const proceed = () => {
       if (target.kind === "tab") {
-        setTab(target.tab);
+        showTab(target.tab);
       } else if (target.kind === "back") {
         backGuard.leave();
       } else {
@@ -145,6 +163,7 @@ export function AvailabilityPage() {
       generation.current += 1;
       setSaving(false);
       setDraft(cloneAvailability(saved));
+      setEditing(null);
       proceed();
     }
   }
@@ -234,7 +253,14 @@ export function AvailabilityPage() {
           aria-labelledby="tab-availability"
           className="mt-6 grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_360px] xl:gap-[25px]"
         >
-          <WeeklyHours weekly={draft.weekly} onChange={(weekly) => setDraft({ ...draft, weekly })} />
+          <WeeklyHours
+              weekly={draft.weekly}
+              onChange={(weekly) => setDraft({ ...draft, weekly })}
+              editing={editing}
+              onEditingChange={setEditing}
+              copyFrom={copyFrom}
+              onCopyFromChange={setCopyFrom}
+            />
           <div className="grid items-start gap-[17px] md:grid-cols-2 xl:flex xl:flex-col xl:items-stretch">
             <UnavailableDaysCard
               ranges={draft.unavailable}

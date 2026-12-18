@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { PlusIcon, ShieldIcon } from "@phosphor-icons/react/ssr";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { cn } from "@/lib/cn";
@@ -14,17 +13,24 @@ import {
   type TimeRange,
 } from "@/lib/availability";
 import { CopyHoursPopover } from "./CopyHoursPopover";
-import { RangeEditor } from "./RangeEditor";
+import { isRangeValid, RangeEditor } from "./RangeEditor";
 
 interface WeeklyHoursProps {
   weekly: Record<DayName, DayHours>;
   onChange: (weekly: Record<DayName, DayHours>) => void;
+  /** The open hours editor and copy popover live with the page, which enables Save while either is open. */
+  editing: EditingState | null;
+  onEditingChange: (editing: EditingState | null) => void;
+  copyFrom: DayName | null;
+  onCopyFromChange: (day: DayName | null) => void;
 }
 
-interface EditingState {
+export interface EditingState {
   day: DayName;
   /** null = adding a new range. */
   index: number | null;
+  /** The range as picked in the editor. */
+  range: TimeRange;
 }
 
 const MAX_RANGES = 4;
@@ -36,11 +42,19 @@ function nextRange(ranges: TimeRange[]): TimeRange {
   return { from, to: Math.min(from + 120, 23 * 60 + 30) };
 }
 
-/** C5 / C25 / C26: the weekly-hours card. */
-export function WeeklyHours({ weekly, onChange }: WeeklyHoursProps) {
-  const [editing, setEditing] = useState<EditingState | null>(null);
-  const [copyFrom, setCopyFrom] = useState<DayName | null>(null);
+function withRange(hours: DayHours, index: number | null, range: TimeRange): DayHours {
+  const ranges = index === null ? [...hours.ranges, range] : hours.ranges.map((item, i) => (i === index ? range : item));
+  return { ...hours, ranges: sortRanges(ranges) };
+}
 
+/** The week with the open editor's range applied, or `null` while that range is invalid. */
+export function applyEditing(weekly: Record<DayName, DayHours>, { day, index, range }: EditingState) {
+  if (!isRangeValid(weekly[day].ranges, range, index)) return null;
+  return { ...weekly, [day]: withRange(weekly[day], index, range) };
+}
+
+/** C5 / C25 / C26: the weekly-hours card. */
+export function WeeklyHours({ weekly, onChange, editing, onEditingChange, copyFrom, onCopyFromChange }: WeeklyHoursProps) {
   const update = (day: DayName, next: DayHours) => onChange({ ...weekly, [day]: next });
 
   return (
@@ -80,7 +94,7 @@ export function WeeklyHours({ weekly, onChange }: WeeklyHoursProps) {
                         ranges: hours.ranges.length ? hours.ranges : [{ ...DEFAULT_RANGE }],
                       });
                     } else {
-                      if (isEditing) setEditing(null);
+                      if (isEditing) onEditingChange(null);
                       update(day, { ...hours, enabled: false });
                     }
                   }}
@@ -99,7 +113,7 @@ export function WeeklyHours({ weekly, onChange }: WeeklyHoursProps) {
                           key={`${range.from}-${range.to}`}
                           type="button"
                           aria-label={`Edit ${day} hours ${formatRangeLabel(range)}`}
-                          onClick={() => setEditing({ day, index })}
+                          onClick={() => onEditingChange({ day, index, range: hours.ranges[index] })}
                           className={cn(
                             "h-[33px] whitespace-nowrap rounded-md border bg-surface-raised px-2.5 sm:px-3 text-[13px] text-text-primary transition-colors hover:bg-surface-hover",
                             editingIndex === index ? "border-button-primary" : "border-border-default",
@@ -112,7 +126,7 @@ export function WeeklyHours({ weekly, onChange }: WeeklyHoursProps) {
                         <button
                           type="button"
                           aria-label={`Add hours on ${day}`}
-                          onClick={() => setEditing({ day, index: null })}
+                          onClick={() => onEditingChange({ day, index: null, range: nextRange(hours.ranges) })}
                           className="flex size-[30px] items-center justify-center rounded-md border border-border-default bg-surface-raised text-text-primary hover:bg-surface-hover"
                         >
                           <PlusIcon aria-hidden="true" size={14} />
@@ -125,21 +139,18 @@ export function WeeklyHours({ weekly, onChange }: WeeklyHoursProps) {
                         day={day}
                         ranges={hours.ranges}
                         index={editing.index}
-                        initial={editing.index === null ? nextRange(hours.ranges) : hours.ranges[editing.index]}
-                        onCancel={() => setEditing(null)}
+                        value={editing.range}
+                        onValueChange={(range) => onEditingChange({ ...editing, range })}
+                        onCancel={() => onEditingChange(null)}
                         onConfirm={(range) => {
-                          const ranges =
-                            editing.index === null
-                              ? [...hours.ranges, range]
-                              : hours.ranges.map((item, i) => (i === editing.index ? range : item));
-                          update(day, { ...hours, ranges: sortRanges(ranges) });
-                          setEditing(null);
+                          update(day, withRange(hours, editing.index, range));
+                          onEditingChange(null);
                         }}
                         onRemove={
                           editing.index !== null && hours.ranges.length > 1
                             ? () => {
                                 update(day, { ...hours, ranges: hours.ranges.filter((_, i) => i !== editing.index) });
-                                setEditing(null);
+                                onEditingChange(null);
                               }
                             : undefined
                         }
@@ -157,7 +168,7 @@ export function WeeklyHours({ weekly, onChange }: WeeklyHoursProps) {
                 disabled={!canCopy}
                 aria-expanded={copyFrom === day}
                 aria-label={`Copy ${day}'s hours to other days`}
-                onClick={() => setCopyFrom((current) => (current === day ? null : day))}
+                onClick={() => onCopyFromChange(copyFrom === day ? null : day)}
                 className={cn(
                   "ml-auto shrink-0 rounded-sm text-small transition-colors",
                   copyFrom === day ? "font-semibold text-text-strong" : "text-text-muted hover:text-text-primary",
@@ -171,14 +182,14 @@ export function WeeklyHours({ weekly, onChange }: WeeklyHoursProps) {
                 <CopyHoursPopover
                   source={day}
                   weekly={weekly}
-                  onClose={() => setCopyFrom(null)}
+                  onClose={() => onCopyFromChange(null)}
                   onApply={(targets) => {
                     const next = { ...weekly };
                     for (const target of targets) {
                       next[target] = { enabled: true, ranges: weekly[day].ranges.map((range) => ({ ...range })) };
                     }
                     onChange(next);
-                    setCopyFrom(null);
+                    onCopyFromChange(null);
                   }}
                 />
               ) : null}

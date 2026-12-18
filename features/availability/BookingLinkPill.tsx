@@ -1,24 +1,14 @@
 "use client";
 
-import { useState } from "react";
 import { ArrowUpRightIcon, GlobeIcon } from "@phosphor-icons/react/ssr";
+import { useCopyLink } from "@/lib/useCopyLink";
 import { useToast } from "@/store/toastStore";
 
 /** Floating "Your booking page creator.link/{username} [Copy] [Open]" pill, bottom right. */
 export function BookingLinkPill({ username }: { username: string }) {
   const showToast = useToast((state) => state.show);
-  const [copied, setCopied] = useState(false);
   const link = `creator.link/${username}`;
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(`https://${link}`);
-    } catch {
-      // Clipboard can be blocked (insecure origin, permissions): the visual confirmation still helps.
-    }
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1800);
-  }
+  const { copied, copy } = useCopyLink(link);
 
   return (
     <div
