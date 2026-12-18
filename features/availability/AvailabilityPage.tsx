@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, CalendarDays, CircleDollarSign, Globe } from "lucide-react";
 import { Select } from "@/components/ui/Select";
+import { activeCalls } from "@/lib/calls";
 import { cn } from "@/lib/cn";
 import { cloneAvailability, TIMEZONES, type AvailabilityState } from "@/lib/availability";
 import { useAvailability } from "@/store/availabilityStore";
@@ -223,7 +224,7 @@ export function AvailabilityPage() {
       {addingDays ? (
         <AddUnavailableModal
           existing={draft.unavailable}
-          upcoming={upcoming}
+          upcoming={activeCalls(upcoming, now)}
           now={now}
           onClose={() => setAddingDays(false)}
           onAdd={({ start, end, note }) => {

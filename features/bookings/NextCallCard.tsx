@@ -2,24 +2,47 @@
 
 import Link from "next/link";
 import { ChevronRight, Sparkles } from "lucide-react";
-import { formatCountdown, formatTime, formatWhenShort, MINUTE, parseLocal } from "@/lib/time";
+import { useJoinCall } from "@/features/calls/useJoinCall";
+import { Button } from "@/components/ui/Button";
+import { callPhase, firstName, JOIN_WINDOW } from "@/lib/calls";
+import { formatCountdown, formatTime, formatWhenShort, isSameDay, MINUTE, parseLocal } from "@/lib/time";
 import { useClock } from "@/store/clockStore";
 import type { UpcomingCall } from "@/types/bookings";
 import { InitialAvatar } from "./parts";
 
-/** Dark "Next call" card. Only the "opens in 10 minutes" state is drawn here; the join states come with the call batch. */
+const weekday = new Intl.DateTimeFormat("en-US", { weekday: "short" });
+
+/** Dark "Next call" card: opens-later (C1), join window (C48) and live (C50) states. */
 export function NextCallCard({ call }: { call: UpcomingCall }) {
   const now = useClock((state) => state.now);
+  const join = useJoinCall();
+  const phase = callPhase(call, now);
   const start = parseLocal(call.start);
-  const opensAt = start - 10 * MINUTE;
+  const opensAt = start - JOIN_WINDOW;
+  const name = firstName(call.name);
+  const startedAgo = Math.floor((now - start) / MINUTE);
+
+  const status =
+    phase === "live"
+      ? startedAgo < 1
+        ? "Started just now"
+        : `Started ${startedAgo} min ago`
+      : `in ${formatCountdown(start - now)}`;
+
+  const hint = {
+    later: "You can join 10 minutes before the call.",
+    join: `Check your ${call.kind === "video" ? "camera and mic" : "mic"} in the lobby before ${name} joins.`,
+    live: `${name} is waiting for you.`,
+    ended: "",
+  }[phase];
 
   return (
     <section aria-label="Next call" className="rounded-xl bg-surface-inverse p-5 text-text-inverse">
       <div className="flex items-center justify-between">
         <span className="rounded-full bg-surface-inverse-raised px-[10px] py-[3px] text-micro-medium text-text-inverse-subtle">
-          Next call
+          {phase === "live" ? "Live now" : "Next call"}
         </span>
-        <span className="text-helper-medium text-text-inverse-muted">in {formatCountdown(start - now)}</span>
+        <span className="text-helper-medium text-text-inverse-muted">{status}</span>
       </div>
       <div className="mt-[15px] flex items-center gap-3">
         <InitialAvatar name={call.name} size={40} tone="dark" />
@@ -30,10 +53,22 @@ export function NextCallCard({ call }: { call: UpcomingCall }) {
           </p>
         </div>
       </div>
-      <p className="mt-3 flex h-8 items-center justify-center rounded-md bg-surface-inverse-raised text-caption-medium text-text-inverse-muted">
-        Opens at {formatTime(opensAt)}
-      </p>
-      <p className="mt-[15px] text-micro text-text-tertiary">You can join 10 minutes before the call.</p>
+      {phase === "later" ? (
+        <p className="mt-3 flex h-8 items-center justify-center rounded-md bg-surface-inverse-raised text-caption-medium text-text-inverse-muted">
+          Opens {isSameDay(opensAt, now) ? "" : `${weekday.format(opensAt)} `}at {formatTime(opensAt)}
+        </p>
+      ) : (
+        <Button
+          variant={phase === "live" ? "danger" : "light"}
+          size="sm"
+          fullWidth
+          className="mt-3 h-[33px]"
+          onClick={join}
+        >
+          {phase === "live" ? "Join now" : "Join call"}
+        </Button>
+      )}
+      <p className="mt-[15px] text-micro text-text-tertiary">{hint}</p>
     </section>
   );
 }

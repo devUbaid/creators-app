@@ -4,12 +4,14 @@ import Link from "next/link";
 import { useState } from "react";
 import { CalendarDays, ChevronRight } from "lucide-react";
 import { PageContainer } from "@/components/layout/PageContainer";
-import { formatInr, parseLocal } from "@/lib/time";
+import { activeCalls, firstName } from "@/lib/calls";
+import { formatInr } from "@/lib/time";
 import { useCalls } from "@/store/callsStore";
 import { useClock } from "@/store/clockStore";
 import { useToast } from "@/store/toastStore";
 import type { BookingRequest, UpcomingCall } from "@/types/bookings";
 import { CallDrawer } from "./CallDrawer";
+import { CancelCallsModal } from "./CancelCallsModal";
 import { DeclineModal } from "./DeclineModal";
 import { AiAgentCard, NextCallCard } from "./NextCallCard";
 import { RequestCard } from "./RequestCard";
@@ -20,10 +22,12 @@ import { StatCards } from "./StatCards";
 import { SummaryCards } from "./SummaryCards";
 import { UpcomingList } from "./UpcomingList";
 
-/** C1 (and its C23 / C36 / C32 states): requests that need an answer, upcoming calls and the next-call card. */
+/** C1 (and its C23 / C36 / C32 / C48 – C50 states): requests that need an answer, upcoming calls and the next call. */
 export function BookingsLanding() {
   const requests = useCalls((state) => state.requests);
   const upcoming = useCalls((state) => state.upcoming);
+  const cancelCalls = useCalls((state) => state.cancel);
+  const restoreCancelled = useCalls((state) => state.restoreCancelled);
   const acceptRequest = useCalls((state) => state.accept);
   const declineRequest = useCalls((state) => state.decline);
   const undo = useCalls((state) => state.undo);
@@ -33,10 +37,12 @@ export function BookingsLanding() {
   const [viewingId, setViewingId] = useState<string | null>(null);
   const [decliningId, setDecliningId] = useState<string | null>(null);
   const [callDetails, setCallDetails] = useState<UpcomingCall | null>(null);
+  const [cancelling, setCancelling] = useState<UpcomingCall[] | null>(null);
 
   const viewing = requests.find((request) => request.id === viewingId) ?? null;
   const declining = requests.find((request) => request.id === decliningId) ?? null;
-  const nextCall = upcoming.find((call) => parseLocal(call.start) > now) ?? null;
+  const calls = activeCalls(upcoming, now);
+  const nextCall = calls[0] ?? null;
   // The summary tiles from the after-decline frame show up once a request has been answered.
   const showSummary = requests.length < SEED_REQUESTS.length;
 
@@ -54,6 +60,18 @@ export function BookingsLanding() {
       label: "Undo",
       onClick: undo,
     });
+  }
+
+  function confirmCancel(targets: UpcomingCall[]) {
+    cancelCalls(targets.map((call) => call.id));
+    setCancelling(null);
+    const total = formatInr(targets.reduce((sum, call) => sum + call.price, 0));
+    showToast(
+      targets.length === 1
+        ? `Call cancelled · ${firstName(targets[0].name)} is refunded ${total}`
+        : `${targets.length} calls cancelled · ${total} refunded`,
+      { label: "Undo", onClick: restoreCancelled },
+    );
   }
 
   return (
@@ -111,9 +129,9 @@ export function BookingsLanding() {
           </div>
 
           <div className="mt-6">
-            <SectionHeading count={upcoming.length}>Upcoming</SectionHeading>
+            <SectionHeading count={calls.length}>Upcoming</SectionHeading>
             <div className="mt-[11px]">
-              <UpcomingList calls={upcoming} onDetails={setCallDetails} />
+              <UpcomingList calls={calls} onDetails={setCallDetails} onCancel={setCancelling} />
             </div>
           </div>
         </div>
@@ -122,7 +140,7 @@ export function BookingsLanding() {
           {showSummary ? (
             <SummaryCards
               fanRequests={requests.length}
-              upcomingCount={upcoming.length}
+              upcomingCount={calls.length}
               nextStart={nextCall?.start}
               now={now}
             />
@@ -144,6 +162,9 @@ export function BookingsLanding() {
         <DeclineModal request={declining} onCancel={() => setDecliningId(null)} onConfirm={() => confirmDecline(declining)} />
       ) : null}
       {callDetails ? <CallDrawer call={callDetails} onClose={() => setCallDetails(null)} /> : null}
+      {cancelling ? (
+        <CancelCallsModal calls={cancelling} onKeep={() => setCancelling(null)} onConfirm={() => confirmCancel(cancelling)} />
+      ) : null}
     </PageContainer>
   );
 }

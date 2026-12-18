@@ -28,12 +28,13 @@ export function formatRange(startMs: number, minutes: number) {
   return startMeridiem === endMeridiem ? `${startClock} – ${end}` : `${start} – ${end}`;
 }
 
-/** "2h 15m", "45m", "0m". */
+/** "8 min", "2h 15m", "2d 4h". */
 export function formatCountdown(ms: number) {
   const totalMinutes = Math.max(0, Math.ceil(ms / MINUTE));
   const hours = Math.floor(totalMinutes / 60);
   const minutes = totalMinutes % 60;
-  if (hours === 0) return `${minutes}m`;
+  if (hours === 0) return `${minutes} min`;
+  if (hours >= 24) return `${Math.floor(hours / 24)}d ${hours % 24}h`;
   return `${hours}h ${minutes}m`;
 }
 

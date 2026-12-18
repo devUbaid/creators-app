@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
+import { DemoPanel } from "@/features/demo/DemoPanel";
 import "./globals.css";
 
 const geist = Geist({
@@ -16,7 +17,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={geist.variable}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <DemoPanel />
+      </body>
     </html>
   );
 }

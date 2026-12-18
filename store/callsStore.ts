@@ -19,6 +19,10 @@ interface CallsState {
   accept: (id: string) => void;
   decline: (id: string) => void;
   undo: () => void;
+  /** Calls removed by the last cancel, so "Undo" can put them back. */
+  lastCancelled: UpcomingCall[];
+  cancel: (ids: string[]) => void;
+  restoreCancelled: () => void;
   reset: () => void;
 }
 
@@ -70,7 +74,18 @@ export const useCalls = create<CallsState>()(
             lastRemoved: null,
           };
         }),
-      reset: () => set({ requests: SEED_REQUESTS, upcoming: SEED_UPCOMING, lastRemoved: null }),
+      lastCancelled: [],
+      cancel: (ids) =>
+        set((state) => ({
+          upcoming: state.upcoming.filter((call) => !ids.includes(call.id)),
+          lastCancelled: state.upcoming.filter((call) => ids.includes(call.id)),
+        })),
+      restoreCancelled: () =>
+        set((state) => ({
+          upcoming: sortByStart([...state.upcoming, ...state.lastCancelled]),
+          lastCancelled: [],
+        })),
+      reset: () => set({ requests: SEED_REQUESTS, upcoming: SEED_UPCOMING, lastRemoved: null, lastCancelled: [] }),
     }),
     { name: "creators-calls" },
   ),
