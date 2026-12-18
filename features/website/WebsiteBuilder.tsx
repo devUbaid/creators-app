@@ -36,7 +36,7 @@ export function WebsiteBuilder() {
 
   function finish() {
     setSite({ color, font });
-    router.push("/dashboard");
+    router.push("/dashboard/bookings");
   }
 
   return (
@@ -127,7 +127,7 @@ export function WebsiteBuilder() {
             variant="outline"
             size="roomy"
             className="h-16 w-[217px] max-w-full rounded-md bg-surface-subtle"
-            onClick={() => router.push("/dashboard")}
+            onClick={() => router.push("/dashboard/bookings")}
           >
             Skip to Dashboard
           </Button>

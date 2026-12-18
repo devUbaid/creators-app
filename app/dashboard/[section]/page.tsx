@@ -14,7 +14,8 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: SectionProps): Promise<Metadata> {
   const { section } = await params;
   const title = PLACEHOLDER_SECTIONS[section];
-  return { title: title ? `${title} · Creators.app` : "Creators.app" };
+  if (!title) return { title: "Creators.app" };
+  return { title: `${title} · Creators.app`, description: `${title} on Creators.app. This section is not part of the demo yet.` };
 }
 
 export default async function SectionPlaceholder({ params }: SectionProps) {

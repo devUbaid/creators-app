@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { CalendarIcon, CaretRightIcon } from "@phosphor-icons/react/ssr";
 import { PageContainer } from "@/components/layout/PageContainer";
+import { sendJson } from "@/lib/api";
 import { activeCalls, firstName } from "@/lib/calls";
 import { cn } from "@/lib/cn";
 import { formatInr } from "@/lib/time";
@@ -13,7 +14,7 @@ import { useToast } from "@/store/toastStore";
 import type { BookingRequest, UpcomingCall } from "@/types/bookings";
 import { CallDrawer } from "./CallDrawer";
 import { CancelCallsModal } from "./CancelCallsModal";
-import { DeclineModal } from "./DeclineModal";
+import { DeclineModal, type DeclineDetails } from "./DeclineModal";
 import { AiAgentCard, NextCallCard } from "./NextCallCard";
 import { RequestCard } from "./RequestCard";
 import { RequestDrawer } from "./RequestDrawer";
@@ -47,31 +48,58 @@ export function BookingsLanding() {
   // The summary tiles from the after-decline frame show up once a request has been answered.
   const showSummary = requests.length < SEED_REQUESTS.length;
 
+  // The screen updates straight away; the change is taken back if the mock API turns it down.
+  function send(change: object, takeBack?: () => void) {
+    void sendJson("/api/bookings", "POST", change).then((ok) => {
+      if (ok) return;
+      takeBack?.();
+      showToast("Couldn’t update your bookings. Please try again.");
+    });
+  }
+
+  function undoAnswer(id: string) {
+    undo();
+    send({ action: "restore", ids: [id] });
+  }
+
   function accept(request: BookingRequest) {
     acceptRequest(request.id);
     setViewingId(null);
-    showToast(`Request accepted · ${request.name.split(" ")[0]}’s call is booked`, { label: "Undo", onClick: undo });
+    send({ action: "accept", id: request.id }, undo);
+    showToast(`Request accepted · ${request.name.split(" ")[0]}’s call is booked`, {
+      label: "Undo",
+      onClick: () => undoAnswer(request.id),
+    });
   }
 
-  function confirmDecline(request: BookingRequest) {
+  function confirmDecline(request: BookingRequest, details: DeclineDetails) {
     declineRequest(request.id);
+    send({ action: "decline", id: request.id, ...details }, undo);
     setDecliningId(null);
     setViewingId(null);
     showToast(`Request declined · ${request.name.split(" ")[0]} is refunded ${formatInr(request.price)}`, {
       label: "Undo",
-      onClick: undo,
+      onClick: () => undoAnswer(request.id),
     });
   }
 
   function confirmCancel(targets: UpcomingCall[]) {
-    cancelCalls(targets.map((call) => call.id));
+    const ids = targets.map((call) => call.id);
+    cancelCalls(ids);
     setCancelling(null);
+    send({ action: "cancel", ids }, restoreCancelled);
     const total = formatInr(targets.reduce((sum, call) => sum + call.price, 0));
     showToast(
       targets.length === 1
         ? `Call cancelled · ${firstName(targets[0].name)} is refunded ${total}`
         : `${targets.length} calls cancelled · ${total} refunded`,
-      { label: "Undo", onClick: restoreCancelled },
+      {
+        label: "Undo",
+        onClick: () => {
+          restoreCancelled();
+          send({ action: "restore", ids });
+        },
+      },
     );
   }
 
@@ -167,7 +195,7 @@ export function BookingsLanding() {
         />
       ) : null}
       {declining ? (
-        <DeclineModal request={declining} onCancel={() => setDecliningId(null)} onConfirm={() => confirmDecline(declining)} />
+        <DeclineModal request={declining} onCancel={() => setDecliningId(null)} onConfirm={(details) => confirmDecline(declining, details)} />
       ) : null}
       {callDetails ? <CallDrawer call={callDetails} onClose={() => setCallDetails(null)} /> : null}
       {cancelling ? (

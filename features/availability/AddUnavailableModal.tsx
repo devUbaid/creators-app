@@ -66,7 +66,8 @@ export function AddUnavailableModal({ existing, upcoming, now, onClose, onAdd }:
       onClose={onClose}
       labelledBy={titleId}
       backdropClassName="bg-overlay-modal"
-      panelClassName="max-w-[560px] rounded-2xl bg-surface-raised shadow-elevation-lg"
+      // As in C27: the dialog starts 60px down and grows downwards, so it doesn’t move when the summary and warning appear.
+      panelClassName="max-w-[560px] rounded-2xl bg-surface-raised shadow-elevation-lg [@media(min-width:1024px)_and_(min-height:900px)]:mt-[max(0px,calc(50dvh-468px))]"
     >
       <form
         className="px-7 pb-7 pt-7"
@@ -113,7 +114,7 @@ export function AddUnavailableModal({ existing, upcoming, now, onClose, onAdd }:
         {lo && hi ? (
           <p
             role="status"
-            className="mt-[19px] flex items-center gap-2 rounded-md bg-surface-sidebar px-3.5 py-[9px] text-caption-medium font-semibold text-text-strong"
+            className="mt-[19px] flex items-center gap-2 rounded-md bg-surface-hover px-3.5 py-[9px] text-caption-medium font-semibold text-text-strong"
           >
             <CalendarIcon aria-hidden="true" size={14} />
             {lo === hi ? summaryDay(lo) : `${summaryDay(lo)} – ${summaryDay(hi)}`} · {dayCount} {dayCount === 1 ? "day" : "days"}{" "}
@@ -136,30 +137,30 @@ export function AddUnavailableModal({ existing, upcoming, now, onClose, onAdd }:
         </div>
 
         {conflicts.length > 0 ? (
-          <div role="alert" className="mt-4 rounded-xl border border-border-warning bg-surface-warning px-4 py-3.5 text-text-warning">
+          <div role="alert" className="mt-4 rounded-lg bg-surface-warning px-4 pb-[14px] pt-[13px] text-text-warning">
             <p className="flex items-center gap-2 text-caption-medium font-semibold">
               <WarningIcon aria-hidden="true" size={14} />
               {conflicts.length} booked {conflicts.length === 1 ? "call falls" : "calls fall"} on these days
             </p>
-            <ul className="mt-2 flex flex-col gap-1">
+            <ul className="mt-[10px] flex flex-col gap-[11px]">
               {conflicts.map((call) => (
-                <li key={call.id} className="text-[12px] leading-4">
-                  <span className="font-semibold text-text-primary">{call.name}</span>{" "}
-                  <span>
+                <li key={call.id} className="flex flex-wrap items-baseline gap-x-[9px] text-[12px] leading-4">
+                  <span className="text-[13px] font-semibold text-text-strong">{call.name}</span>
+                  <span className="text-text-secondary">
                     {formatDay(parseLocal(call.start))} · {formatTime(parseLocal(call.start))} ·{" "}
                     {call.kind === "video" ? "Video" : "Voice"}
                   </span>
                 </li>
               ))}
             </ul>
-            <p className="mt-2.5 text-[12.5px] leading-[19px]">
+            <p className="mt-2.5 text-[13px] leading-[19px]">
               These calls stay booked. If you can’t make one, cancel it from Upcoming — they’ll get your booking link to pick
               another time.
             </p>
           </div>
         ) : null}
 
-        <div className="mt-5 flex justify-end gap-2.5">
+        <div className="mt-[18px] flex justify-end gap-2.5">
           <Button variant="outline" size="md" className="px-5" onClick={onClose}>
             Cancel
           </Button>

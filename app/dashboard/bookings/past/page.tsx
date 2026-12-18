@@ -3,7 +3,10 @@ import Link from "next/link";
 import { ArrowLeftIcon } from "@phosphor-icons/react/ssr";
 import { PageContainer } from "@/components/layout/PageContainer";
 
-export const metadata: Metadata = { title: "Past calls · Creators.app" };
+export const metadata: Metadata = {
+  title: "Past calls · Creators.app",
+  description: "Calls you've already taken.",
+};
 
 export default function PastCallsPage() {
   return (

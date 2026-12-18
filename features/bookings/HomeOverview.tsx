@@ -1,96 +1,51 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import { ArrowUpRightIcon, CalendarIcon, GlobeIcon } from "@phosphor-icons/react/ssr";
-import { PageContainer } from "@/components/layout/PageContainer";
 import { Skeleton } from "@/components/ui/Skeleton";
-import { useBookings } from "@/store/bookingsStore";
+import { useClock } from "@/store/clockStore";
 import { useSession } from "@/store/sessionStore";
 
-const LOAD_MS = 900;
+/** Widths of the six bars in each large card, as drawn. */
+const LINES = ["w-[320px]", "w-[220px]", "w-[320px]", "w-[220px]", "w-[320px]", "w-[220px]"];
 
-/** Dashboard home. There is no frame for it, so it is built from the shared tokens: skeletons first, then cards. */
-export function HomeOverview() {
-  const user = useSession((state) => state.user);
-  const setupStarted = useBookings((state) => state.setupStarted);
-  const [loaded, setLoaded] = useState(false);
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => setLoaded(true), LOAD_MS);
-    return () => window.clearTimeout(timer);
-  }, []);
-
-  return (
-    <PageContainer title="Home" subtitle={`Welcome back, ${user?.firstName}. Here's where things stand.`}>
-      <div aria-busy={!loaded} className="mt-8 grid gap-4 md:grid-cols-2">
-        {!loaded ? (
-          <>
-            <p role="status" className="sr-only">
-              Loading your dashboard
-            </p>
-            {[0, 1].map((key) => (
-              <div key={key} className="rounded-2xl border border-border-default p-6">
-                <Skeleton className="size-9 rounded-md" />
-                <Skeleton className="mt-5 h-5 w-40" />
-                <Skeleton className="mt-3 h-3.5 w-full max-w-xs" />
-                <Skeleton className="mt-2 h-3.5 w-2/3 max-w-[13rem]" />
-                <Skeleton className="mt-6 h-8 w-32 rounded-md" />
-              </div>
-            ))}
-          </>
-        ) : (
-          <>
-            <HomeCard
-              icon={<GlobeIcon aria-hidden="true" size={18} />}
-              title="Your website"
-              body={`creators.app/${user?.username} is live. Change its colour and font any time.`}
-              href="/onboarding/website"
-              cta="Edit website"
-            />
-            <HomeCard
-              icon={<CalendarIcon aria-hidden="true" size={18} />}
-              title="Bookings"
-              body={
-                setupStarted
-                  ? "Manage call requests from fans and brands, and your upcoming calls."
-                  : "Get paid for 1:1 calls with fans and brands. Setup takes about 3 minutes."
-              }
-              href="/dashboard/bookings"
-              cta={setupStarted ? "Open bookings" : "Set up bookings"}
-            />
-          </>
-        )}
-      </div>
-    </PageContainer>
-  );
+function greetingFor(time: number) {
+  const hour = new Date(time).getHours();
+  if (hour < 12) return "Good morning";
+  return hour < 17 ? "Good afternoon" : "Good evening";
 }
 
-function HomeCard({
-  icon,
-  title,
-  body,
-  href,
-  cta,
-}: {
-  icon: React.ReactNode;
-  title: string;
-  body: string;
-  href: string;
-  cta: string;
-}) {
+/** Dashboard home, as drawn behind the call pop-ups in C51 / C51b: a greeting over placeholder cards. */
+export function HomeOverview() {
+  const user = useSession((state) => state.user);
+  const now = useClock((state) => state.now);
+
   return (
-    <section className="rounded-2xl border border-border-default p-6">
-      <span className="flex size-9 items-center justify-center rounded-md bg-surface-sidebar text-text-primary">{icon}</span>
-      <h2 className="mt-5 text-step-title text-text-strong">{title}</h2>
-      <p className="mt-2 max-w-sm text-body-sm text-text-secondary">{body}</p>
-      <Link
-        href={href}
-        className="mt-6 inline-flex h-8 items-center gap-1.5 rounded-md border border-border-default px-3 text-button-sm text-text-strong transition-colors hover:bg-surface-hover"
-      >
-        {cta}
-        <ArrowUpRightIcon aria-hidden="true" size={14} />
-      </Link>
-    </section>
+    <div className="px-4 pb-16 pt-6 sm:px-8 lg:pl-[34px] lg:pr-10 lg:pt-8">
+      <h1 className="text-title-lg text-text-strong">
+        {greetingFor(now)}, {user?.firstName}
+      </h1>
+      <p className="mt-2 text-body-sm text-text-secondary lg:mt-[22px]">Here’s what’s happening with your page today.</p>
+
+      <div aria-hidden="true" className="mt-[23px] grid grid-cols-2 gap-[17px] lg:grid-cols-4">
+        {[0, 1, 2, 3].map((key) => (
+          <div key={key} className="h-[110px] rounded-lg border border-border-default p-5">
+            <Skeleton className="h-2.5 w-[90px] max-w-full" />
+            <Skeleton className="mt-2.5 h-[22px] w-[60px] bg-border-default!" />
+          </div>
+        ))}
+      </div>
+
+      <div aria-hidden="true" className="mt-[25px] grid grid-cols-1 gap-[17px] md:grid-cols-2">
+        {[0, 1].map((key) => (
+          <div key={key} className="h-[380px] rounded-lg border border-border-default p-5">
+            {LINES.map((width, line) => (
+              <Skeleton
+                key={line}
+                className={`h-2.5 max-w-full ${width} ${line === 0 ? "" : "mt-3 bg-border-default!"}`}
+              />
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }

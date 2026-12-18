@@ -5,10 +5,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowLeftIcon, CalendarIcon, CurrencyCircleDollarIcon, GlobeIcon } from "@phosphor-icons/react/ssr";
 import { Select } from "@/components/ui/Select";
+import { sendJson } from "@/lib/api";
 import { activeCalls } from "@/lib/calls";
 import { cn } from "@/lib/cn";
 import { cloneAvailability, TIMEZONES, type AvailabilityState } from "@/lib/availability";
+import { LATER_CALLS } from "@/features/bookings/seed";
 import { useAvailability } from "@/store/availabilityStore";
+import { useBookings } from "@/store/bookingsStore";
 import { useCalls } from "@/store/callsStore";
 import { useClock } from "@/store/clockStore";
 import { useLeaveGuard } from "@/store/leaveGuardStore";
@@ -20,19 +23,22 @@ import { BookingLinkPill } from "./BookingLinkPill";
 import { BookingRulesCard } from "./BookingRulesCard";
 import { UnavailableDaysCard } from "./UnavailableDaysCard";
 import { UnsavedModal } from "./UnsavedModal";
+import { useBackGuard } from "./useBackGuard";
 import { WeeklyHours } from "./WeeklyHours";
 
 type Tab = "availability" | "pricing";
 const SAVE_DELAY_MS = 1200;
 
 /** Pending navigation while the "Save changes?" modal is open. */
-type Pending = { kind: "leave"; href: string } | { kind: "tab"; tab: Tab } | null;
+type Pending = { kind: "leave"; href: string } | { kind: "tab"; tab: Tab } | { kind: "back" } | null;
 
 /** C5 – C27, C40 – C42: the availability editor (weekly hours, days off, booking rules) with the Pricing tab placeholder. */
 export function AvailabilityPage() {
   const router = useRouter();
   const saved = useAvailability((state) => state.saved);
   const save = useAvailability((state) => state.save);
+  const setupStarted = useBookings((state) => state.setupStarted);
+  const startSetup = useBookings((state) => state.startSetup);
   const upcoming = useCalls((state) => state.upcoming);
   const now = useClock((state) => state.now);
   const username = useSession((state) => state.user?.username ?? "");
@@ -43,34 +49,48 @@ export function AvailabilityPage() {
   const [saving, setSaving] = useState(false);
   const [addingDays, setAddingDays] = useState(false);
   const [pending, setPending] = useState<Pending>(null);
-  const saveTimer = useRef<number | null>(null);
+  /** Bumped to drop a save that is still in flight (the user discarded, or left the page). */
+  const generation = useRef(0);
 
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
 
+  // Until the first save, the starting hours can be saved as they are: that is what completes the bookings setup.
+  const canSave = dirty || !setupStarted;
+
   useEffect(
     () => () => {
-      if (saveTimer.current) window.clearTimeout(saveTimer.current);
+      generation.current += 1;
     },
     [],
   );
 
+  // `then` runs in the same tick as the store update, so the leave guards are released before React re-renders.
   const commit = useCallback(
-    (then?: () => void) => {
+    async (then?: () => void, minimumMs = 0) => {
+      const started = generation.current;
+      const [ok] = await Promise.all([
+        sendJson("/api/availability", "PUT", draft),
+        new Promise((resolve) => window.setTimeout(resolve, minimumMs)),
+      ]);
+      if (started !== generation.current) return;
+      if (!ok) {
+        showToast("Couldn’t save your availability. Please try again.");
+        return;
+      }
       save(draft);
+      startSetup();
       showToast("Availability saved · Your booked calls stay as they are", undefined, "saved");
       then?.();
     },
-    [draft, save, showToast],
+    [draft, save, startSetup, showToast],
   );
 
   // Header button: short "Saving…" state, then saved.
-  function saveWithDelay() {
-    if (saving || !dirty) return;
+  async function saveWithDelay() {
+    if (saving || !canSave) return;
     setSaving(true);
-    saveTimer.current = window.setTimeout(() => {
-      commit();
-      setSaving(false);
-    }, SAVE_DELAY_MS);
+    await commit(undefined, SAVE_DELAY_MS);
+    setSaving(false);
   }
 
   // Let the sidebar (and any other in-app link) ask before leaving with unsaved edits.
@@ -79,6 +99,13 @@ export function AvailabilityPage() {
     useLeaveGuard.getState().setGuard(dirty, requestLeave);
     return () => useLeaveGuard.getState().setGuard(false, null);
   }, [dirty, requestLeave]);
+
+  // Browser Back.
+  const backGuard = useBackGuard(
+    dirty,
+    () => setPending({ kind: "back" }),
+    () => router.replace("/dashboard/bookings"),
+  );
 
   // Browser reload / tab close.
   useEffect(() => {
@@ -99,19 +126,24 @@ export function AvailabilityPage() {
   function finishPending(action: "discard" | "save") {
     const target = pending;
     if (!target) return;
+    setPending(null);
     const proceed = () => {
-      setPending(null);
       if (target.kind === "tab") {
         setTab(target.tab);
+      } else if (target.kind === "back") {
+        backGuard.leave();
       } else {
         // The guard is released once `dirty` is false, so the navigation is not intercepted again.
         useLeaveGuard.getState().setGuard(false, null);
-        router.push(target.href);
+        if (backGuard.release()) router.replace(target.href);
+        else router.push(target.href);
       }
     };
     if (action === "save") {
-      commit(proceed);
+      void commit(proceed);
     } else {
+      generation.current += 1;
+      setSaving(false);
       setDraft(cloneAvailability(saved));
       proceed();
     }
@@ -153,13 +185,13 @@ export function AvailabilityPage() {
           <button
             type="button"
             onClick={saveWithDelay}
-            disabled={!dirty || saving}
+            disabled={!canSave || saving}
             aria-live="polite"
             className={cn(
               "h-[39px] rounded-md px-[18px] text-button-md transition-colors disabled:cursor-not-allowed",
               saving
                 ? "min-w-[92px] bg-surface-inverse-raised px-[18px] text-text-inverse"
-                : dirty
+                : canSave
                   ? "bg-button-primary text-text-inverse hover:bg-button-primary-hover"
                   : "bg-button-disabled-save text-text-disabled",
             )}
@@ -227,7 +259,7 @@ export function AvailabilityPage() {
       {addingDays ? (
         <AddUnavailableModal
           existing={draft.unavailable}
-          upcoming={activeCalls(upcoming, now)}
+          upcoming={[...activeCalls(upcoming, now), ...LATER_CALLS]}
           now={now}
           onClose={() => setAddingDays(false)}
           onAdd={({ start, end, note }) => {
@@ -244,7 +276,7 @@ export function AvailabilityPage() {
 
       {pending ? (
         <UnsavedModal
-          variant={pending.kind}
+          variant={pending.kind === "tab" ? "tab" : "leave"}
           onStay={() => setPending(null)}
           onDiscard={() => finishPending("discard")}
           onSave={() => finishPending("save")}
