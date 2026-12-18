@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { Check, ChevronDown } from "lucide-react";
+import { CheckIcon, CaretDownIcon } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/cn";
 
 export interface SelectOption {
@@ -158,7 +158,7 @@ export function Select({
       >
         {icon}
         <span className="flex-1 truncate">{selected?.label}</span>
-        <ChevronDown aria-hidden="true" size={14} strokeWidth={1.25} className={cn("shrink-0 text-text-secondary", chevronClassName)} />
+        <CaretDownIcon aria-hidden="true" size={14} className={cn("shrink-0 text-text-secondary", chevronClassName)} />
       </button>
       {open ? (
         <div
@@ -197,7 +197,7 @@ export function Select({
               >
                 <span>{option.label}</span>
                 {option.hint ? <span className="text-micro text-text-disabled">{option.hint}</span> : null}
-                {option.value === value ? <Check aria-hidden="true" size={14} strokeWidth={1.5} /> : null}
+                {option.value === value ? <CheckIcon aria-hidden="true" size={14} /> : null}
               </li>
             ))}
           </ul>

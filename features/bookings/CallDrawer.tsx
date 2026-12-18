@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, Phone, Video, Wallet, X } from "lucide-react";
+import { CalendarIcon, PhoneIcon, VideoCameraIcon, WalletIcon, XIcon } from "@phosphor-icons/react/ssr";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { formatDay, formatInr, formatRange, parseLocal } from "@/lib/time";
@@ -10,7 +10,7 @@ import { Detail } from "./RequestDrawer";
 /** Details panel for an already-booked call (opened from "Details" in the upcoming list). */
 export function CallDrawer({ call, onClose }: { call: UpcomingCall; onClose: () => void }) {
   const start = parseLocal(call.start);
-  const KindIcon = call.kind === "video" ? Video : Phone;
+  const KindIcon = call.kind === "video" ? VideoCameraIcon : PhoneIcon;
   const titleId = "call-drawer-title";
 
   return (
@@ -41,22 +41,22 @@ export function CallDrawer({ call, onClose }: { call: UpcomingCall; onClose: () 
             aria-label="Close"
             className="-mr-2.5 -mt-1 flex size-8 shrink-0 items-center justify-center rounded-md text-text-secondary hover:bg-surface-hover"
           >
-            <X aria-hidden="true" size={18} strokeWidth={1.5} />
+            <XIcon aria-hidden="true" size={18} />
           </button>
         </header>
         <div className="mt-[19px] border-t border-border-default pt-[21px]">
           <dl className="flex flex-col gap-2.5">
-            <Detail icon={<KindIcon size={14} strokeWidth={1.25} />} label="Call">
+            <Detail icon={<KindIcon size={15} />} label="Call">
               <span className="text-body-md font-semibold text-text-strong">
                 {call.kind === "video" ? "Video call" : "Voice call"} · {call.minutes} min
               </span>
             </Detail>
-            <Detail icon={<CalendarDays size={14} strokeWidth={1.25} />} label="When">
+            <Detail icon={<CalendarIcon size={15} />} label="When">
               <span className="text-body-md font-semibold text-text-strong">
                 {formatDay(start)} · {formatRange(start, call.minutes)} IST
               </span>
             </Detail>
-            <Detail icon={<Wallet size={14} strokeWidth={1.25} />} label="Payment">
+            <Detail icon={<WalletIcon size={15} />} label="Payment">
               <span className="text-body-md font-semibold text-text-strong">{formatInr(call.price)} paid</span>
               <span className="mt-0.5 block text-small text-text-tertiary">Released to you after the call ends.</span>
             </Detail>

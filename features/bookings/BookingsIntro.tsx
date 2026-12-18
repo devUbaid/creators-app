@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, CalendarDays, Handshake } from "lucide-react";
+import { ArrowUpRightIcon, CalendarIcon, HandshakeIcon } from "@phosphor-icons/react/ssr";
 import { Button } from "@/components/ui/Button";
 
 interface BookingsIntroProps {
@@ -39,7 +39,7 @@ function Hero({ onSetup }: BookingsIntroProps) {
         </p>
         <Button variant="light" size="hero" className="mt-[17px]" onClick={onSetup}>
           Set up bookings
-          <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.5} />
+          <ArrowUpRightIcon aria-hidden="true" size={16} />
         </Button>
         <p className="mt-[18px] text-caption text-[#9695a0]">
           Takes about 3 minutes. Nothing goes live until you share your link.
@@ -89,7 +89,7 @@ function HeroArt() {
         className="absolute flex h-[26px] w-[162px] items-center justify-center gap-1.5 rounded-full bg-surface-raised text-micro-medium text-text-strong"
         style={{ right: 104, top: 262 }}
       >
-        <Handshake size={13} strokeWidth={1.5} />
+        <HandshakeIcon size={12} />
         Nike wants a collab call
       </div>
     </div>
@@ -121,7 +121,7 @@ function GetStarted({ onSetup }: BookingsIntroProps) {
             Pick when people can book you and what each call costs — all on one page.
           </p>
           <Button size="cta" className="mt-[25px]" onClick={onSetup}>
-            <CalendarDays aria-hidden="true" size={14} strokeWidth={1.5} />
+            <CalendarIcon aria-hidden="true" size={14} />
             Set hours &amp; prices
           </Button>
         </li>

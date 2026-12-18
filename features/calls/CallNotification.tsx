@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { X } from "lucide-react";
+import { XIcon } from "@phosphor-icons/react/ssr";
 import { Button } from "@/components/ui/Button";
 import { CallKindIcon, InitialAvatar } from "@/features/bookings/parts";
 import { activeCalls, callPhase, firstName } from "@/lib/calls";
@@ -76,7 +76,7 @@ export function CallNotification() {
               onClick={() => dismiss(key)}
               className="-mr-1 -mt-1 flex size-6 shrink-0 items-center justify-center rounded-md text-text-tertiary hover:bg-surface-hover"
             >
-              <X aria-hidden="true" size={19} strokeWidth={1.25} />
+              <XIcon aria-hidden="true" size={19} />
             </button>
           </div>
           <div className="mt-3 grid grid-cols-2 gap-2">

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { CalendarDays, ChevronRight } from "lucide-react";
+import { CalendarIcon, CaretRightIcon } from "@phosphor-icons/react/ssr";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { activeCalls, firstName } from "@/lib/calls";
 import { cn } from "@/lib/cn";
@@ -84,7 +84,7 @@ export function BookingsLanding() {
           href="/dashboard/bookings/availability"
           className="flex h-[41px] items-center gap-[9px] rounded-md border border-border-default bg-surface-raised px-[18px] text-button-md text-text-strong transition-colors hover:bg-surface-hover"
         >
-          <CalendarDays aria-hidden="true" size={15} strokeWidth={1.25} />
+          <CalendarIcon aria-hidden="true" size={16} />
           Manage availability &amp; Pricing
         </Link>
       }
@@ -103,7 +103,7 @@ export function BookingsLanding() {
               className="flex h-5 items-center gap-1 rounded-sm text-body-sm-medium text-text-primary"
             >
               Past calls
-              <ChevronRight aria-hidden="true" size={14} strokeWidth={1.5} />
+              <CaretRightIcon aria-hidden="true" size={12} />
             </Link>
           </div>
 

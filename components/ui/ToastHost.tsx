@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { Check } from "lucide-react";
+import { CheckIcon } from "@phosphor-icons/react/ssr";
 import { useToast } from "@/store/toastStore";
 
 const VISIBLE_MS = 6000;
@@ -26,7 +26,7 @@ export function ToastHost() {
             toast.tone === "saved" ? "bg-surface-success-deep" : "bg-surface-success"
           }`}
         >
-          <Check aria-hidden="true" size={16} strokeWidth={1.5} className="shrink-0" />
+          <CheckIcon aria-hidden="true" size={16} className="shrink-0" />
           <span>{toast.text}</span>
           {toast.action ? (
             <button

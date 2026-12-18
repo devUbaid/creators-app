@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/cn";
 import { dayKey } from "@/lib/availability";
 
@@ -50,7 +50,7 @@ export function RangeCalendar({ minDay, initialMonth, start, end, isDisabled, on
           onClick={() => setCursor(new Date(year, month - 1, 1))}
           className="flex size-7 items-center justify-center rounded-md text-text-secondary hover:bg-surface-hover disabled:opacity-30"
         >
-          <ChevronLeft aria-hidden="true" size={16} strokeWidth={1.25} />
+          <CaretLeftIcon aria-hidden="true" size={16} />
         </button>
         <p aria-live="polite" className="text-card-title text-text-strong">
           {MONTH_FMT.format(cursor)}
@@ -61,7 +61,7 @@ export function RangeCalendar({ minDay, initialMonth, start, end, isDisabled, on
           onClick={() => setCursor(new Date(year, month + 1, 1))}
           className="flex size-7 items-center justify-center rounded-md text-text-secondary hover:bg-surface-hover"
         >
-          <ChevronRight aria-hidden="true" size={16} strokeWidth={1.25} />
+          <CaretRightIcon aria-hidden="true" size={16} />
         </button>
       </div>
 

@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { Wallet, X } from "lucide-react";
+import { WalletIcon, XIcon } from "@phosphor-icons/react/ssr";
 import { Button } from "@/components/ui/Button";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { Modal } from "@/components/ui/Modal";
@@ -72,7 +72,7 @@ export function DeclineModal({ request, onCancel, onConfirm }: DeclineModalProps
             aria-label="Close"
             className="-mr-1 -mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-md text-text-secondary hover:bg-surface-hover"
           >
-            <X aria-hidden="true" size={18} strokeWidth={1.5} />
+            <XIcon aria-hidden="true" size={18} />
           </button>
         </div>
 
@@ -137,7 +137,7 @@ export function DeclineModal({ request, onCancel, onConfirm }: DeclineModalProps
         />
 
         <p className="mt-4 flex items-center gap-2 rounded-md bg-surface-sidebar px-3.5 py-[11px] text-small text-text-primary">
-          <Wallet aria-hidden="true" size={14} strokeWidth={1.25} className="shrink-0" />
+          <WalletIcon aria-hidden="true" size={14} className="shrink-0" />
           {firstName} gets {request.pronoun} {formatInr(request.price)} back automatically. The slot opens up for others.
         </p>
 

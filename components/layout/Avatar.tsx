@@ -11,13 +11,13 @@ interface AvatarProps {
   className?: string;
 }
 
-/** 32px dark circle with initials (or the uploaded photo). */
+/** 32px dark circle with initials (or the uploaded photo), used by the sidebar. */
 export function Avatar({ firstName, lastName, src, className }: AvatarProps) {
   return (
     <span
       aria-hidden="true"
       className={cn(
-        "flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-inverse text-small font-semibold text-text-inverse",
+        "flex size-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-surface-avatar font-account text-[12px] font-semibold tracking-[0.12px] text-text-inverse",
         className,
       )}
     >

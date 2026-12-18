@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Plus, ShieldCheck } from "lucide-react";
+import { PlusIcon, ShieldIcon } from "@phosphor-icons/react/ssr";
 import { Checkbox } from "@/components/ui/Checkbox";
 import { cn } from "@/lib/cn";
 import {
@@ -115,7 +115,7 @@ export function WeeklyHours({ weekly, onChange }: WeeklyHoursProps) {
                           onClick={() => setEditing({ day, index: null })}
                           className="flex size-[30px] items-center justify-center rounded-md border border-border-default bg-surface-raised text-text-primary hover:bg-surface-hover"
                         >
-                          <Plus aria-hidden="true" size={14} strokeWidth={1.5} />
+                          <PlusIcon aria-hidden="true" size={14} />
                         </button>
                       ) : null}
                     </div>
@@ -188,7 +188,7 @@ export function WeeklyHours({ weekly, onChange }: WeeklyHoursProps) {
       </ul>
 
       <p className="mt-[17px] flex items-start gap-2.5 rounded-md bg-surface-stat px-4 py-3 text-[12px] leading-[18px] text-text-primary">
-        <ShieldCheck aria-hidden="true" size={14} strokeWidth={1.25} className="mt-[2px] shrink-0" />
+        <ShieldIcon aria-hidden="true" size={14} className="mt-[2px] shrink-0" />
         Changes to your hours only apply to new bookings — calls already booked won’t change. Every request needs your
         approval, and unanswered requests expire after 48h or 2h before the call.
       </p>

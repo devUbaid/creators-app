@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useState } from "react";
-import { CalendarDays, TriangleAlert, X } from "lucide-react";
+import { CalendarIcon, WarningIcon, XIcon } from "@phosphor-icons/react/ssr";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { RangeCalendar } from "@/components/ui/RangeCalendar";
@@ -88,7 +88,7 @@ export function AddUnavailableModal({ existing, upcoming, now, onClose, onAdd }:
             aria-label="Close"
             className="-mr-1 flex size-8 shrink-0 items-center justify-center rounded-md text-text-secondary hover:bg-surface-hover"
           >
-            <X aria-hidden="true" size={18} strokeWidth={1.5} />
+            <XIcon aria-hidden="true" size={18} />
           </button>
         </div>
 
@@ -115,7 +115,7 @@ export function AddUnavailableModal({ existing, upcoming, now, onClose, onAdd }:
             role="status"
             className="mt-[19px] flex items-center gap-2 rounded-md bg-surface-sidebar px-3.5 py-[9px] text-caption-medium font-semibold text-text-strong"
           >
-            <CalendarDays aria-hidden="true" size={14} strokeWidth={1.25} />
+            <CalendarIcon aria-hidden="true" size={14} />
             {lo === hi ? summaryDay(lo) : `${summaryDay(lo)} – ${summaryDay(hi)}`} · {dayCount} {dayCount === 1 ? "day" : "days"}{" "}
             unavailable
           </p>
@@ -138,7 +138,7 @@ export function AddUnavailableModal({ existing, upcoming, now, onClose, onAdd }:
         {conflicts.length > 0 ? (
           <div role="alert" className="mt-4 rounded-xl border border-border-warning bg-surface-warning px-4 py-3.5 text-text-warning">
             <p className="flex items-center gap-2 text-caption-medium font-semibold">
-              <TriangleAlert aria-hidden="true" size={14} strokeWidth={1.5} />
+              <WarningIcon aria-hidden="true" size={14} />
               {conflicts.length} booked {conflicts.length === 1 ? "call falls" : "calls fall"} on these days
             </p>
             <ul className="mt-2 flex flex-col gap-1">

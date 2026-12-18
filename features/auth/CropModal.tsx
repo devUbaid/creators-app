@@ -167,7 +167,7 @@ export function CropModal({ file, onCancel, onSave }: CropModalProps) {
       {failed ? (
         <div className="mt-5 flex aspect-square flex-col items-center justify-center rounded-xl bg-surface-muted pb-1" role="alert">
           <span className="flex size-14 items-center justify-center rounded-full bg-surface-raised text-text-primary">
-            <WarningIcon size={30} strokeWidth={0.85} />
+            <WarningIcon size={30} weight="thin" />
           </span>
           <span className="mt-3 text-body-sm-medium text-text-primary">Upload failed</span>
         </div>

@@ -1,20 +1,20 @@
 import {
-  BookOpen,
-  CalendarDays,
-  ChartNoAxesColumn,
-  Handshake,
-  House,
-  Images,
-  MessageCircle,
-  Wallet,
-  Zap,
-  type LucideIcon,
-} from "lucide-react";
+  BookOpenIcon,
+  CalendarIcon,
+  ChartBarIcon,
+  HandshakeIcon,
+  HouseIcon,
+  ImagesIcon,
+  ChatCircleDotsIcon,
+  WalletIcon,
+  LightningIcon,
+} from "@phosphor-icons/react/ssr";
+import type { Icon } from "@phosphor-icons/react";
 
 export interface NavItem {
   label: string;
   href: string;
-  icon: LucideIcon;
+  icon: Icon;
   /** Red count badge (mock). */
   badge?: number;
 }
@@ -28,25 +28,25 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: "Overview",
     items: [
-      { label: "Home", href: "/dashboard", icon: House },
-      { label: "Bookings", href: "/dashboard/bookings", icon: CalendarDays },
-      { label: "Messages", href: "/dashboard/messages", icon: MessageCircle },
-      { label: "Analytics", href: "/dashboard/analytics", icon: ChartNoAxesColumn },
+      { label: "Home", href: "/dashboard", icon: HouseIcon },
+      { label: "Bookings", href: "/dashboard/bookings", icon: CalendarIcon },
+      { label: "Messages", href: "/dashboard/messages", icon: ChatCircleDotsIcon },
+      { label: "Analytics", href: "/dashboard/analytics", icon: ChartBarIcon },
     ],
   },
   {
     label: "Main",
     items: [
-      { label: "Brands & Work", href: "/dashboard/brands", icon: Handshake, badge: 3 },
-      { label: "DM Automation", href: "/dashboard/dm-automation", icon: Zap },
-      { label: "Scheduling Posts", href: "/dashboard/scheduling-posts", icon: Images },
+      { label: "Brands & Work", href: "/dashboard/brands", icon: HandshakeIcon, badge: 3 },
+      { label: "DM Automation", href: "/dashboard/dm-automation", icon: LightningIcon },
+      { label: "Scheduling Posts", href: "/dashboard/scheduling-posts", icon: ImagesIcon },
     ],
   },
   {
     label: "More",
     items: [
-      { label: "Wallet & Earnings", href: "/dashboard/wallet", icon: Wallet },
-      { label: "Learn & Earn", href: "/dashboard/learn", icon: BookOpen },
+      { label: "Wallet & Earnings", href: "/dashboard/wallet", icon: WalletIcon },
+      { label: "Learn & Earn", href: "/dashboard/learn", icon: BookOpenIcon },
     ],
   },
 ];

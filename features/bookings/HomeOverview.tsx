@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, CalendarDays, Globe } from "lucide-react";
+import { ArrowUpRightIcon, CalendarIcon, GlobeIcon } from "@phosphor-icons/react/ssr";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useBookings } from "@/store/bookingsStore";
@@ -42,14 +42,14 @@ export function HomeOverview() {
         ) : (
           <>
             <HomeCard
-              icon={<Globe aria-hidden="true" size={18} strokeWidth={1.5} />}
+              icon={<GlobeIcon aria-hidden="true" size={18} />}
               title="Your website"
               body={`creators.app/${user?.username} is live. Change its colour and font any time.`}
               href="/onboarding/website"
               cta="Edit website"
             />
             <HomeCard
-              icon={<CalendarDays aria-hidden="true" size={18} strokeWidth={1.5} />}
+              icon={<CalendarIcon aria-hidden="true" size={18} />}
               title="Bookings"
               body={
                 setupStarted
@@ -89,7 +89,7 @@ function HomeCard({
         className="mt-6 inline-flex h-8 items-center gap-1.5 rounded-md border border-border-default px-3 text-button-sm text-text-strong transition-colors hover:bg-surface-hover"
       >
         {cta}
-        <ArrowUpRight aria-hidden="true" size={14} strokeWidth={1.5} />
+        <ArrowUpRightIcon aria-hidden="true" size={14} />
       </Link>
     </section>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import type { ReactNode } from "react";
-import { CalendarDays, Clock, Video, Phone, Wallet, X } from "lucide-react";
+import { CalendarIcon, ClockIcon, VideoCameraIcon, PhoneIcon, WalletIcon, XIcon } from "@phosphor-icons/react/ssr";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { formatDay, formatInr, formatRange, parseLocal } from "@/lib/time";
@@ -21,7 +21,7 @@ export function RequestDrawer({ request, onClose, onDecline, onAccept }: Request
   const start = parseLocal(request.start);
   const firstName = request.name.split(" ")[0];
   const respondHours = Math.max(0, Math.floor((parseLocal(request.respondBy) - now) / 3_600_000));
-  const KindIcon = request.kind === "video" ? Video : Phone;
+  const KindIcon = request.kind === "video" ? VideoCameraIcon : PhoneIcon;
   const kindLabel = request.kind === "video" ? "Video call" : "Voice call";
   const titleId = "request-drawer-title";
 
@@ -53,7 +53,7 @@ export function RequestDrawer({ request, onClose, onDecline, onAccept }: Request
                 {request.context}
               </span>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-surface-warning px-2.5 py-[2px] text-micro-medium text-text-warning">
-                <Clock aria-hidden="true" size={11} strokeWidth={1.5} />
+                <ClockIcon aria-hidden="true" size={11} />
                 Respond in {respondHours}h
               </span>
             </div>
@@ -64,18 +64,18 @@ export function RequestDrawer({ request, onClose, onDecline, onAccept }: Request
             aria-label="Close"
             className="-mr-2.5 -mt-1 flex size-8 shrink-0 items-center justify-center rounded-md text-text-secondary hover:bg-surface-hover"
           >
-            <X aria-hidden="true" size={18} strokeWidth={1.5} />
+            <XIcon aria-hidden="true" size={18} />
           </button>
         </header>
 
         <div className="mt-[19px] border-t border-border-default pt-[21px]">
           <dl className="flex flex-col gap-2.5">
-            <Detail icon={<KindIcon size={14} strokeWidth={1.25} />} label="Call">
+            <Detail icon={<KindIcon size={15} />} label="Call">
               <span className="text-[14px] font-semibold text-text-strong">
                 {kindLabel} · {request.minutes} min
               </span>
             </Detail>
-            <Detail icon={<CalendarDays size={14} strokeWidth={1.25} />} label="When">
+            <Detail icon={<CalendarIcon size={15} />} label="When">
               <span className="text-body-md font-semibold text-text-strong">
                 {formatDay(start)} · {formatRange(start, request.minutes)} IST
               </span>
@@ -86,7 +86,7 @@ export function RequestDrawer({ request, onClose, onDecline, onAccept }: Request
                 </span>
               ) : null}
             </Detail>
-            <Detail icon={<Wallet size={14} strokeWidth={1.25} />} label="Payment">
+            <Detail icon={<WalletIcon size={15} />} label="Payment">
               <span className="text-body-md font-semibold text-text-strong">{formatInr(request.price)} paid</span>
               <span className="mt-0.5 block text-small text-text-tertiary">
                 Held safely until you accept. Refunded to {firstName} automatically if you decline.

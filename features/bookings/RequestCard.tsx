@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, Check, ChevronRight, Clock } from "lucide-react";
+import { CalendarIcon, CheckIcon, CaretRightIcon, ClockIcon } from "@phosphor-icons/react/ssr";
 import { Button } from "@/components/ui/Button";
 import { formatDay, formatInr, formatRange, parseLocal } from "@/lib/time";
 import { useClock } from "@/store/clockStore";
@@ -44,7 +44,7 @@ export function RequestCard({ request, focused, showCheck, onView, onAccept, onD
               <h3 className="text-card-title text-text-strong">{request.name}</h3>
             </div>
             <p className="flex items-center gap-1.5 text-micro-medium text-text-primary">
-              <CallKindIcon kind={request.kind} size={14} className="text-text-secondary" />
+              <CallKindIcon kind={request.kind} size={12} className="text-text-secondary" />
               <span className="font-normal">
                 {request.kind === "video" ? "Video" : "Voice"} · {request.minutes} min
               </span>
@@ -57,20 +57,20 @@ export function RequestCard({ request, focused, showCheck, onView, onAccept, onD
         <div className="flex shrink-0 flex-col items-end gap-1.5">
           <p className="mt-px text-card-title text-text-strong">{formatInr(request.price)}</p>
           <p className="flex h-[22px] items-center gap-1.5 rounded-full bg-surface-warning px-[8.5px] text-chip text-text-warning">
-            <Clock aria-hidden="true" size={11} strokeWidth={1.5} />
+            <ClockIcon aria-hidden="true" size={11} />
             Respond in {respondHours}h
           </p>
         </div>
       </div>
 
       <p className="mt-3 flex items-center gap-2 text-caption text-text-primary">
-        <CalendarDays aria-hidden="true" size={14} strokeWidth={1.25} className="shrink-0 text-text-secondary" />
+        <CalendarIcon aria-hidden="true" size={14} className="shrink-0 text-text-secondary" />
         {formatDay(start)} · {formatRange(start, request.minutes)}
       </p>
 
       {request.otherRequests > 0 ? (
         <p className="mt-[7px] inline-flex items-center gap-1.5 rounded-sm bg-surface-sidebar py-[3px] pl-2.5 pr-[16px] text-micro text-text-primary">
-          <Clock aria-hidden="true" size={11} strokeWidth={1.25} />
+          <ClockIcon aria-hidden="true" size={11} />
           {request.otherRequests} other request{request.otherRequests > 1 ? "s" : ""} for this time · the first one you
           accept gets the slot
         </p>
@@ -86,14 +86,14 @@ export function RequestCard({ request, focused, showCheck, onView, onAccept, onD
           className="flex items-center gap-1 rounded-sm text-caption-medium text-text-primary hover:text-text-strong"
         >
           View details
-          <ChevronRight aria-hidden="true" size={14} strokeWidth={1.5} />
+          <CaretRightIcon aria-hidden="true" size={12} />
         </button>
         <div className="flex gap-2.5">
           <Button variant="outline" size="action" onClick={onDecline} aria-label={`Decline ${firstName}'s request`}>
             Decline
           </Button>
           <Button size="action" onClick={onAccept} aria-label={`Accept ${firstName}'s request`}>
-            {showCheck ? <Check aria-hidden="true" size={14} strokeWidth={1.5} /> : null}
+            {showCheck ? <CheckIcon aria-hidden="true" size={14} /> : null}
             Accept
           </Button>
         </div>

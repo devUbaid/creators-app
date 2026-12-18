@@ -28,6 +28,8 @@ export function CopyHoursPopover({ source, weekly, onApply, onClose }: CopyHours
   const titleId = useId();
 
   useEffect(() => {
+    // On a phone the popover runs past the fold: bring its buttons into view (no scroll when it already fits).
+    rootRef.current?.scrollIntoView({ block: "nearest" });
     rootRef.current?.querySelector<HTMLElement>("input:not(:disabled)")?.focus({ preventScroll: true });
     const onPointer = (event: MouseEvent) => {
       const target = event.target as HTMLElement;
@@ -56,7 +58,7 @@ export function CopyHoursPopover({ source, weekly, onApply, onClose }: CopyHours
       ref={rootRef}
       role="dialog"
       aria-labelledby={titleId}
-      className="absolute right-0 top-11 sm:top-[calc(100%+30px)] z-30 w-[278px] animate-fade-in rounded-xl border border-border-default bg-surface-raised p-4 shadow-elevation-lg"
+      className="absolute right-0 top-11 sm:top-[calc(100%+30px)] z-40 w-[278px] animate-fade-in rounded-xl border border-border-default bg-surface-raised p-4 shadow-elevation-lg"
     >
       <h3 id={titleId} className="text-card-title leading-5 text-text-strong">
         Copy {source}’s hours to

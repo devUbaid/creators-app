@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
-import { Clock, Ellipsis } from "lucide-react";
+import { ClockIcon, DotsThreeIcon } from "@phosphor-icons/react/ssr";
 import { Button } from "@/components/ui/Button";
 import { useJoinCall } from "@/features/calls/useJoinCall";
 import { callPhase, type CallPhase } from "@/lib/calls";
@@ -113,7 +113,7 @@ export function UpcomingList({ calls, onDetails, onCancel }: UpcomingListProps) 
                 <div className="min-w-0">
                   <p className="truncate text-[14px] font-medium leading-5 text-text-strong">{call.name}</p>
                   <p className="mt-0.5 flex items-center gap-[7px] text-caption text-text-secondary">
-                    <CallKindIcon kind={call.kind} size={14} />
+                    <CallKindIcon kind={call.kind} size={13} />
                     <span className="sm:truncate">
                       {formatRange(start, call.minutes)} · {call.kind === "video" ? "Video" : "Voice"} · {call.minutes} min
                       · {formatInr(call.price)}
@@ -143,7 +143,7 @@ export function UpcomingList({ calls, onDetails, onCancel }: UpcomingListProps) 
                     onClick={() => setMenuFor(menuOpen ? null : call.id)}
                     className="flex size-9 shrink-0 items-center justify-center rounded-md text-text-secondary hover:bg-surface-hover aria-expanded:bg-surface-hover"
                   >
-                    <Ellipsis aria-hidden="true" size={16} strokeWidth={1.5} />
+                    <DotsThreeIcon aria-hidden="true" size={16} />
                   </button>
                   {menuOpen ? (
                     <div
@@ -225,12 +225,12 @@ function RowStatus({ call, phase, isToday, now, onDetails, onJoin }: RowStatusPr
           {live ? (
             <span aria-hidden="true" className="size-1.5 rounded-full bg-surface-danger" />
           ) : (
-            <Clock aria-hidden="true" size={13} strokeWidth={1.25} />
+            <ClockIcon aria-hidden="true" size={12} />
           )}
           {live ? "Live" : `Starts in ${formatCountdown(start - now)}`}
         </p>
         <Button variant={live ? "danger" : "primary"} size="action" className="shrink-0" onClick={onJoin}>
-          <CallKindIcon kind={call.kind} size={14} />
+          <CallKindIcon kind={call.kind} size={13} />
           {live ? "Join now" : "Join"}
         </Button>
       </>
@@ -240,7 +240,7 @@ function RowStatus({ call, phase, isToday, now, onDetails, onJoin }: RowStatusPr
   if (isToday) {
     return (
       <p className="hidden shrink-0 items-center gap-1.5 text-helper-medium text-text-primary sm:mr-3 sm:flex">
-        <Clock aria-hidden="true" size={13} strokeWidth={1.25} />
+        <ClockIcon aria-hidden="true" size={12} />
         Starts in {formatCountdown(start - now)}
       </p>
     );

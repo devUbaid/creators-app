@@ -2,7 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { SlidersHorizontal, X } from "lucide-react";
+import { SlidersHorizontalIcon, XIcon } from "@phosphor-icons/react/ssr";
 import { DEMO_NOW, formatDay, formatTime, MINUTE } from "@/lib/time";
 import { useAvailability } from "@/store/availabilityStore";
 import { useBookings } from "@/store/bookingsStore";
@@ -91,7 +91,7 @@ export function DemoPanel() {
               onClick={() => setOpen(false)}
               className="flex size-6 items-center justify-center rounded-md text-text-muted hover:bg-surface-hover"
             >
-              <X aria-hidden="true" size={15} strokeWidth={1.5} />
+              <XIcon aria-hidden="true" size={15} />
             </button>
           </div>
           <p role="status" className="mt-1 text-small text-text-secondary">
@@ -132,7 +132,7 @@ export function DemoPanel() {
         onClick={() => setOpen((current) => !current)}
         className="flex h-9 items-center gap-2 rounded-full bg-button-primary px-4 text-button-sm text-text-inverse shadow-elevation-md hover:bg-button-primary-hover"
       >
-        <SlidersHorizontal aria-hidden="true" size={14} strokeWidth={1.5} />
+        <SlidersHorizontalIcon aria-hidden="true" size={14} />
         Demo
       </button>
     </div>

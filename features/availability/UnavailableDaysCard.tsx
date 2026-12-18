@@ -1,6 +1,6 @@
 "use client";
 
-import { X } from "lucide-react";
+import { XIcon } from "@phosphor-icons/react/ssr";
 import { Button } from "@/components/ui/Button";
 import { fromDayKey, type UnavailableRange } from "@/lib/availability";
 
@@ -49,7 +49,7 @@ export function UnavailableDaysCard({ ranges, onAdd, onRemove }: UnavailableDays
                 onClick={() => onRemove(range.id)}
                 className="flex size-7 shrink-0 items-center justify-center rounded-md text-text-muted hover:bg-surface-hover hover:text-text-primary"
               >
-                <X aria-hidden="true" size={14} strokeWidth={1.5} />
+                <XIcon aria-hidden="true" size={14} />
               </button>
             </li>
           ))}

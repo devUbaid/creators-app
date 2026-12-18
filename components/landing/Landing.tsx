@@ -7,7 +7,7 @@ export function Landing() {
   return (
     <div className="min-h-dvh bg-surface-page text-[#333333]">
       <header className="flex h-[65px] items-center bg-[#f5f5f5] px-6">
-        <div aria-hidden="true" className="h-6 w-[110px] shrink-0 bg-[#bfbfbf]" />
+        <div aria-hidden="true" className="h-6 w-[72px] shrink-0 sm:w-[110px] bg-[#bfbfbf]" />
         <nav aria-label="Primary" className="ml-[283px] hidden bg-white lg:block">
           <ul className="flex text-[14px] leading-[17px] text-[#737373]">
             {NAV.map((item, index) => (
@@ -23,14 +23,14 @@ export function Landing() {
           <Link
             href="/?auth=email"
             scroll={false}
-            className="px-4 py-2 text-[14px] leading-[17px] text-[#1f201f] hover:underline"
+            className="whitespace-nowrap px-2 py-2 sm:px-4 text-[14px] leading-[17px] text-[#1f201f] hover:underline"
           >
             Sign In
           </Link>
           <Link
             href="/?auth=email"
             scroll={false}
-            className="flex h-[33px] items-center rounded-[6px] bg-[#1e1e1e] px-4 text-[14px] font-medium leading-[17px] text-white transition-colors hover:bg-[#3a3a3a]"
+            className="flex h-[33px] items-center whitespace-nowrap rounded-[6px] bg-[#1e1e1e] px-3 sm:px-4 text-[14px] font-medium leading-[17px] text-white transition-colors hover:bg-[#3a3a3a]"
           >
             Join as a Creator
           </Link>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
-import { ChevronRight, ChevronsUpDown, LogOut } from "lucide-react";
+import { CaretRightIcon, CaretDownIcon, CaretUpIcon, SignOutIcon } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/cn";
 import { useLeaveGuard } from "@/store/leaveGuardStore";
 import { useSession } from "@/store/sessionStore";
@@ -71,7 +71,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
                           : "h-[42px] border-transparent hover:bg-surface-hover",
                       )}
                     >
-                      <Icon aria-hidden="true" size={16} strokeWidth={1.25} className="shrink-0" />
+                      <Icon aria-hidden="true" size={16} className="shrink-0" />
                       <span className="flex-1 truncate">{item.label}</span>
                       {item.badge ? (
                         <span className="flex size-[18px] items-center justify-center rounded-full bg-surface-badge text-micro-medium text-text-inverse">
@@ -106,11 +106,15 @@ function WebsiteCard({ onNavigate }: { onNavigate?: () => void }) {
         onClick={guarded("/onboarding/website")}
         className="mt-[15px] flex h-14 items-center gap-[10px] rounded-md border border-border-default bg-surface-raised px-[11px] transition-colors hover:bg-surface-hover"
       >
-        <Avatar firstName={user?.firstName ?? ""} lastName={user?.lastName ?? ""} src={user?.avatarUrl} />
-        <span className="min-w-0 flex-1 truncate text-link-sm font-normal text-text-primary">
+        <Avatar
+          firstName={user?.firstName ?? ""}
+          lastName={user?.lastName ?? ""}
+          src={user?.avatarUrl}
+        />
+        <span className="min-w-0 flex-1 truncate font-account text-[13px] font-medium leading-[18px] text-text-primary">
           creators.app/{user?.username}
         </span>
-        <ChevronRight aria-hidden="true" size={16} strokeWidth={1.25} className="shrink-0 text-text-secondary" />
+        <CaretRightIcon aria-hidden="true" size={16} className="shrink-0 text-text-secondary" />
       </Link>
     </div>
   );
@@ -159,7 +163,7 @@ function UserCard() {
             }}
             className="flex h-9 w-full items-center gap-2 rounded-sm px-2.5 text-body-sm text-text-primary hover:bg-surface-hover"
           >
-            <LogOut aria-hidden="true" size={16} strokeWidth={1.25} />
+            <SignOutIcon aria-hidden="true" size={16} />
             Sign out
           </button>
         </div>
@@ -170,18 +174,21 @@ function UserCard() {
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
         onClick={() => setOpen((value) => !value)}
-        className="flex h-[63px] w-full items-center gap-3 rounded-md border border-border-default bg-surface-raised px-[10px] text-left transition-colors hover:bg-surface-hover"
+        className="flex h-[63px] w-full items-center justify-between rounded-md border border-border-default bg-surface-raised px-[10px] text-left transition-colors hover:bg-surface-hover"
       >
         <Avatar firstName={user.firstName} lastName={user.lastName} src={user.avatarUrl} />
-        <span className="min-w-0 flex-1">
-          <span className="block truncate text-[14.5px] leading-5 text-text-primary">
+        <span className="w-[130px] min-w-0 font-account">
+          <span className="block truncate text-[14px] font-semibold leading-6 text-text-primary">
             {user.firstName} {user.lastName}
           </span>
-          <span className="mt-1 block overflow-hidden whitespace-nowrap text-micro text-text-placeholder">
+          <span className="mt-px block overflow-hidden whitespace-nowrap text-[11px] leading-4 text-text-placeholder">
             {user.email}
           </span>
         </span>
-        <ChevronsUpDown aria-hidden="true" size={14} strokeWidth={1.25} className="shrink-0 text-text-secondary" />
+        <span aria-hidden="true" className="flex shrink-0 flex-col gap-px text-text-secondary">
+          <CaretUpIcon size={16} />
+          <CaretDownIcon size={16} />
+        </span>
       </button>
     </div>
   );

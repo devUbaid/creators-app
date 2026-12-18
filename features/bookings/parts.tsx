@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
-import { Phone, Video } from "lucide-react";
+import { PhoneIcon, VideoCameraIcon } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/cn";
 import type { CallKind } from "@/types/bookings";
 
@@ -28,9 +28,10 @@ export function InitialAvatar({
   return (
     <span
       aria-hidden="true"
-      style={{ width: size, height: size, fontSize: size >= 40 ? 16 : 11 }}
+      style={{ width: size, height: size, fontSize: size >= 40 ? 15 : 11 }}
       className={cn(
-        "flex shrink-0 items-center justify-center rounded-full font-medium",
+        "flex shrink-0 items-center justify-center rounded-full",
+        size >= 40 ? "font-semibold" : "font-medium",
         tone === "light" ? "bg-surface-sidebar text-text-primary" : "bg-surface-inverse-raised text-text-inverse",
         className,
       )}
@@ -41,8 +42,8 @@ export function InitialAvatar({
 }
 
 export function CallKindIcon({ kind, size = 14, className }: { kind: CallKind; size?: number; className?: string }) {
-  const Icon = kind === "video" ? Video : Phone;
-  return <Icon aria-hidden="true" size={size} strokeWidth={1.25} className={cn("shrink-0", className)} />;
+  const Icon = kind === "video" ? VideoCameraIcon : PhoneIcon;
+  return <Icon aria-hidden="true" size={size} className={cn("shrink-0", className)} />;
 }
 
 /** Grey count bubble next to a section title ("NEEDS YOUR RESPONSE 2"). */

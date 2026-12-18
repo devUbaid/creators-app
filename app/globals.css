@@ -16,6 +16,8 @@
 @theme {
   /* ---------------------------------------------------------------- Font */
   --font-sans: var(--font-family);
+  /* Sidebar website pill and account card only */
+  --font-account: var(--font-manrope), var(--font-family);
 
   /* --------------------------------------------------------------- Colour */
   --color-*: initial; /* drop Tailwind's default palette: only Figma colours exist */
@@ -62,6 +64,7 @@
   --color-surface-danger: #d94848; /* Surface/Danger – Join now / Decline request (sampled) */
   --color-surface-danger-subtle: #ffebeb; /* Surface/Danger Subtle – "Live" pill (sampled) */
   --color-surface-badge: #e5484d; /* Surface/Badge – sidebar count badge (sampled) */
+  --color-surface-avatar: #2b2b2b; /* Surface/Avatar – initials disc in the sidebar (Figma) */
   --color-surface-warning: #fff4e5; /* Surface/Warning – warning box, respond badge (sampled) */
 
   /* Border/* */

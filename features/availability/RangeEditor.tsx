@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Trash2, X } from "lucide-react";
+import { CheckIcon, TrashIcon, XIcon } from "@phosphor-icons/react/ssr";
 import { Select, type SelectOption } from "@/components/ui/Select";
 import { formatMinutes, isMinuteInUse, overlapsOthers, TIME_STEPS, type TimeRange } from "@/lib/availability";
 
@@ -78,7 +78,7 @@ export function RangeEditor({ day, ranges, index, initial, onConfirm, onCancel, 
         onClick={() => onConfirm({ from, to })}
         className="flex size-7 shrink-0 items-center justify-center rounded-md bg-button-primary text-text-inverse hover:bg-button-primary-hover disabled:bg-button-disabled disabled:text-text-disabled"
       >
-        <Check aria-hidden="true" size={15} strokeWidth={1.75} />
+        <CheckIcon aria-hidden="true" size={15} />
       </button>
       <button
         type="button"
@@ -86,7 +86,7 @@ export function RangeEditor({ day, ranges, index, initial, onConfirm, onCancel, 
         onClick={onCancel}
         className="flex size-7 shrink-0 items-center justify-center rounded-md bg-surface-chip text-text-secondary hover:bg-surface-hover"
       >
-        <X aria-hidden="true" size={15} strokeWidth={1.5} />
+        <XIcon aria-hidden="true" size={15} />
       </button>
       {onRemove ? (
         <button
@@ -95,7 +95,7 @@ export function RangeEditor({ day, ranges, index, initial, onConfirm, onCancel, 
           onClick={onRemove}
           className="flex size-7 shrink-0 items-center justify-center rounded-md text-text-error hover:bg-surface-danger-subtle"
         >
-          <Trash2 aria-hidden="true" size={14} strokeWidth={1.5} />
+          <TrashIcon aria-hidden="true" size={14} />
         </button>
       ) : null}
     </div>

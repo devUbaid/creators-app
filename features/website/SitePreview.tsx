@@ -10,10 +10,20 @@ import { ChevronDownIcon, ImageIcon, PinIcon, SendIcon, VerifiedIcon } from "@/c
 
 const at = (left: number, top: number, width?: number, height?: number): CSSProperties => ({ left, top, width, height });
 
-function Tile({ className, style, children }: { className?: string; style?: CSSProperties; children?: ReactNode }) {
+function Tile({
+  className,
+  style,
+  iconSize = 13,
+  children,
+}: {
+  className?: string;
+  style?: CSSProperties;
+  iconSize?: number;
+  children?: ReactNode;
+}) {
   return (
     <div className={`flex items-center justify-center bg-[#d0cecb] ${className ?? ""}`} style={style}>
-      {children ?? <ImageIcon size={12} strokeWidth={1.1} className="text-[#4a4850]" />}
+      {children ?? <ImageIcon size={iconSize} className="text-[#4a4850]" />}
     </div>
   );
 }
@@ -62,7 +72,7 @@ export function SitePreview({ username }: { username: string }) {
             Join
           </Button>
           <span className="absolute flex size-[19px] items-center justify-center rounded-full bg-[#f5f5f5] text-text-secondary" style={{ left: 749, top: 11 }}>
-            <SendIcon size={8} />
+            <SendIcon size={9} />
           </span>
         </div>
 
@@ -80,7 +90,7 @@ export function SitePreview({ username }: { username: string }) {
             style={{ left: 76, top: 190 }}
           />
           <p className="absolute inset-x-0 flex items-center justify-center gap-1 text-[12px] font-semibold leading-4 text-text-primary" style={{ top: 253 }}>
-            Maya Chen <VerifiedIcon size={9} className="text-text-tertiary" />
+            Maya Chen <VerifiedIcon size={10} className="text-text-tertiary" />
           </p>
           <p className="absolute inset-x-0 whitespace-nowrap text-center text-[7.7px] leading-[10px] text-text-tertiary" style={{ top: 278 }}>
             Yoga teacher &amp; wellness coach · slow living
@@ -93,7 +103,7 @@ export function SitePreview({ username }: { username: string }) {
             Send Enquiry
           </Button>
           <Button className="bg-white text-[8.5px] font-medium text-text-primary gap-1" style={at(109, 315, 89, 27)}>
-            Connect <ChevronDownIcon size={9} className="text-text-tertiary" />
+            Connect <ChevronDownIcon size={8} className="text-text-tertiary" />
           </Button>
         </div>
 
@@ -126,14 +136,14 @@ export function SitePreview({ username }: { username: string }) {
           </div>
           <span className="absolute text-[8px] font-semibold leading-[10px] text-text-primary" style={{ left: 1, top: 28 }}>Recent</span>
           <span className="absolute flex items-center gap-[3px] text-[6.5px] leading-[9px] text-text-secondary" style={{ left: 1, top: 49 }}>
-            <PinIcon size={8} /> Pinned <span className="ml-[2px] text-text-muted">1h ago</span>
+            <PinIcon size={7} /> Pinned <span className="ml-[2px] text-text-muted">1h ago</span>
           </span>
 
           <div className="absolute grid grid-cols-[176fr_62fr_62fr] grid-rows-2 gap-px overflow-hidden rounded-[10px] bg-white" style={at(0, 67, 303, 187)}>
             <Tile className="row-span-2" />
-            <Tile />
-            <Tile />
-            <Tile />
+            <Tile iconSize={11} />
+            <Tile iconSize={11} />
+            <Tile iconSize={11} />
             <Tile className="!bg-[#535251] text-[13.5px] font-medium text-white">+3</Tile>
           </div>
           <span className="absolute text-[9px] leading-[11px] text-text-primary" style={{ left: 1, top: 261 }}>

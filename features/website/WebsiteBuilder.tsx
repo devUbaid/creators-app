@@ -111,7 +111,7 @@ export function WebsiteBuilder() {
             <ul className="flex flex-col gap-[18px] rounded-2xl border border-border-default bg-surface-raised px-7 pb-[37px] pt-[25px] shadow-elevation-md">
               {BENEFITS.map(({ icon: Icon, text }) => (
                 <li key={text} className="flex items-center gap-3.5 text-[16.65px] leading-6 text-text-secondary">
-                  <Icon size={16} className="shrink-0 text-text-secondary" />
+                  <Icon size={19} className="-mx-[1.5px] shrink-0 text-text-secondary" />
                   {text}
                 </li>
               ))}

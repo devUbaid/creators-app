@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronRight, Sparkles } from "lucide-react";
+import { CaretRightIcon, SparkleIcon } from "@phosphor-icons/react/ssr";
 import { useJoinCall } from "@/features/calls/useJoinCall";
 import { Button } from "@/components/ui/Button";
 import { callPhase, firstName, JOIN_WINDOW } from "@/lib/calls";
@@ -54,7 +54,7 @@ export function NextCallCard({ call }: { call: UpcomingCall }) {
         </div>
       </div>
       {phase === "later" ? (
-        <p className="mt-3 flex h-8 items-center justify-center rounded-md bg-surface-inverse-raised text-caption-medium text-text-inverse-muted">
+        <p className="mt-3 flex h-8 items-center justify-center rounded-md bg-surface-inverse-raised text-caption-medium font-semibold text-text-inverse-muted">
           Opens {isSameDay(opensAt, now) ? "" : `${weekday.format(opensAt)} `}at {formatTime(opensAt)}
         </p>
       ) : (
@@ -79,11 +79,11 @@ export function AiAgentCard() {
       aria-label="AI agent"
       className="flex items-center gap-3 rounded-lg border border-border-default bg-surface-raised py-2.5 pl-4 pr-5"
     >
-      <Sparkles aria-hidden="true" size={16} strokeWidth={1.25} className="shrink-0 text-text-primary" />
+      <SparkleIcon aria-hidden="true" size={16} className="shrink-0 text-text-primary" />
       <p className="flex-1 text-caption leading-[18px] text-text-primary">Your AI agent spoke with 2 brands — Zomato and Lenskart</p>
       <Link href="/dashboard/brands" className="flex shrink-0 items-center gap-1 rounded-sm text-caption-medium font-semibold text-text-strong">
         View all
-        <ChevronRight aria-hidden="true" size={14} strokeWidth={1.5} />
+        <CaretRightIcon aria-hidden="true" size={12} />
       </Link>
     </section>
   );

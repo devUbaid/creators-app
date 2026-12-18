@@ -43,6 +43,7 @@ export function BookingRulesCard({ rules, onChange }: BookingRulesCardProps) {
               options={BREAK_OPTIONS}
               onChange={(value) => onChange({ ...rules, breakMinutes: Number(value) })}
               triggerClassName={pillClass}
+              chevronClassName="size-[11px]"
               align="right"
               menuClassName="min-w-[140px]"
             />
@@ -57,6 +58,7 @@ export function BookingRulesCard({ rules, onChange }: BookingRulesCardProps) {
               options={NOTICE_OPTIONS}
               onChange={(value) => onChange({ ...rules, noticeHours: Number(value) })}
               triggerClassName={pillClass}
+              chevronClassName="size-[11px]"
               align="right"
               menuClassName="min-w-[140px]"
             />
@@ -71,6 +73,7 @@ export function BookingRulesCard({ rules, onChange }: BookingRulesCardProps) {
               options={AHEAD_OPTIONS}
               onChange={(value) => onChange({ ...rules, aheadDays: Number(value) })}
               triggerClassName={pillClass}
+              chevronClassName="size-[11px]"
               align="right"
               menuClassName="min-w-[150px]"
             />

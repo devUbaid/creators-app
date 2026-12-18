@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowLeft, CalendarDays, CircleDollarSign, Globe } from "lucide-react";
+import { ArrowLeftIcon, CalendarIcon, CurrencyCircleDollarIcon, GlobeIcon } from "@phosphor-icons/react/ssr";
 import { Select } from "@/components/ui/Select";
 import { activeCalls } from "@/lib/calls";
 import { cn } from "@/lib/cn";
@@ -129,7 +129,7 @@ export function AvailabilityPage() {
         }}
         className="inline-flex items-center gap-2 rounded-sm text-caption text-text-secondary hover:text-text-strong"
       >
-        <ArrowLeft aria-hidden="true" size={14} strokeWidth={1.25} />
+        <ArrowLeftIcon aria-hidden="true" size={14} />
         Bookings
       </Link>
 
@@ -144,10 +144,11 @@ export function AvailabilityPage() {
             value={draft.timezone}
             options={TIMEZONES}
             onChange={(value) => setDraft({ ...draft, timezone: value })}
-            icon={<Globe aria-hidden="true" size={14} strokeWidth={1.25} className="text-text-secondary" />}
+            icon={<GlobeIcon aria-hidden="true" size={14} className="text-text-secondary" />}
             triggerClassName="h-[39px] rounded-md border border-border-default bg-surface-raised px-[15px] text-[13.5px] text-text-strong hover:bg-surface-hover"
             align="right"
             menuClassName="min-w-[220px]"
+            chevronClassName="size-3"
           />
           <button
             type="button"
@@ -171,8 +172,8 @@ export function AvailabilityPage() {
       <div role="tablist" aria-label="Availability and pricing" className="mt-8 inline-flex h-[46px] items-center rounded-xl border border-border-default p-1 lg:mt-[22px]">
         {(
           [
-            ["availability", "Availability", CalendarDays],
-            ["pricing", "Pricing", CircleDollarSign],
+            ["availability", "Availability", CalendarIcon],
+            ["pricing", "Pricing", CurrencyCircleDollarIcon],
           ] as const
         ).map(([id, label, Icon]) => (
           <button
@@ -188,7 +189,7 @@ export function AvailabilityPage() {
               tab === id ? "bg-button-primary text-text-inverse" : "font-medium text-text-secondary hover:text-text-strong",
             )}
           >
-            <Icon aria-hidden="true" size={14} strokeWidth={1.25} />
+            <Icon aria-hidden="true" size={15} />
             {label}
           </button>
         ))}

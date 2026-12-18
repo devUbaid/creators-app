@@ -1,4 +1,4 @@
-import { Bell, CalendarDays, Wallet } from "lucide-react";
+import { BellIcon, CalendarIcon, WalletIcon } from "@phosphor-icons/react/ssr";
 import { formatDay, formatTime, isSameDay, parseLocal } from "@/lib/time";
 import { BRAND_CALLS, BRAND_REQUESTS } from "./seed";
 
@@ -21,7 +21,7 @@ export function SummaryCards({ fanRequests, upcomingCount, nextStart, now }: Sum
     <div className="grid grid-cols-2 gap-4">
       <section aria-label="Needs your response" className="rounded-lg border border-border-default px-3.5 pb-[10px] pt-3.5">
         <p className="flex items-start gap-2.5 text-caption leading-4 text-text-primary">
-          <Bell aria-hidden="true" size={14} strokeWidth={1.25} className="mt-px shrink-0" />
+          <BellIcon aria-hidden="true" size={16} className="mt-px shrink-0" />
           Needs your response
         </p>
         <p className="mt-2 text-[26px] font-semibold leading-8 text-text-strong">{pad(fanRequests + BRAND_REQUESTS)}</p>
@@ -31,7 +31,7 @@ export function SummaryCards({ fanRequests, upcomingCount, nextStart, now }: Sum
       </section>
       <section aria-label="Upcoming this week" className="rounded-lg border border-border-default px-3.5 pb-[10px] pt-3.5">
         <p className="flex items-start gap-2.5 text-caption leading-4 text-text-primary">
-          <CalendarDays aria-hidden="true" size={14} strokeWidth={1.25} className="mt-px shrink-0" />
+          <CalendarIcon aria-hidden="true" size={16} className="mt-px shrink-0" />
           Upcoming this week
         </p>
         <p className="mt-2 text-[26px] font-semibold leading-8 text-text-strong">{pad(upcomingCount + BRAND_CALLS)}</p>
@@ -41,7 +41,7 @@ export function SummaryCards({ fanRequests, upcomingCount, nextStart, now }: Sum
       </section>
       <section aria-label="Earned from calls" className="col-span-2 mt-px rounded-lg border border-border-default px-[19px] pb-[19px] pt-[19px]">
         <p className="flex items-center gap-2.5 text-caption text-text-primary">
-          <Wallet aria-hidden="true" size={14} strokeWidth={1.25} />
+          <WalletIcon aria-hidden="true" size={16} />
           Earned from calls · Oct
         </p>
         <p className="mt-1.5 text-[26px] font-bold leading-8 text-text-strong">₹24,300</p>

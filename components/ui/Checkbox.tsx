@@ -1,5 +1,5 @@
 import { forwardRef, useId, type InputHTMLAttributes, type ReactNode } from "react";
-import { Check } from "lucide-react";
+import { CheckIcon } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/cn";
 
 interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "children"> {
@@ -29,11 +29,10 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
           className="peer absolute inset-0 size-full cursor-pointer appearance-none rounded-[5px] border border-border-strong bg-surface-raised checked:border-button-primary checked:bg-button-primary disabled:cursor-default disabled:checked:border-surface-skeleton disabled:checked:bg-surface-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border-focus"
           {...props}
         />
-        <Check
+        <CheckIcon
           aria-hidden="true"
-          size={size === 20 ? 14 : 13}
-          strokeWidth={2.25}
-          className={cn("pointer-events-none absolute text-text-inverse opacity-0 peer-checked:opacity-100 peer-disabled:text-text-disabled", size === 20 ? "left-[3px] top-[3px]" : "left-[2.5px] top-[2.5px]")}
+          size={size === 20 ? 13 : 12}
+          className={cn("pointer-events-none absolute text-text-inverse opacity-0 peer-checked:opacity-100 peer-disabled:text-text-disabled", size === 20 ? "left-[3.5px] top-[3.5px]" : "left-[3px] top-[3px]")}
         />
       </span>
       <div className="min-w-0">

@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ListIcon, XIcon } from "@phosphor-icons/react/ssr";
 import { useRequireAuth } from "@/features/auth/useRequireAuth";
 import { ToastHost } from "@/components/ui/ToastHost";
 import { CallNotification } from "@/features/calls/CallNotification";
@@ -72,7 +72,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           onClick={() => setDrawerPath(pathname)}
           className="flex size-9 items-center justify-center rounded-md text-text-strong hover:bg-surface-hover"
         >
-          <Menu aria-hidden="true" size={20} strokeWidth={1.5} />
+          <ListIcon aria-hidden="true" size={20} />
         </button>
         <span className="flex items-center gap-2.5 text-button-lg text-text-strong">
           <span aria-hidden="true" className="size-6 rounded-sm bg-surface-inverse" />
@@ -104,7 +104,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               onClick={() => setDrawerPath(null)}
               className="absolute right-2 top-3 flex size-8 items-center justify-center rounded-md text-text-secondary hover:bg-surface-hover"
             >
-              <X aria-hidden="true" size={18} strokeWidth={1.5} />
+              <XIcon aria-hidden="true" size={18} />
             </button>
           </aside>
         </div>
