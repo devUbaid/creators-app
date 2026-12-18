@@ -2,28 +2,16 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
+import type { SessionUser, SiteColor, SiteFont, SiteTheme } from "@/types/session";
 
-export interface SessionUser {
-  email: string;
-  /** Set when the account was created with a mobile number instead of an email. */
-  phone?: string;
-  firstName: string;
-  lastName: string;
-  username: string;
-  avatarUrl?: string;
-}
+export type { SessionUser, SiteColor, SiteFont, SiteTheme };
 
-/** Look chosen on the 3g "Make it yours" panel. */
-export type SiteColor = "purple" | "charcoal" | "orange" | "red";
-export type SiteFont = "geist" | "figtree" | "dm-sans" | "urbanist";
-export interface SiteTheme {
-  color: SiteColor;
-  font: SiteFont;
-}
 export const DEFAULT_SITE_THEME: SiteTheme = { color: "purple", font: "geist" };
 
 interface SessionState {
   user: SessionUser | null;
+  /** Email or number of the last account used here; kept after sign-out to notice a change of account. */
+  account: string;
   site: SiteTheme;
   setSite: (site: SiteTheme) => void;
   signIn: (user: SessionUser) => void;
@@ -31,14 +19,18 @@ interface SessionState {
   signOut: () => void;
 }
 
-/** Mock session, persisted in localStorage so a refresh keeps the user signed in. */
+/**
+ * The signed-in account as the browser last saw it, persisted so screens render at once after a refresh. The real
+ * session is the httpOnly cookie; useRequireAuth checks this copy against it.
+ */
 export const useSession = create<SessionState>()(
   persist(
     (set) => ({
       user: null,
+      account: "",
       site: DEFAULT_SITE_THEME,
       setSite: (site) => set({ site }),
-      signIn: (user) => set({ user }),
+      signIn: (user) => set({ user, account: user.email || user.phone || "" }),
       updateUser: (patch) => set((state) => (state.user ? { user: { ...state.user, ...patch } } : state)),
       signOut: () => set({ user: null }),
     }),

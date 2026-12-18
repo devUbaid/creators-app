@@ -4,9 +4,11 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { CardIcon, ImageIcon, LinkIcon } from "@/components/icons";
 import { Button } from "@/components/ui/Button";
+import { sendJson } from "@/lib/api";
 import { cn } from "@/lib/cn";
 import { useRequireAuth } from "@/features/auth/useRequireAuth";
 import { useSession, type SiteColor, type SiteFont, type SiteTheme } from "@/store/sessionStore";
+import { useToast } from "@/store/toastStore";
 import { previewFontClasses } from "./fonts";
 import { ScaledPreview } from "./ScaledPreview";
 import { SITE_COLORS, SITE_FONTS } from "./themes";
@@ -23,6 +25,7 @@ export function WebsiteBuilder() {
   const router = useRouter();
   const saved = useSession((state) => state.site);
   const setSite = useSession((state) => state.setSite);
+  const showToast = useToast((state) => state.show);
   // Local picks win; until the user touches a picker we show what is saved (the saved value is only
   // known after the persisted session has been read, so it can't seed useState).
   const [picked, setPicked] = useState<Partial<SiteTheme>>({});
@@ -36,6 +39,9 @@ export function WebsiteBuilder() {
 
   function finish() {
     setSite({ color, font });
+    void sendJson("/api/auth/site", "PUT", { color, font }).then((ok) => {
+      if (!ok) showToast("Couldn’t save your website’s look. Please try again.");
+    });
     router.push("/dashboard/bookings");
   }
 

@@ -1,18 +1,17 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { demoConfig } from "@/lib/server/config";
+import { fail, jsonRoute } from "@/lib/server/api";
+import { verifyPassword } from "@/lib/server/password";
+import { createSession } from "@/lib/server/session";
+import { findUserByEmail, toAccount } from "@/lib/server/users";
 
-const bodySchema = z.object({ email: z.email(), password: z.string().min(1) });
+const bodySchema = z.object({ email: z.email(), password: z.string().min(1).max(200) });
 
-/** Mock login: only the demo account exists. */
-export async function POST(request: Request) {
-  const parsed = bodySchema.safeParse(await request.json().catch(() => null));
-  if (!parsed.success) return NextResponse.json({ error: "Invalid request." }, { status: 400 });
-  const { email, password } = parsed.data;
-  if (email.toLowerCase() !== demoConfig.email || password !== demoConfig.password) {
-    return NextResponse.json({ error: "Incorrect password. Try again or reset it." }, { status: 401 });
+export const POST = jsonRoute(bodySchema, async ({ email, password }) => {
+  const row = await findUserByEmail(email);
+  if (!row?.password_hash || !(await verifyPassword(password, row.password_hash))) {
+    return fail("Incorrect password. Try again or reset it.", 401);
   }
-  return NextResponse.json({
-    user: { email: demoConfig.email, firstName: "Aanya", lastName: "Kapoor", username: demoConfig.takenUsername },
-  });
-}
+  await createSession(row.id);
+  return NextResponse.json(toAccount(row));
+});

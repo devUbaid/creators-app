@@ -9,10 +9,10 @@ import { Button } from "@/components/ui/Button";
 import { FieldError, Input } from "@/components/ui/Input";
 import { usernameFormatError } from "@/lib/username";
 import { useAuthFlow } from "@/store/authStore";
-import { useSession } from "@/store/sessionStore";
 import { AuthCard } from "./AuthShell";
 import { AvatarUpload, validateAvatarFile } from "./AvatarUpload";
 import { CropModal } from "./CropModal";
+import { startSession, type Account } from "./session";
 import { useAuthNav } from "./useAuthNav";
 
 const profileSchema = z.object({
@@ -44,7 +44,6 @@ export function ProfileStep({ titleId }: { titleId: string }) {
   const photoErrorId = `${ids}-photo`;
   const usernameMessageId = `${ids}-username`;
   const { email, phone, profile, setProfile, reset: resetFlow } = useAuthFlow();
-  const signIn = useSession((state) => state.signIn);
 
   const [finished, setFinished] = useState(false);
   const [pendingFile, setPendingFile] = useState<File | null>(null);
@@ -141,14 +140,22 @@ export function ProfileStep({ titleId }: { titleId: string }) {
         setCheck({ username: values.username.trim(), available: false, suggestions: data.suggestions ?? [] });
         return;
       }
-      signIn({
-        email,
-        phone: email ? undefined : phone,
-        firstName: values.firstName.trim(),
-        lastName: values.lastName.trim(),
-        username: values.username.trim(),
-        avatarUrl: profile.avatarUrl,
+      const saved = await fetch("/api/auth/profile", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          firstName: values.firstName.trim(),
+          lastName: values.lastName.trim(),
+          username: values.username.trim(),
+          avatarUrl: profile.avatarUrl,
+        }),
       });
+      const account = (await saved.json()) as Partial<Account> & { error?: string };
+      if (!saved.ok || !account.user) {
+        setServerError(account.error ?? "Something went wrong. Please try again.");
+        return;
+      }
+      startSession(account as Account);
       setFinished(true); // the flow state is cleared next; don't treat that as "visitor skipped ahead"
       resetFlow();
       router.replace("/onboarding/website");

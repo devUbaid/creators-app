@@ -7,6 +7,7 @@ import { OtpInput } from "@/components/ui/OtpInput";
 import { formatPhone } from "@/lib/phone";
 import { useAuthFlow } from "@/store/authStore";
 import { AuthCard, BackButton, StepHeading } from "./AuthShell";
+import { startSession, type Account } from "./session";
 import { useAuthNav } from "./useAuthNav";
 
 const OTP_LENGTH = 6;
@@ -16,8 +17,9 @@ const clock = (seconds: number) => `00:${String(seconds).padStart(2, "0")}`;
 
 /** 3e — OTP verification for the mobile-number sign-in. */
 export function OtpStep({ titleId }: { titleId: string }) {
-  const { go } = useAuthNav();
+  const { go, router } = useAuthNav();
   const phone = useAuthFlow((state) => state.phone);
+  const resetFlow = useAuthFlow((state) => state.reset);
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
@@ -44,18 +46,25 @@ export function OtpStep({ titleId }: { titleId: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phone, code }),
       });
-      if (!response.ok) {
-        const data = (await response.json().catch(() => ({}))) as { error?: string };
+      const data = (await response.json().catch(() => ({}))) as Partial<Account> & { error?: string };
+      if (!response.ok || !data.user) {
         setError(data.error ?? "Something went wrong. Please try again.");
         return;
       }
-      go("profile");
+      // A number that already has a profile is logged straight in.
+      if (!data.complete) {
+        go("profile");
+        return;
+      }
+      startSession(data as Account);
+      resetFlow();
+      router.replace("/dashboard");
     } catch {
       setError("Something went wrong. Please try again.");
     } finally {
       setPending(false);
     }
-  }, [code, complete, go, pending, phone]);
+  }, [code, complete, go, pending, phone, resetFlow, router]);
 
   function resend() {
     setCode("");

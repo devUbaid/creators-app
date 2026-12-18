@@ -6,6 +6,8 @@ import { useEffect, useId, useRef, useState, type MouseEvent as ReactMouseEvent 
 import { CaretRightIcon, CaretDownIcon, CaretUpIcon, SignOutIcon } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/cn";
 import { useLeaveGuard } from "@/store/leaveGuardStore";
+import { endServerSession, signOutState } from "@/features/auth/session";
+import { formatPhone } from "@/lib/phone";
 import { useSession } from "@/store/sessionStore";
 import { Avatar } from "./Avatar";
 import { NAV_GROUPS } from "./nav";
@@ -158,6 +160,8 @@ function UserCard() {
             type="button"
             role="menuitem"
             onClick={() => {
+              signOutState.leaving = true;
+              void endServerSession();
               signOut();
               router.replace("/");
             }}
@@ -182,7 +186,7 @@ function UserCard() {
             {user.firstName} {user.lastName}
           </span>
           <span className="mt-px block overflow-hidden whitespace-nowrap text-[11px] leading-4 text-text-placeholder">
-            {user.email}
+            {user.email || formatPhone(user.phone ?? "")}
           </span>
         </span>
         <span aria-hidden="true" className="flex shrink-0 flex-col gap-px text-text-secondary">

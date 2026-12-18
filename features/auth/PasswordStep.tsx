@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { FieldError } from "@/components/ui/Input";
 import { PasswordInput } from "@/components/ui/PasswordInput";
 import { useAuthFlow } from "@/store/authStore";
-import { useSession } from "@/store/sessionStore";
+import { startSession, type Account } from "./session";
 import { AuthCard, BackButton, EmailChip, StepHeading } from "./AuthShell";
 import { useAuthNav } from "./useAuthNav";
 
@@ -17,7 +17,6 @@ export function PasswordStep({ titleId }: { titleId: string }) {
   const errorId = `${inputId}-error`;
   const email = useAuthFlow((state) => state.email);
   const resetFlow = useAuthFlow((state) => state.reset);
-  const signIn = useSession((state) => state.signIn);
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
   const { register, handleSubmit, control } = useForm<{ password: string }>({ defaultValues: { password: "" } });
@@ -31,12 +30,17 @@ export function PasswordStep({ titleId }: { titleId: string }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),
       });
-      const data = (await response.json()) as { user?: Parameters<typeof signIn>[0]; error?: string };
+      const data = (await response.json()) as Partial<Account> & { error?: string };
       if (!response.ok || !data.user) {
         setError(data.error ?? "Incorrect password. Try again or reset it.");
         return;
       }
-      signIn(data.user);
+      // An account whose profile was never finished carries on where it stopped.
+      if (!data.complete) {
+        go("profile");
+        return;
+      }
+      startSession(data as Account);
       resetFlow();
       router.replace("/dashboard");
     } catch {

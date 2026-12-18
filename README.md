@@ -5,7 +5,7 @@ A responsive implementation of the Creators.app Figma design. It covers two flow
 1. **Registration and login:** sign in or sign up with email or mobile number, password reset, verification code, profile setup with photo cropping, and a first look at your website.
 2. **Bookings:** call requests from fans and brands, upcoming calls and join states, and weekly availability.
 
-There is no real backend or database. Next.js route handlers mock the APIs, and the browser keeps your data (see [Mock APIs](#mock-apis)).
+Sign-up and login are real: accounts are stored in Postgres with hashed passwords (see [Backend](#backend)). Bookings and availability are demo data that stays in your browser.
 
 - **Live demo:** _added after deployment_
 - **Repository:** <https://github.com/devUbaid/creators-app>
@@ -17,6 +17,7 @@ There is no real backend or database. Next.js route handlers mock the APIs, and 
 - `next/font` and `next/image`
 - React Hook Form and Zod for forms
 - Zustand for state (persisted to `localStorage`)
+- Route handlers with Postgres: [Neon](https://neon.tech) when deployed, [PGlite](https://pglite.dev) on a developer's machine
 - Phosphor icons, as used in the design file
 - No UI component library; the components are in [`components/ui`](components/ui)
 
@@ -31,7 +32,9 @@ npm run dev
 
 Open <http://localhost:3000>.
 
-The demo credentials work without any configuration. To change them, copy `.env.example` to `.env.local` and edit the values.
+No configuration is needed: without `DATABASE_URL`, accounts are kept in a local database in `.data/`, and the demo account is created in it. To use a hosted Postgres instead, or to change the demo values, copy `.env.example` to `.env.local` and edit it.
+
+A deployment needs `DATABASE_URL` set to a Postgres connection string (for example from Neon). The tables are created on the first request.
 
 ```bash
 npm run build && npm start   # production build
@@ -45,14 +48,14 @@ npm run lint
 | What | Value |
 | --- | --- |
 | Existing account | `aanya@example.com` / `Creators@123` |
-| Verification code (mobile sign-up) | `123456` |
+| Verification code (mobile sign-in) | `123456` |
 | Taken username | `aanya` |
 
 ### Things to try
 
 - **Log in:** enter the existing email, then the password. "Forgot password?" walks through the reset screens. No email is sent.
-- **Sign up with email:** enter any other email and create a password of 8+ characters with a letter, a number and a symbol. Then set up your profile and website.
-- **Sign up with mobile:** choose "Use Mobile Number", enter any 10 to 13 digit number, then the code above.
+- **Sign up with email:** enter any other email and create a password of 8+ characters with a letter, a number and a symbol. Then set up your profile and website. The account is saved, so you can sign out and log in again, also from another device.
+- **Sign in with mobile:** choose "Use Mobile Number", enter any 10 to 13 digit number, then the code above. A new number goes to the profile step; a number that already has a profile is logged in.
 - **Username taken:** type `aanya` on the profile step to see the error and suggestions.
 - **Upload failure:** use an image whose file name contains `fail`, for example `fail.png`.
 - **Invalid file:** use a file over 5 MB, or one that is not a PNG or JPG.
@@ -70,16 +73,33 @@ Add `?demo=1` to any dashboard URL, for example `/dashboard/bookings?demo=1`, to
 
 The app runs on a fixed "now" of **Monday, October 5, 2026, 1:45 PM**, so countdowns and dates match the design.
 
-## Mock APIs
+## Backend
+
+### Accounts (stored in Postgres)
 
 | Route | Methods | What it does |
 | --- | --- | --- |
-| `/api/auth/*` | `POST` | Email lookup, login, sign-up, verification code, password reset and username check |
+| `/api/auth/lookup` | `POST` | Does this email have an account? |
+| `/api/auth/signup`, `login`, `logout` | `POST` | Create an account, log in, log out |
+| `/api/auth/otp` | `POST` | Verify the code and sign the mobile number's account in |
+| `/api/auth/username` | `POST` | Is the username free? Suggests others if not |
+| `/api/auth/profile`, `site` | `PUT` | Save the name, username and photo, and the website's colour and font |
+| `/api/auth/me` | `GET` | The signed-in account |
+
+- Passwords are stored as salted scrypt hashes.
+- The session is a random token in an `httpOnly`, `SameSite=Lax` cookie (`Secure` over HTTPS) that lasts 30 days. The database holds only a hash of it, and logging out deletes it.
+- Request bodies are validated with Zod, queries use parameters, and database errors are not shown to the browser.
+
+### Demo APIs (nothing is stored)
+
+| Route | Methods | What it does |
+| --- | --- | --- |
+| `/api/auth/reset` | `POST` | Accepts a password reset request; no email is sent |
 | `/api/avatar` | `POST` | Checks the photo's type and size |
 | `/api/availability` | `GET`, `PUT` | Returns the starting hours; validates a save (no overlapping or reversed times) |
 | `/api/bookings` | `GET`, `POST` | Returns the starting requests and calls; checks accept, decline, cancel and undo |
 
-The handlers validate requests but store nothing, so visitors of the live demo cannot change each other's data. The saved state lives in the browser's `localStorage`, and the app starts from the same seed data that the `GET` routes return. If a save or a booking change fails, the app says so and keeps the earlier state.
+Availability and bookings are saved in the browser's `localStorage`, so visitors of the live demo cannot change each other's sample data. If a save or a booking change fails, the app says so and keeps the earlier state.
 
 ## Screens
 
@@ -94,7 +114,7 @@ The handlers validate requests but store nothing, so visitors of the live demo c
 | `/dashboard/bookings/past` | Placeholder |
 | `/dashboard/messages` and other sidebar items | Placeholders |
 
-`/dashboard/*` and `/onboarding/*` redirect to the sign-in modal when you are signed out. This guard runs in the browser, which is enough for a mock session but is not real access control.
+`/dashboard/*` and `/onboarding/*` redirect to the sign-in modal when you are signed out. The redirect runs in the browser after asking the server about the session; the pages hold no private data of their own, and the routes that change an account check the session on the server.
 
 ## Screenshots
 
@@ -173,5 +193,6 @@ I checked the screens at 375, 768, 1024 and 1440 px for sideways overflow.
 ## Known limitations
 
 - Google and Apple sign-in buttons do nothing.
-- No email or SMS is sent, and no payment is processed.
-- Data lives in one browser's `localStorage`; there is no database.
+- No email or SMS is sent, and no payment is processed. The password reset screens do not change the password.
+- Login attempts are not rate limited.
+- Availability and bookings are not saved to the account: they stay in one browser and start afresh when a different account signs in on it.
