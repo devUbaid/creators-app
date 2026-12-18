@@ -59,7 +59,7 @@ npm run lint
 - **Username taken:** type `aanya` on the profile step to see the error and suggestions.
 - **Upload failure:** use an image whose file name contains `fail`, for example `fail.png`.
 - **Invalid file:** use a file over 5 MB, or one that is not a PNG or JPG.
-- **Bookings:** open **Bookings** for the first-time screen, choose "Set up bookings", then "Save availability". From then on the page shows requests you can view, accept, decline and undo.
+- **Bookings:** open **Bookings** for the first-time screen, choose "Set up bookings", then "Save availability". From then on the page shows requests you can view, accept, decline and undo, and Home fills in with them.
 - **Unsaved changes:** change the weekly hours, then use a link, the Pricing tab or the browser's Back button.
 - **Sign out:** open the account card at the bottom of the sidebar.
 
@@ -108,11 +108,12 @@ Availability and bookings are saved in the browser's `localStorage`, so visitors
 | `/` | Lo-fi landing page |
 | `/?auth=email`, `phone`, `password`, `reset`, `inbox`, `signup`, `otp`, `profile` | Sign-in and sign-up steps in a modal over the landing page |
 | `/onboarding/website` | Website preview with colour and font choices |
-| `/dashboard` | Home: greeting over placeholder cards, where the call pop-ups appear |
+| `/dashboard` | Home: totals, requests waiting for a reply and upcoming calls |
 | `/dashboard/bookings` | First-time screen, then requests, next call and upcoming calls, with the request drawer and decline and cancel dialogs |
 | `/dashboard/bookings/availability` | Weekly hours, copy hours, unavailable days, booking rules |
 | `/dashboard/bookings/past` | Placeholder |
-| `/dashboard/messages` and other sidebar items | Placeholders |
+| `/dashboard/messages` | Greeting over grey placeholder cards, as drawn behind the call pop-ups |
+| Other sidebar items | Placeholders |
 
 `/dashboard/*` and `/onboarding/*` redirect to the sign-in modal when you are signed out. The redirect runs in the browser after asking the server about the session; the pages hold no private data of their own, and the routes that change an account check the session on the server.
 
@@ -165,7 +166,7 @@ I checked the screens at 375, 768, 1024 and 1440 px for sideways overflow.
 - **Summary tiles** ("Needs your response", "Upcoming this week", "Earned") appear only after you accept or decline a request.
 - **Portraits** show on request cards and upcoming calls, although some frames draw initials.
 - **Barter collaborations card:** drawn in one availability frame, shown in every availability state.
-- **Home:** the pop-up frames highlight "Bookings" in the sidebar behind the Home page; the app highlights "Home".
+- **Home:** the only Figma frames with this greeting (C51, C51b) show grey blocks and are labelled "Any page". Home shows real details in the same layout, designed with the booking components, and the grey version is on Messages.
 
 ### Intentionally different from the frames
 

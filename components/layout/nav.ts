@@ -51,7 +51,6 @@ export const NAV_GROUPS: NavGroup[] = [
 ];
 
 export const PLACEHOLDER_SECTIONS: Record<string, string> = {
-  messages: "Messages",
   analytics: "Analytics",
   brands: "Brands & Work",
   "dm-automation": "DM Automation",

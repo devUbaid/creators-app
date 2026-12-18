@@ -36,6 +36,15 @@ const sizes: Record<ButtonSize, string> = {
   hero: "h-12 rounded-md px-[23px] text-card-title",
 };
 
+// also used by links that look like buttons
+export function buttonClasses(variant: ButtonVariant = "primary", size: ButtonSize = "lg") {
+  return cn(
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed",
+    variants[variant],
+    sizes[size],
+  );
+}
+
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   { variant = "primary", size = "lg", fullWidth, className, type = "button", ...props },
   ref,
@@ -44,13 +53,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
     <button
       ref={ref}
       type={type}
-      className={cn(
-        "inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed",
-        variants[variant],
-        sizes[size],
-        fullWidth && "w-full",
-        className,
-      )}
+      className={cn(buttonClasses(variant, size), fullWidth && "w-full", className)}
       {...props}
     />
   );

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { HomeOverview } from "@/features/bookings/HomeOverview";
+import { HomeOverview } from "@/features/home/HomeOverview";
 
 export const metadata: Metadata = {
   title: "Home · Creators.app",
