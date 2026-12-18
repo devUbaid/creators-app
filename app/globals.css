@@ -93,6 +93,7 @@
   --color-overlay-auth: rgb(255 255 255 / 0.5); /* Overlay/Auth – white veil behind auth steps 2+ (sampled) */
   --color-overlay-auth-light: rgb(255 255 255 / 0.8); /* Overlay/Auth Light – veil behind 3a email/phone (sampled) */
   --color-overlay-dim: rgb(0 0 0 / 0.2); /* Overlay/Dim – dashboard modal + drawer */
+  --color-overlay-modal: rgb(1 0 7 / 0.41); /* Overlay/Modal – darker veil behind availability modals (sampled 151,150,153 on white) */
 
   /* --------------------------------------------------------------- Radius */
   --radius-*: initial;

@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type MouseEvent as ReactMouseEvent } from "react";
 import { ChevronRight, ChevronsUpDown, LogOut } from "lucide-react";
 import { cn } from "@/lib/cn";
+import { useLeaveGuard } from "@/store/leaveGuardStore";
 import { useSession } from "@/store/sessionStore";
 import { Avatar } from "./Avatar";
 import { NAV_GROUPS } from "./nav";
@@ -14,6 +15,19 @@ interface SidebarProps {
   onNavigate?: () => void;
 }
 
+/** Click handler for in-app links: asks the availability page first when it has unsaved edits. */
+function useGuardedLink(onNavigate?: () => void) {
+  return (href: string) => (event: ReactMouseEvent<HTMLAnchorElement>) => {
+    const { dirty, requestLeave } = useLeaveGuard.getState();
+    if (dirty && requestLeave) {
+      event.preventDefault();
+      requestLeave(href);
+      return;
+    }
+    onNavigate?.();
+  };
+}
+
 function isActive(pathname: string, href: string) {
   if (href === "/dashboard") return pathname === "/dashboard";
   return pathname === href || pathname.startsWith(`${href}/`);
@@ -21,11 +35,12 @@ function isActive(pathname: string, href: string) {
 
 export function Sidebar({ onNavigate }: SidebarProps) {
   const pathname = usePathname();
+  const guarded = useGuardedLink(onNavigate);
   return (
     <div className="flex h-full w-full flex-col bg-surface-sidebar pb-[25px] pl-[21px] pr-5 pt-[25px]">
       <Link
         href="/dashboard"
-        onClick={onNavigate}
+        onClick={guarded("/dashboard")}
         className="flex items-center gap-2 rounded-sm text-button-lg text-text-strong"
       >
         <span aria-hidden="true" className="size-6 rounded-sm bg-surface-inverse" />
@@ -47,7 +62,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
                   <li key={item.href}>
                     <Link
                       href={item.href}
-                      onClick={onNavigate}
+                      onClick={guarded(item.href)}
                       aria-current={active ? "page" : undefined}
                       className={cn(
                         "flex items-center gap-[9px] rounded-md border pl-[10px] pr-[9px] text-nav text-text-primary transition-colors",
@@ -80,6 +95,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
 
 function WebsiteCard({ onNavigate }: { onNavigate?: () => void }) {
   const user = useSession((state) => state.user);
+  const guarded = useGuardedLink(onNavigate);
   return (
     <div>
       <p className="h-4 text-overline uppercase text-text-placeholder">
@@ -87,7 +103,7 @@ function WebsiteCard({ onNavigate }: { onNavigate?: () => void }) {
       </p>
       <Link
         href="/onboarding/website"
-        onClick={onNavigate}
+        onClick={guarded("/onboarding/website")}
         className="mt-[15px] flex h-14 items-center gap-[10px] rounded-md border border-border-default bg-surface-raised px-[11px] transition-colors hover:bg-surface-hover"
       >
         <Avatar firstName={user?.firstName ?? ""} lastName={user?.lastName ?? ""} src={user?.avatarUrl} />
