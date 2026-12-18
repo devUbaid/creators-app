@@ -24,7 +24,6 @@ const AHEAD_OPTIONS: SelectOption[] = [7, 14, 30, 60, 90].map((value) => ({
 const pillClass =
   "h-8 rounded-md bg-surface-sidebar px-3 text-[13px] font-medium text-text-strong hover:bg-surface-hover aria-expanded:bg-surface-hover";
 
-/** "Booking rules": break between calls, notice, how far ahead people can book. */
 export function BookingRulesCard({ rules, onChange }: BookingRulesCardProps) {
   return (
     <section aria-labelledby="rules-title" className="rounded-xl border border-border-default px-5 pb-[15px] pt-5">

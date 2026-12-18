@@ -8,7 +8,6 @@ import { cn } from "@/lib/cn";
 export const MAX_AVATAR_BYTES = 5 * 1024 * 1024;
 const ACCEPTED = ["image/png", "image/jpeg"];
 
-/** Returns an error message when the file can't be used as an avatar, otherwise null. */
 export function validateAvatarFile(file: File): string | null {
   if (!ACCEPTED.includes(file.type)) return "This file type isn't supported. Please use a PNG or JPG under 5MB.";
   if (file.size > MAX_AVATAR_BYTES) return "This file is too large. Please use a PNG or JPG under 5MB.";
@@ -18,12 +17,10 @@ export function validateAvatarFile(file: File): string | null {
 interface AvatarUploadProps {
   avatarUrl: string;
   invalid: boolean;
-  /** Id of the element that describes the current error (read by assistive tech). */
   describedBy?: string;
   onFile: (file: File) => void;
 }
 
-/** Round avatar with a "+" badge; a click opens the file picker. Once set it shows the photo and a "Replace Photo" link. */
 export function AvatarUpload({ avatarUrl, invalid, describedBy, onFile }: AvatarUploadProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const open = () => inputRef.current?.click();
@@ -39,7 +36,7 @@ export function AvatarUpload({ avatarUrl, invalid, describedBy, onFile }: Avatar
         aria-hidden="true"
         onChange={(event) => {
           const file = event.target.files?.[0];
-          event.target.value = ""; // allow picking the same file again
+          event.target.value = ""; // so the same file can be picked again
           if (file) onFile(file);
         }}
       />

@@ -7,7 +7,6 @@ const STATS = [
   { label: "Total bookings", value: "1,000", delta: "+12" },
 ];
 
-/** The four headline numbers at the top of the bookings page (static mock data, as in the frame). */
 export function StatCards() {
   return (
     <ul className="grid grid-cols-2 gap-3 min-[500px]:gap-4 lg:grid-cols-4 lg:gap-6 lg:pr-[7px]">

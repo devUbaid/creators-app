@@ -10,19 +10,17 @@ import { dayTileLabel, formatCountdown, formatInr, formatRange, isSameDay, parse
 import { useClock } from "@/store/clockStore";
 import type { UpcomingCall } from "@/types/bookings";
 import { CallKindIcon, InitialAvatar } from "./parts";
-import { AVATARS } from "./seed";
+import { AVATARS } from "@/lib/seed";
 
 interface UpcomingListProps {
   calls: UpcomingCall[];
   onDetails: (call: UpcomingCall) => void;
-  /** Ask to cancel these calls (one from the row menu, or all of them). */
   onCancel: (calls: UpcomingCall[]) => void;
 }
 
 export function UpcomingList({ calls, onDetails, onCancel }: UpcomingListProps) {
   const now = useClock((state) => state.now);
   const join = useJoinCall();
-  /** Row whose "⋯" menu is open. While it is, "Cancel all upcoming calls" shows under the list (C49). */
   const [menuFor, setMenuFor] = useState<string | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRefs = useRef(new Map<string, HTMLButtonElement>());
@@ -33,7 +31,7 @@ export function UpcomingList({ calls, onDetails, onCancel }: UpcomingListProps) 
   useEffect(() => {
     if (!menuFor) return;
     rootRef.current?.querySelector<HTMLElement>("[data-menu-item]")?.focus({ preventScroll: true });
-    // "Cancel all" sits under the list, which can be below the fold: bring it into view.
+    // scroll to the cancel all button
     cancelAllRef.current?.scrollIntoView({ block: "nearest" });
     const onPointer = (event: MouseEvent) => {
       if (!(event.target as HTMLElement).closest("[data-call-menu]")) setMenuFor(null);
@@ -42,7 +40,7 @@ export function UpcomingList({ calls, onDetails, onCancel }: UpcomingListProps) 
     return () => document.removeEventListener("mousedown", onPointer);
   }, [menuFor]);
 
-  /** Close the menu (focus back on its "⋯" button, so a dialog opened next can return there) and run the action. */
+  // close the menu and restore focus before running the action
   function choose(action: () => void) {
     if (menuFor) triggerRefs.current.get(menuFor)?.focus();
     setMenuFor(null);
@@ -208,7 +206,6 @@ interface RowStatusProps {
   onJoin: () => void;
 }
 
-/** Right side of a row: countdown / Details, the join window (C48) or the live call (C50). */
 function RowStatus({ call, phase, isToday, now, onDetails, onJoin }: RowStatusProps) {
   const start = parseLocal(call.start);
 

@@ -5,12 +5,10 @@ import { cn } from "@/lib/cn";
 interface CheckboxProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "children"> {
   label: ReactNode;
   description?: ReactNode;
-  /** Box size in px (18 in the dialogs, 20 in the weekly-hours rows). */
   size?: 18 | 20;
   labelClassName?: string;
 }
 
-/** Native checkbox (keyboard + screen reader support for free) drawn as the 18px dark box from the designs. */
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
   { label, description, className, id, size = 18, labelClassName, ...props },
   ref,

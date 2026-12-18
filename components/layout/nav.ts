@@ -15,7 +15,6 @@ export interface NavItem {
   label: string;
   href: string;
   icon: Icon;
-  /** Red count badge (mock). */
   badge?: number;
 }
 
@@ -51,7 +50,6 @@ export const NAV_GROUPS: NavGroup[] = [
   },
 ];
 
-/** Sections that only have a placeholder page for now. */
 export const PLACEHOLDER_SECTIONS: Record<string, string> = {
   messages: "Messages",
   analytics: "Analytics",

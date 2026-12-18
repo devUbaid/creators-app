@@ -13,11 +13,10 @@ import { Avatar } from "./Avatar";
 import { NAV_GROUPS } from "./nav";
 
 interface SidebarProps {
-  /** Called after navigating, so the mobile drawer can close. */
   onNavigate?: () => void;
 }
 
-/** Click handler for in-app links: asks the availability page first when it has unsaved edits. */
+// ask before leaving if there are unsaved changes
 function useGuardedLink(onNavigate?: () => void) {
   return (href: string) => (event: ReactMouseEvent<HTMLAnchorElement>) => {
     const { dirty, requestLeave } = useLeaveGuard.getState();
@@ -39,7 +38,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
   const pathname = usePathname();
   const guarded = useGuardedLink(onNavigate);
   return (
-    <div className="flex h-full w-full flex-col bg-surface-sidebar pb-[25px] pl-[21px] pr-5 pt-[25px]">
+    <div className="flex h-full w-full flex-col bg-surface-sidebar pb-[25px] pl-[21px] pr-5 pt-[25px] short:pb-3.5 short:pt-4 shorter:pb-2.5 shorter:pt-3">
       <Link
         href="/dashboard"
         onClick={guarded("/dashboard")}
@@ -49,14 +48,14 @@ export function Sidebar({ onNavigate }: SidebarProps) {
         Creators.app
       </Link>
 
-      <nav aria-label="Main" className="mt-[23px] flex-1 overflow-y-auto">
+      <nav aria-label="Main" className="mt-[23px] flex-1 overflow-y-auto short:mt-4 shorter:mt-2.5">
         <WebsiteCard onNavigate={onNavigate} />
         {NAV_GROUPS.map((group, index) => (
-          <div key={group.label} className={index === 0 ? "mt-[23px]" : "mt-[22px]"}>
+          <div key={group.label} className={cn(index === 0 ? "mt-[23px]" : "mt-[22px]", "short:mt-3 shorter:mt-1.5")}>
             <p className="h-4 pl-2.5 text-overline uppercase text-text-placeholder">
               {group.label}
             </p>
-            <ul className="mt-[9px] flex flex-col gap-[2.5px]">
+            <ul className="mt-[9px] flex flex-col gap-[2.5px] short:mt-1 short:gap-px shorter:mt-0.5 shorter:gap-0">
               {group.items.map((item) => {
                 const active = isActive(pathname, item.href);
                 const Icon = item.icon;
@@ -67,7 +66,7 @@ export function Sidebar({ onNavigate }: SidebarProps) {
                       onClick={guarded(item.href)}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex items-center gap-[9px] rounded-md border pl-[10px] pr-[9px] text-nav text-text-primary transition-colors",
+                        "flex items-center gap-[9px] rounded-md border pl-[10px] pr-[9px] text-nav text-text-primary transition-colors short:h-9 shorter:h-[30px] shorter:text-[14px]",
                         active
                           ? "h-11 border-border-default bg-surface-raised"
                           : "h-[42px] border-transparent hover:bg-surface-hover",
@@ -106,7 +105,7 @@ function WebsiteCard({ onNavigate }: { onNavigate?: () => void }) {
       <Link
         href="/onboarding/website"
         onClick={guarded("/onboarding/website")}
-        className="mt-[15px] flex h-14 items-center gap-[10px] rounded-md border border-border-default bg-surface-raised px-[11px] transition-colors hover:bg-surface-hover"
+        className="mt-[15px] flex h-14 short:mt-2 short:h-12 shorter:mt-1.5 shorter:h-10 items-center gap-[10px] rounded-md border border-border-default bg-surface-raised px-[11px] transition-colors hover:bg-surface-hover"
       >
         <Avatar
           firstName={user?.firstName ?? ""}
@@ -149,7 +148,7 @@ function UserCard() {
   if (!user) return null;
 
   return (
-    <div ref={rootRef} className="relative mt-4">
+    <div ref={rootRef} className="relative mt-4 short:mt-2 shorter:mt-1.5">
       {open ? (
         <div
           id={menuId}
@@ -178,7 +177,7 @@ function UserCard() {
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
         onClick={() => setOpen((value) => !value)}
-        className="flex h-[63px] w-full items-center justify-between rounded-md border border-border-default bg-surface-raised px-[10px] text-left transition-colors hover:bg-surface-hover"
+        className="flex h-[63px] short:h-14 shorter:h-[46px] w-full items-center justify-between rounded-md border border-border-default bg-surface-raised px-[10px] text-left transition-colors hover:bg-surface-hover"
       >
         <Avatar firstName={user.firstName} lastName={user.lastName} src={user.avatarUrl} />
         <span className="w-[130px] min-w-0 font-account">

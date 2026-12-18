@@ -10,20 +10,15 @@ const MONTH_FMT = new Intl.DateTimeFormat("en-US", { month: "long", year: "numer
 const LABEL_FMT = new Intl.DateTimeFormat("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
 
 interface RangeCalendarProps {
-  /** First selectable day ("today"), local ISO date. Earlier days are greyed out. */
   minDay: string;
-  /** Local ISO date of the month to show first. */
   initialMonth: string;
   start: string | null;
   end: string | null;
-  /** Days that cannot be picked (already unavailable). */
   isDisabled: (day: string) => boolean;
   onPick: (day: string) => void;
-  /** Small note inside the card, under the grid. */
   footnote?: ReactNode;
 }
 
-/** Month grid (weeks start on Monday) for picking a start and end day. */
 export function RangeCalendar({ minDay, initialMonth, start, end, isDisabled, onPick, footnote }: RangeCalendarProps) {
   const [cursor, setCursor] = useState(() => {
     const [year, month] = initialMonth.split("-").map(Number);
@@ -32,7 +27,7 @@ export function RangeCalendar({ minDay, initialMonth, start, end, isDisabled, on
   const year = cursor.getFullYear();
   const month = cursor.getMonth();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const leading = (new Date(year, month, 1).getDay() + 6) % 7; // Monday = 0
+  const leading = (new Date(year, month, 1).getDay() + 6) % 7; // week starts on monday
   const cells: (number | null)[] = [...Array(leading).fill(null), ...Array.from({ length: daysInMonth }, (_, i) => i + 1)];
   while (cells.length % 7 !== 0) cells.push(null);
   const canGoBack = dayKey(new Date(year, month, 0)) >= minDay;

@@ -15,7 +15,6 @@ interface RequestDrawerProps {
   onAccept: () => void;
 }
 
-/** C23: right-hand panel with everything about one fan request. */
 export function RequestDrawer({ request, onClose, onDecline, onAccept }: RequestDrawerProps) {
   const now = useClock((state) => state.now);
   const start = parseLocal(request.start);

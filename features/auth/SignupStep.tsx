@@ -7,18 +7,16 @@ import { z } from "zod";
 import { Button } from "@/components/ui/Button";
 import { FieldError } from "@/components/ui/Input";
 import { PasswordInput } from "@/components/ui/PasswordInput";
-import { isStrongPassword, PASSWORD_RULE_MESSAGE } from "@/lib/password";
+import { isStrongPassword, PASSWORD_RULE_MESSAGE } from "@/lib/passwordRules";
 import { useAuthFlow } from "@/store/authStore";
 import { AuthCard, BackButton, EmailChip, StepHeading } from "./AuthShell";
 import { useAuthNav } from "./useAuthNav";
 
 const passwordSchema = z.object({
-  // Same rule on the client and the server: 8+ chars with a letter, a number and a symbol.
   password: z.string().refine(isStrongPassword, PASSWORD_RULE_MESSAGE),
 });
 type PasswordForm = z.infer<typeof passwordSchema>;
 
-/** 3c — Continue with email (new account): create a password. */
 export function SignupStep({ titleId }: { titleId: string }) {
   const { go } = useAuthNav();
   const inputId = useId();

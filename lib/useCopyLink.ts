@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 
-/** Copies `https://{link}` and reports it for a moment, so the button can say "Copied". */
 export function useCopyLink(link: string) {
   const [copied, setCopied] = useState(false);
 
@@ -10,7 +9,7 @@ export function useCopyLink(link: string) {
     try {
       await navigator.clipboard.writeText(`https://${link}`);
     } catch {
-      // Clipboard can be blocked (insecure origin, permissions): the visual confirmation still helps.
+      // clipboard can be blocked, ignore
     }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1800);

@@ -4,10 +4,7 @@ import { z } from "zod";
 const MAX_BYTES = 5 * 1024 * 1024;
 const bodySchema = z.object({ fileName: z.string(), size: z.number().nonnegative(), type: z.string() });
 
-/**
- * Mock avatar upload. The image itself stays in the browser (data URL); this endpoint only validates
- * the file and lets the demo exercise the failure state: a file whose name contains "fail" is rejected.
- */
+// file names with "fail" get rejected, to test the error state
 export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid request." }, { status: 400 });

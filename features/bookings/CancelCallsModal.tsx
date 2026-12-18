@@ -13,7 +13,6 @@ interface CancelCallsModalProps {
   onConfirm: () => void;
 }
 
-/** Confirm step before cancelling one call ("Cancel call") or every upcoming call (C49). */
 export function CancelCallsModal({ calls, onKeep, onConfirm }: CancelCallsModalProps) {
   const titleId = useId();
   const single = calls.length === 1 ? calls[0] : null;

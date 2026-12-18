@@ -4,10 +4,8 @@ import { WarningIcon } from "@/components/icons";
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   invalid?: boolean;
-  /** Element rendered inside the field on the right (e.g. the password eye toggle). */
   trailing?: ReactNode;
   wrapperClassName?: string;
-  /** "profile" = the roomier 3f fields (16px side padding, 16.5px text). */
   fieldStyle?: "default" | "profile";
 }
 
@@ -35,7 +33,6 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   );
 });
 
-/** Inline validation message — always rendered as a live region so screen readers announce changes. */
 export function FieldError({ id, children, className }: { id?: string; children?: ReactNode; className?: string }) {
   return (
     <div id={id} role="status" aria-live="polite" className={className}>

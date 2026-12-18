@@ -9,7 +9,7 @@ import { sendJson } from "@/lib/api";
 import { activeCalls } from "@/lib/calls";
 import { cn } from "@/lib/cn";
 import { cloneAvailability, TIMEZONES, type AvailabilityState, type DayName } from "@/lib/availability";
-import { LATER_CALLS } from "@/features/bookings/seed";
+import { LATER_CALLS } from "@/lib/seed";
 import { useAvailability } from "@/store/availabilityStore";
 import { useBookings } from "@/store/bookingsStore";
 import { useCalls } from "@/store/callsStore";
@@ -29,10 +29,8 @@ import { applyEditing, WeeklyHours, type EditingState } from "./WeeklyHours";
 type Tab = "availability" | "pricing";
 const SAVE_DELAY_MS = 1200;
 
-/** Pending navigation while the "Save changes?" modal is open. */
 type Pending = { kind: "leave"; href: string } | { kind: "tab"; tab: Tab } | { kind: "back" } | null;
 
-/** C5 – C27, C40 – C42: the availability editor (weekly hours, days off, booking rules) with the Pricing tab placeholder. */
 export function AvailabilityPage() {
   const router = useRouter();
   const saved = useAvailability((state) => state.saved);
@@ -51,16 +49,15 @@ export function AvailabilityPage() {
   const [pending, setPending] = useState<Pending>(null);
   const [editing, setEditing] = useState<EditingState | null>(null);
   const [copyFrom, setCopyFrom] = useState<DayName | null>(null);
-  /** Bumped to drop a save that is still in flight (the user discarded, or left the page). */
+  // used to ignore a save that was discarded
   const generation = useRef(0);
 
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
 
-  // C25 – C27 draw Save active while hours are being edited or copied and while days off are being added. Saving then
-  // includes the range in the open editor, so it has to be a valid one.
+  // save stays enabled while editing, and includes the open range
   const pendingWeekly = editing ? applyEditing(draft.weekly, editing) : null;
   const inProgress = copyFrom !== null || addingDays || pendingWeekly !== null;
-  // Until the first save, the starting hours can be saved as they are: that is what completes the bookings setup.
+  // first time you can save without changes
   const canSave = editing && !pendingWeekly ? false : dirty || !setupStarted || inProgress;
 
   useEffect(
@@ -70,7 +67,6 @@ export function AvailabilityPage() {
     [],
   );
 
-  // `then` runs in the same tick as the store update, so the leave guards are released before React re-renders.
   const commit = useCallback(
     async (then?: () => void, minimumMs = 0, value: AvailabilityState = draft) => {
       const started = generation.current;
@@ -91,7 +87,6 @@ export function AvailabilityPage() {
     [draft, save, startSetup, showToast],
   );
 
-  // Header button: short "Saving…" state, then saved.
   async function saveWithDelay() {
     if (saving || !canSave) return;
     setSaving(true);
@@ -104,21 +99,20 @@ export function AvailabilityPage() {
     setSaving(false);
   }
 
-  // Let the sidebar (and any other in-app link) ask before leaving with unsaved edits.
+  // confirm before leaving with unsaved changes
   const requestLeave = useCallback((href: string) => setPending({ kind: "leave", href }), []);
   useEffect(() => {
     useLeaveGuard.getState().setGuard(dirty, requestLeave);
     return () => useLeaveGuard.getState().setGuard(false, null);
   }, [dirty, requestLeave]);
 
-  // Browser Back.
   const backGuard = useBackGuard(
     dirty,
     () => setPending({ kind: "back" }),
     () => router.replace("/dashboard/bookings"),
   );
 
-  // Browser reload / tab close.
+  // reload or tab close
   useEffect(() => {
     if (!dirty) return;
     const onBeforeUnload = (event: BeforeUnloadEvent) => {
@@ -134,7 +128,6 @@ export function AvailabilityPage() {
     else showTab(next);
   }
 
-  // Leaving the Availability tab also closes whatever was open on it.
   function showTab(next: Tab) {
     setEditing(null);
     setCopyFrom(null);
@@ -151,7 +144,6 @@ export function AvailabilityPage() {
       } else if (target.kind === "back") {
         backGuard.leave();
       } else {
-        // The guard is released once `dirty` is false, so the navigation is not intercepted again.
         useLeaveGuard.getState().setGuard(false, null);
         if (backGuard.release()) router.replace(target.href);
         else router.push(target.href);

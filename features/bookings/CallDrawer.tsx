@@ -7,7 +7,6 @@ import { formatDay, formatInr, formatRange, parseLocal } from "@/lib/time";
 import type { UpcomingCall } from "@/types/bookings";
 import { Detail } from "./RequestDrawer";
 
-/** Details panel for an already-booked call (opened from "Details" in the upcoming list). */
 export function CallDrawer({ call, onClose }: { call: UpcomingCall; onClose: () => void }) {
   const start = parseLocal(call.start);
   const KindIcon = call.kind === "video" ? VideoCameraIcon : PhoneIcon;

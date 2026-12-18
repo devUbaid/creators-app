@@ -39,16 +39,12 @@ export const SEED_UPCOMING: UpcomingCall[] = [
   { id: "call-meera", name: "Meera Iyer", kind: "video", minutes: 30, price: 1500, start: "2026-10-10T12:00" },
 ];
 
-/**
- * Calls booked further ahead, as listed in the C27 warning. They only feed that warning: the Upcoming list shows the
- * three calls its own frame draws.
- */
+// only used for the warning in add unavailable days
 export const LATER_CALLS: UpcomingCall[] = [
   { id: "later-ananya", name: "Ananya Rao", kind: "voice", minutes: 15, price: 800, start: "2026-10-21T18:00" },
   { id: "later-mamaearth", name: "Mamaearth", kind: "video", minutes: 30, price: 1500, start: "2026-10-22T14:00" },
 ];
 
-/** Portraits from the design file, keyed by name so accepted requests keep theirs. */
 export const AVATARS: Record<string, string> = {
   "Priya Sharma": "/images/avatars/priya.png",
   "Rohan Mehta": "/images/avatars/rohan.png",
@@ -57,6 +53,6 @@ export const AVATARS: Record<string, string> = {
   "Meera Iyer": "/images/avatars/meera.png",
 };
 
-/** Brand-side numbers shown in the summary cards (brands are not part of the fan flow). */
+// dummy brand counts
 export const BRAND_REQUESTS = 2;
 export const BRAND_CALLS = 2;

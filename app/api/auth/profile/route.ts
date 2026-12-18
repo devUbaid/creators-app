@@ -9,11 +9,10 @@ const bodySchema = z.object({
   firstName: z.string().trim().min(1).max(60),
   lastName: z.string().trim().min(1).max(60),
   username: z.string().trim().toLowerCase(),
-  // The crop step produces a small JPEG; anything much larger did not come from it.
+  // crop step gives a small jpeg, reject anything bigger
   avatarUrl: z.string().startsWith("data:image/jpeg;base64,").max(600_000),
 });
 
-/** 3f — saves the profile of the signed-in account. */
 export const PUT = jsonRoute(bodySchema, async (profile) => {
   const account = await currentUser();
   if (!account) return fail("Your session has ended. Please start again.", 401);

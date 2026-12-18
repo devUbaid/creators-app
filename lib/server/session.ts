@@ -6,10 +6,9 @@ import type { UserRow } from "./users";
 const COOKIE = "creators_session";
 const MAX_AGE_SECONDS = 60 * 60 * 24 * 30;
 
-// Only a hash of the token is stored, so a copy of the table cannot be used to sign in.
+// only the hash of the token goes in the db
 const digest = (token: string) => createHash("sha256").update(token).digest("hex");
 
-/** Signs the visitor in: a random token in an httpOnly cookie, and its hash in the sessions table. */
 export async function createSession(userId: number) {
   const db = await getDb();
   const token = randomBytes(32).toString("base64url");

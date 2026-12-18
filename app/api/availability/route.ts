@@ -27,15 +27,11 @@ const bodySchema = z.object({
   }),
 });
 
-/** Mock availability: the starting hours, days off and booking rules of the demo creator. */
 export function GET() {
   return NextResponse.json(SEED_AVAILABILITY);
 }
 
-/**
- * Validates a save and echoes it back. Nothing is stored on the server (no database): the browser keeps the saved
- * copy, so one visitor of the live demo never sees another's hours.
- */
+// only validates, the data is saved in the browser
 export async function PUT(request: Request) {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 422 });

@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { isStrongPassword, PASSWORD_RULE_MESSAGE } from "@/lib/password";
+import { isStrongPassword, PASSWORD_RULE_MESSAGE } from "@/lib/passwordRules";
 import { fail, jsonRoute } from "@/lib/server/api";
 import { hashPassword } from "@/lib/server/password";
 import { createSession } from "@/lib/server/session";
@@ -8,7 +8,6 @@ import { createEmailUser } from "@/lib/server/users";
 
 const bodySchema = z.object({ email: z.email(), password: z.string().max(200) });
 
-/** Creates the account and signs it in; the profile step then fills in the name, username and photo. */
 export const POST = jsonRoute(bodySchema, async ({ email, password }) => {
   if (!isStrongPassword(password)) return fail(PASSWORD_RULE_MESSAGE, 422);
   const row = await createEmailUser(email, await hashPassword(password));

@@ -23,7 +23,6 @@ const phoneSchema = z.object({
 
 type Mode = "email" | "phone";
 
-/** 3a — Sign in or sign up. `mode` switches between the email and the mobile-number variant. */
 export function SignInStep({ mode, titleId }: { mode: Mode; titleId: string }) {
   return (
     <AuthCard>
@@ -167,7 +166,7 @@ function PhoneForm() {
 }
 
 function SocialButtons() {
-  // Mock: social sign-in is not wired to a provider in this demo.
+  // social login not connected yet
   return (
     <div className="flex flex-col gap-3 border-t border-border-subtle px-6 pb-8 pt-6 sm:px-12 sm:pb-12 sm:pt-8">
       <Button variant="social" size="social" className="gap-2.5" fullWidth>

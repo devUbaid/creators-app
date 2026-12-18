@@ -12,30 +12,24 @@ import { ProfileStep } from "./ProfileStep";
 import { SignInStep } from "./SignInStep";
 import { SignupStep } from "./SignupStep";
 
-/** Backdrop per step, sampled from the PNGs: 3a is a light veil + slight blur, later steps a stronger blur. */
 function backdropFor(step: AuthStep) {
   return step === "email" || step === "phone"
     ? "bg-overlay-auth-light backdrop-blur-auth-light"
     : "bg-overlay-auth backdrop-blur-auth";
 }
 
-/**
- * In the frames each step's card starts at a fixed height and grows downwards (so an error message or the next
- * recovery step does not move it). The offsets put the card top where the 960px-tall frames have it; shorter or narrow
- * screens keep the card centred. Full class names are spelled out so Tailwind can see them.
- */
+// card top position for each step, so it does not jump when an error shows
 const CARD_TOP: Record<AuthStep, string> = {
-  email: "[@media(min-width:1024px)_and_(min-height:900px)]:mt-[calc(50dvh-322px)]", // y 174
-  phone: "[@media(min-width:1024px)_and_(min-height:900px)]:mt-[calc(50dvh-234px)]", // y 262
-  password: "[@media(min-width:1024px)_and_(min-height:900px)]:mt-[calc(50dvh-245px)]", // y 251
+  email: "[@media(min-width:1024px)_and_(min-height:900px)]:mt-[calc(50dvh-322px)]",
+  phone: "[@media(min-width:1024px)_and_(min-height:900px)]:mt-[calc(50dvh-234px)]",
+  password: "[@media(min-width:1024px)_and_(min-height:900px)]:mt-[calc(50dvh-245px)]",
   reset: "[@media(min-width:1024px)_and_(min-height:900px)]:mt-[calc(50dvh-245px)]",
   inbox: "[@media(min-width:1024px)_and_(min-height:900px)]:mt-[calc(50dvh-245px)]",
-  signup: "[@media(min-width:1024px)_and_(min-height:900px)]:mt-[calc(50dvh-229px)]", // y 267
-  otp: "[@media(min-width:1024px)_and_(min-height:900px)]:mt-[calc(50dvh-209px)]", // y 287
-  profile: "[@media(min-width:1024px)_and_(min-height:900px)]:mt-[calc(50dvh-274px)]", // y 222
+  signup: "[@media(min-width:1024px)_and_(min-height:900px)]:mt-[calc(50dvh-229px)]",
+  otp: "[@media(min-width:1024px)_and_(min-height:900px)]:mt-[calc(50dvh-209px)]",
+  profile: "[@media(min-width:1024px)_and_(min-height:900px)]:mt-[calc(50dvh-274px)]",
 };
 
-/** Renders the auth modal when the URL carries ?auth=<step>. */
 export function AuthModalHost() {
   const params = useSearchParams();
   const router = useRouter();

@@ -15,7 +15,6 @@ import { useToast } from "@/store/toastStore";
 
 const STORAGE_KEY = "creators-demo";
 
-/** Times around Kabir's 4:00 PM call on the demo day. */
 const PRESETS = [
   { label: "Default", time: DEMO_NOW },
   { label: "10 min before", time: new Date(2026, 9, 5, 15, 50).getTime() },
@@ -34,9 +33,8 @@ function readFlag() {
 const buttonClass =
   "h-8 rounded-md border border-border-default bg-surface-raised px-2.5 text-button-sm text-text-strong hover:bg-surface-hover aria-pressed:border-button-primary aria-pressed:bg-button-primary aria-pressed:text-text-inverse";
 
-/** Only with ?demo=1 (remembered for the tab): move the mock clock to see the call states, or reset the demo data. */
+// only with ?demo=1, for testing call states
 export function DemoPanel() {
-  // Re-render on navigation so a "?demo=1" added later is picked up.
   usePathname();
   const router = useRouter();
   const enabled = useSyncExternalStore(subscribe, readFlag, () => false);
@@ -45,7 +43,7 @@ export function DemoPanel() {
   const setNow = useClock((state) => state.setNow);
   const [open, setOpen] = useState(false);
 
-  // Remember the flag, so it survives the sign-in redirect and later navigation.
+  // remember it across redirects
   useEffect(() => {
     if (enabled) window.sessionStorage.setItem(STORAGE_KEY, "1");
   }, [enabled]);

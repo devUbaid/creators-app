@@ -9,7 +9,6 @@ const bodySchema = z.object({
   font: z.enum(["geist", "figtree", "dm-sans", "urbanist"]),
 });
 
-/** 3g — saves the colour and font picked for the account's website. */
 export const PUT = jsonRoute(bodySchema, async (site) => {
   const account = await currentUser();
   if (!account) return fail("Your session has ended. Please log in again.", 401);

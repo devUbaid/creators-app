@@ -6,7 +6,6 @@ import { SitePreview } from "./SitePreview";
 const WIDTH = 800;
 const HEIGHT = 763;
 
-/** Renders the 800px preview at full size when there is room, and scales it down to fit narrower screens. */
 export function ScaledPreview({ username, accent, fontFamily }: { username: string; accent: string; fontFamily: string }) {
   const hostRef = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
@@ -32,7 +31,7 @@ export function ScaledPreview({ username, accent, fontFamily }: { username: stri
       style={{ height: HEIGHT * scale, overflow: scale < 1 ? "hidden" : "visible" }}
     >
       <div
-        // inert: the mini-site is a picture of the page, not something to tab into
+        // only a preview, not clickable
         inert
         style={{ ...vars, width: WIDTH, height: HEIGHT, transform: `scale(${scale})`, transformOrigin: "top left" }}
       >

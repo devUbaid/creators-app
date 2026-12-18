@@ -9,7 +9,7 @@ const geist = Geist({
   display: "swap",
 });
 
-// The design sets only the sidebar's website pill and account card in Manrope.
+// manrope is only for the sidebar cards
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],

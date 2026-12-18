@@ -6,13 +6,11 @@ import { formatDay, formatInr, formatRange, parseLocal } from "@/lib/time";
 import { useClock } from "@/store/clockStore";
 import type { BookingRequest } from "@/types/bookings";
 import { CallKindIcon, InitialAvatar } from "./parts";
-import { AVATARS } from "./seed";
+import { AVATARS } from "@/lib/seed";
 
 interface RequestCardProps {
   request: BookingRequest;
-  /** Black outline while its detail drawer is open (C23). */
   focused?: boolean;
-  /** Tick on the Accept button, as drawn once another request has been answered (C32). */
   showCheck?: boolean;
   onView: () => void;
   onAccept: () => void;

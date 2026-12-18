@@ -3,7 +3,7 @@ import { z } from "zod";
 
 const bodySchema = z.object({ email: z.email() });
 
-/** Mock "send reset link": always succeeds (no email is sent). */
+// no email service yet, just returns ok
 export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid request." }, { status: 400 });

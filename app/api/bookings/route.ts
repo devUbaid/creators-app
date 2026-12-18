@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { SEED_REQUESTS, SEED_UPCOMING } from "@/features/bookings/seed";
+import { SEED_REQUESTS, SEED_UPCOMING } from "@/lib/seed";
 
 const id = z.string().min(1);
 const ids = z.array(id).min(1);
@@ -19,15 +19,13 @@ const bodySchema = z.discriminatedUnion("action", [
 ]);
 
 const requestIds = SEED_REQUESTS.map((item) => item.id);
-/** Booked calls, including the ones an accepted request turns into. */
 const callIds = [...SEED_UPCOMING.map((call) => call.id), ...requestIds.map((requestId) => `call-${requestId}`)];
 
-/** Mock bookings: the demo creator's open requests and upcoming calls. */
 export function GET() {
   return NextResponse.json({ requests: SEED_REQUESTS, upcoming: SEED_UPCOMING });
 }
 
-/** Checks an accept, decline, cancel or undo. Like availability, the result is kept in the browser, not here. */
+// nothing is stored here, the browser keeps it
 export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid request." }, { status: 400 });

@@ -2,10 +2,7 @@ import { neon } from "@neondatabase/serverless";
 import { demoConfig } from "./config";
 import { hashPassword } from "./password";
 
-/**
- * Accounts and sessions live in Postgres: Neon when DATABASE_URL is set, otherwise PGlite (Postgres compiled to
- * WebAssembly) in a local folder, so the app runs without any database setup on a developer's machine.
- */
+// uses Neon if DATABASE_URL is set, otherwise a local db
 export interface Db {
   query<Row>(text: string, params?: unknown[]): Promise<Row[]>;
 }
@@ -38,7 +35,7 @@ async function open(): Promise<Db> {
     const sql = neon(url);
     return { query: async <Row>(text: string, params: unknown[] = []) => (await sql.query(text, params)) as Row[] };
   }
-  // A serverless host has no disk that outlives a request, so accounts would silently disappear there.
+  // local db will not persist on vercel
   if (process.env.VERCEL) throw new Error("DATABASE_URL is not set.");
 
   const [{ PGlite }, { mkdir }] = await Promise.all([import("@electric-sql/pglite"), import("node:fs/promises")]);
@@ -48,7 +45,7 @@ async function open(): Promise<Db> {
   return { query: async <Row>(text: string, params: unknown[] = []) => (await local.query<Row>(text, params)).rows };
 }
 
-/** The demo account from the README, so reviewers can log in without signing up. */
+// demo account for testing
 async function seedDemoAccount(db: Db) {
   const existing = await db.query("SELECT 1 FROM users WHERE email = $1", [demoConfig.email]);
   if (existing.length > 0) return;
@@ -66,12 +63,12 @@ async function connect(): Promise<Db> {
   return db;
 }
 
-// Kept on globalThis so a hot reload in development doesn't open the local database a second time.
+// reuse the connection on hot reload
 const store = globalThis as typeof globalThis & { creatorsDb?: Promise<Db> };
 
 export function getDb(): Promise<Db> {
   store.creatorsDb ??= connect().catch((error: unknown) => {
-    store.creatorsDb = undefined; // try again on the next request
+    store.creatorsDb = undefined; // try again next time
     throw error;
   });
   return store.creatorsDb;

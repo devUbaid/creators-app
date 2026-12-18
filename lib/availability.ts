@@ -1,10 +1,8 @@
-/** Availability model: weekly hours (minutes since midnight), unavailable days and booking rules. */
-
 export const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"] as const;
 export type DayName = (typeof DAYS)[number];
 
 export interface TimeRange {
-  /** Minutes since midnight. */
+  // minutes since midnight
   from: number;
   to: number;
 }
@@ -16,7 +14,7 @@ export interface DayHours {
 
 export interface UnavailableRange {
   id: string;
-  /** Local ISO dates, inclusive: "2026-10-15". */
+  // like 2026-10-15, inclusive
   start: string;
   end: string;
   note: string;
@@ -65,7 +63,6 @@ export const SEED_AVAILABILITY: AvailabilityState = {
 
 export const DEFAULT_RANGE: TimeRange = { from: hm(10), to: hm(18) };
 
-/** 12:00 AM … 11:30 PM in 30-minute steps. */
 export const TIME_STEPS = Array.from({ length: 48 }, (_, index) => index * 30);
 
 export function formatMinutes(total: number) {
@@ -76,7 +73,6 @@ export function formatMinutes(total: number) {
   return `${hours12}:${String(minutes).padStart(2, "0")} ${meridiem}`;
 }
 
-/** "10:00 AM – 1:00 PM", or "3:00 – 6:00 PM" when both ends share the meridiem. */
 export function formatRangeLabel(range: TimeRange) {
   const from = formatMinutes(range.from);
   const to = formatMinutes(range.to);
@@ -86,7 +82,6 @@ export function formatRangeLabel(range: TimeRange) {
 
 export const sortRanges = (ranges: TimeRange[]) => [...ranges].sort((a, b) => a.from - b.from);
 
-/** Comma separated summary used in the copy popover: "10:00 AM – 1:00 PM, 3:00 – 6:00 PM". */
 export const summarizeDay = (day: DayHours) => day.ranges.map(formatRangeLabel).join(", ");
 
 export function sameHours(a: DayHours, b: DayHours) {
@@ -94,12 +89,11 @@ export function sameHours(a: DayHours, b: DayHours) {
   return a.ranges.every((range, index) => range.from === b.ranges[index].from && range.to === b.ranges[index].to);
 }
 
-/** Is `minute` inside (or on the edge of) any range other than `ignoreIndex`? Used to grey out "In use" times. */
+// used to grey out times already taken
 export function isMinuteInUse(ranges: TimeRange[], minute: number, ignoreIndex = -1) {
   return ranges.some((range, index) => index !== ignoreIndex && minute >= range.from && minute <= range.to);
 }
 
-/** Would [from, to] overlap one of the other ranges? */
 export function overlapsOthers(ranges: TimeRange[], from: number, to: number, ignoreIndex = -1) {
   return ranges.some((range, index) => index !== ignoreIndex && from < range.to && to > range.from);
 }
@@ -114,7 +108,6 @@ export const fromDayKey = (key: string) => {
   return new Date(year, month - 1, day);
 };
 
-/** "Oct 15–18" (same month) or "Oct 30 – Nov 2". */
 export function formatDateSpan(start: string, end: string) {
   const a = fromDayKey(start);
   const b = fromDayKey(end);

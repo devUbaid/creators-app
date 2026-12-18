@@ -6,11 +6,8 @@ import { formatMinutes, isMinuteInUse, overlapsOthers, TIME_STEPS, type TimeRang
 
 interface RangeEditorProps {
   day: string;
-  /** All ranges of the day. */
   ranges: TimeRange[];
-  /** Index being edited, or null when adding a new range. */
   index: number | null;
-  /** The range as picked so far (not yet applied to the day). */
   value: TimeRange;
   onValueChange: (range: TimeRange) => void;
   onConfirm: (range: TimeRange) => void;
@@ -27,7 +24,6 @@ export function isRangeValid(ranges: TimeRange[], { from, to }: TimeRange, index
 const triggerClass =
   "h-[34px] w-full gap-1 whitespace-nowrap rounded-md border border-border-default bg-surface-raised px-2.5 text-[13px] text-text-strong aria-expanded:border-button-primary aria-expanded:shadow-[inset_0_0_0_1px_var(--color-button-primary)]";
 
-/** C25: inline "from – to" editor with the time dropdowns and ✓ / × buttons. */
 export function RangeEditor({ day, ranges, index, value, onValueChange, onConfirm, onCancel, onRemove }: RangeEditorProps) {
   const { from, to } = value;
   const ignore = index ?? -1;

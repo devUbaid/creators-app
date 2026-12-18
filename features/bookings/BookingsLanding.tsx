@@ -20,12 +20,11 @@ import { AiAgentCard, NextCallCard } from "./NextCallCard";
 import { RequestCard } from "./RequestCard";
 import { RequestDrawer } from "./RequestDrawer";
 import { SectionHeading } from "./parts";
-import { SEED_REQUESTS } from "./seed";
+import { SEED_REQUESTS } from "@/lib/seed";
 import { StatCards } from "./StatCards";
 import { SummaryCards } from "./SummaryCards";
 import { UpcomingList } from "./UpcomingList";
 
-/** C1 (and its C23 / C36 / C32 / C48 – C50 states): requests that need an answer, upcoming calls and the next call. */
 export function BookingsLanding() {
   const requests = useCalls((state) => state.requests);
   const upcoming = useCalls((state) => state.upcoming);
@@ -47,10 +46,10 @@ export function BookingsLanding() {
   const declining = requests.find((request) => request.id === decliningId) ?? null;
   const calls = activeCalls(upcoming, now);
   const nextCall = calls[0] ?? null;
-  // The summary tiles from the after-decline frame show up once a request has been answered.
+  // summary cards show after you answer a request
   const showSummary = requests.length < SEED_REQUESTS.length;
 
-  // The screen updates straight away; the change is taken back if the mock API turns it down.
+  // update the UI first, undo if the api fails
   function send(change: object, takeBack?: () => void) {
     void sendJson("/api/bookings", "POST", change).then((ok) => {
       if (ok) return;
@@ -129,7 +128,6 @@ export function BookingsLanding() {
         </div>
       }
     >
-      {/* C32 draws everything a little tighter than C1 once the summary tiles are showing. */}
       <div className={showSummary ? "mt-[23px]" : "mt-[31px]"}>
         <StatCards />
         <hr className="mt-[23px] border-border-subtle lg:mr-[7px]" />
@@ -207,7 +205,7 @@ export function BookingsLanding() {
               </div>
             </>
           )}
-          {/* On narrow screens the link card sits after the lists so it doesn't push the requests down. */}
+          {/* on mobile the link card goes below the list */}
           <BookingLinkCard className="mt-6 lg:hidden" />
         </div>
 

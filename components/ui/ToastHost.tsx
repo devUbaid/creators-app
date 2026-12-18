@@ -6,7 +6,6 @@ import { useToast } from "@/store/toastStore";
 
 const VISIBLE_MS = 6000;
 
-/** Green confirmation pill, fixed to the bottom centre of the viewport. Announced politely to screen readers. */
 export function ToastHost() {
   const toast = useToast((state) => state.toast);
   const dismiss = useToast((state) => state.dismiss);

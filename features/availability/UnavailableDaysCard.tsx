@@ -18,7 +18,6 @@ function spanLabel(range: UnavailableRange) {
   return `${start.getDate()}–${end.getDate()}`;
 }
 
-/** Right-hand card: days off, with an "Add unavailable days" button that opens the calendar modal (C27). */
 export function UnavailableDaysCard({ ranges, onAdd, onRemove }: UnavailableDaysCardProps) {
   return (
     <section aria-labelledby="unavailable-title" className="rounded-xl border border-border-default p-5 pb-5">

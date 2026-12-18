@@ -1,10 +1,9 @@
 import { BellIcon, CalendarIcon, WalletIcon } from "@phosphor-icons/react/ssr";
 import { formatDay, formatTime, isSameDay, parseLocal } from "@/lib/time";
-import { BRAND_CALLS, BRAND_REQUESTS } from "./seed";
+import { BRAND_CALLS, BRAND_REQUESTS } from "@/lib/seed";
 
 const pad = (value: number) => String(value).padStart(2, "0");
 
-/** "Next: Today, 4:00 PM" (comma here, as in C32). */
 const nextLabel = (start: number, now: number) =>
   `Next: ${isSameDay(start, now) ? "Today" : formatDay(start)}, ${formatTime(start)}`;
 
@@ -15,7 +14,6 @@ interface SummaryCardsProps {
   now: number;
 }
 
-/** "Needs your response / Upcoming this week / Earned" tiles that appear in the after-decline frame (C32). */
 export function SummaryCards({ fanRequests, upcomingCount, nextStart, now }: SummaryCardsProps) {
   return (
     <div className="grid grid-cols-2 gap-4">

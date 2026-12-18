@@ -30,7 +30,6 @@ interface DeclineModalProps {
   onConfirm: (details: DeclineDetails) => void;
 }
 
-/** C36: pick a reason, add an optional note, decline and refund. */
 export function DeclineModal({ request, onCancel, onConfirm }: DeclineModalProps) {
   const [reason, setReason] = useState<DeclineReason>("unavailable");
   const [message, setMessage] = useState("");

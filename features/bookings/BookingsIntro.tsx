@@ -7,7 +7,6 @@ interface BookingsIntroProps {
   onSetup: () => void;
 }
 
-/** C0: first-time intro, shown until the creator starts setting up bookings. */
 export function BookingsIntro({ onSetup }: BookingsIntroProps) {
   return (
     <div className="mt-[19px]">
@@ -49,7 +48,6 @@ function Hero({ onSetup }: BookingsIntroProps) {
   );
 }
 
-/** Decorative rings, a sample request card and a brand pill. Only drawn where there is room (xl+). */
 function HeroArt() {
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 hidden w-[560px] xl:block">

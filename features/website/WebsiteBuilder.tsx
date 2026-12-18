@@ -19,15 +19,13 @@ const BENEFITS = [
   { icon: LinkIcon, text: "Replace every other bio link with this one" },
 ];
 
-/** 3g — "Here's your website": live preview of the creator site plus colour / font pickers. */
 export function WebsiteBuilder() {
   const { user, ready } = useRequireAuth();
   const router = useRouter();
   const saved = useSession((state) => state.site);
   const setSite = useSession((state) => state.setSite);
   const showToast = useToast((state) => state.show);
-  // Local picks win; until the user touches a picker we show what is saved (the saved value is only
-  // known after the persisted session has been read, so it can't seed useState).
+  // saved theme loads late, so keep the picks separately
   const [picked, setPicked] = useState<Partial<SiteTheme>>({});
   const color: SiteColor = picked.color ?? saved.color;
   const font: SiteFont = picked.font ?? saved.font;

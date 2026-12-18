@@ -6,10 +6,9 @@ import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 
 const OUTPUT_SIZE = 320;
-/** Crop circle diameter as a share of the square crop area (280 / 376 in the design). */
 const CIRCLE_RATIO = 0.745;
 const START_ZOOM = 0.27;
-const MAX_EXTRA_ZOOM = 2; // slider 0 → fit, slider 1 → 3× the fitted size
+const MAX_EXTRA_ZOOM = 2; // zoom goes from fit to 3x
 
 interface CropModalProps {
   file: File;
@@ -19,7 +18,6 @@ interface CropModalProps {
 
 type Status = "loading" | "ready" | "saving" | "failed";
 
-/** 3f — "Crop your photo": drag to reposition, slider to zoom, Save uploads (mock) and returns a 320px JPEG. */
 export function CropModal({ file, onCancel, onSave }: CropModalProps) {
   const titleId = useId();
   const areaRef = useRef<HTMLDivElement>(null);
@@ -31,7 +29,7 @@ export function CropModal({ file, onCancel, onSave }: CropModalProps) {
   const [zoom, setZoom] = useState(START_ZOOM);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
-  // Read + decode the chosen file. A data URL (not a blob URL) so nothing is revoked while React re-runs effects.
+  // data url, so nothing gets revoked on re-render
   useEffect(() => {
     let cancelled = false;
     const reader = new FileReader();
@@ -59,7 +57,6 @@ export function CropModal({ file, onCancel, onSave }: CropModalProps) {
     };
   }, [file]);
 
-  // Keep the geometry in step with the rendered size of the square crop area.
   useLayoutEffect(() => {
     const node = areaRef.current;
     if (!node) return;
@@ -154,7 +151,6 @@ export function CropModal({ file, onCancel, onSave }: CropModalProps) {
       onClose={onCancel}
       labelledBy={titleId}
       closeOnBackdrop={false}
-      // Same top-anchoring as the auth card: the upload-failed text grows downwards (top at y 160 in the 960px frames).
       panelClassName="max-w-[440px] rounded-2xl bg-surface-raised px-8 pb-[33px] pt-[33px] shadow-elevation-lg [@media(min-width:1024px)_and_(min-height:900px)]:mt-[calc(50dvh-336px)]"
     >
       <h2 id={titleId} className="text-center text-title-md text-text-primary">
@@ -186,7 +182,7 @@ export function CropModal({ file, onCancel, onSave }: CropModalProps) {
             className="relative mt-5 aspect-square w-full cursor-grab touch-none select-none overflow-hidden rounded-xl bg-surface-muted active:cursor-grabbing"
           >
             {image ? (
-              // eslint-disable-next-line @next/next/no-img-element -- the user's own file as a data URL; nothing to optimise
+              // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={src}
                 alt=""

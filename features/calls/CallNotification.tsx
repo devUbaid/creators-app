@@ -14,10 +14,9 @@ import { useNotifications } from "@/store/notificationStore";
 import { useJoinCall } from "./useJoinCall";
 
 const SNOOZE_MS = 5 * MINUTE;
-/** The Bookings page already shows the join / live state (C48, C50), so the pop-up would only repeat it there. */
+// bookings page already shows this
 const HIDDEN_ON = "/dashboard/bookings";
 
-/** C51 / C51b: pop-up on any other page when the lobby opens (10 min before) and when the call starts. */
 export function CallNotification() {
   const pathname = usePathname();
   const upcoming = useCalls((state) => state.upcoming);
@@ -31,7 +30,7 @@ export function CallNotification() {
   const snoozedUntil = snoozed[key] ?? 0;
   const isSnoozed = snoozedUntil > now;
 
-  // The mock clock stands still unless the demo panel moves it, so a real 5-minute timer also ends the snooze.
+  // demo clock does not move, so use a real timer too
   useEffect(() => {
     if (!snoozedUntil) return;
     const timer = window.setTimeout(() => wake(key), SNOOZE_MS);

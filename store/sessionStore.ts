@@ -10,7 +10,7 @@ export const DEFAULT_SITE_THEME: SiteTheme = { color: "purple", font: "geist" };
 
 interface SessionState {
   user: SessionUser | null;
-  /** Email or number of the last account used here; kept after sign-out to notice a change of account. */
+  // last account used on this browser
   account: string;
   site: SiteTheme;
   setSite: (site: SiteTheme) => void;
@@ -19,10 +19,7 @@ interface SessionState {
   signOut: () => void;
 }
 
-/**
- * The signed-in account as the browser last saw it, persisted so screens render at once after a refresh. The real
- * session is the httpOnly cookie; useRequireAuth checks this copy against it.
- */
+// copy of the logged in user, the real session is the cookie
 export const useSession = create<SessionState>()(
   persist(
     (set) => ({

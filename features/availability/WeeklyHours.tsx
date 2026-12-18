@@ -18,7 +18,6 @@ import { isRangeValid, RangeEditor } from "./RangeEditor";
 interface WeeklyHoursProps {
   weekly: Record<DayName, DayHours>;
   onChange: (weekly: Record<DayName, DayHours>) => void;
-  /** The open hours editor and copy popover live with the page, which enables Save while either is open. */
   editing: EditingState | null;
   onEditingChange: (editing: EditingState | null) => void;
   copyFrom: DayName | null;
@@ -27,9 +26,8 @@ interface WeeklyHoursProps {
 
 export interface EditingState {
   day: DayName;
-  /** null = adding a new range. */
+  // null means new range
   index: number | null;
-  /** The range as picked in the editor. */
   range: TimeRange;
 }
 
@@ -47,13 +45,11 @@ function withRange(hours: DayHours, index: number | null, range: TimeRange): Day
   return { ...hours, ranges: sortRanges(ranges) };
 }
 
-/** The week with the open editor's range applied, or `null` while that range is invalid. */
 export function applyEditing(weekly: Record<DayName, DayHours>, { day, index, range }: EditingState) {
   if (!isRangeValid(weekly[day].ranges, range, index)) return null;
   return { ...weekly, [day]: withRange(weekly[day], index, range) };
 }
 
-/** C5 / C25 / C26: the weekly-hours card. */
 export function WeeklyHours({ weekly, onChange, editing, onEditingChange, copyFrom, onCopyFromChange }: WeeklyHoursProps) {
   const update = (day: DayName, next: DayHours) => onChange({ ...weekly, [day]: next });
 

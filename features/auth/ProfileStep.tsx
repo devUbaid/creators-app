@@ -37,7 +37,6 @@ interface UsernameCheck {
 
 const labelClass = "block text-caption-medium text-text-secondary";
 
-/** 3f — Complete your profile: photo (with crop), first/last name and a unique username. */
 export function ProfileStep({ titleId }: { titleId: string }) {
   const { router } = useAuthNav();
   const ids = useId();
@@ -67,17 +66,17 @@ export function ProfileStep({ titleId }: { titleId: string }) {
   const username = rawUsername.toLowerCase();
   const formatError = username ? usernameFormatError(username.trim()) : null;
 
-  // Nothing to build a profile for if the visitor jumped here without starting the flow.
+  // opened this step without starting signup
   useEffect(() => {
     if (!finished && !email && !phone) router.replace("/?auth=email", { scroll: false });
   }, [finished, email, phone, router]);
 
-  // Remember the draft so a refresh of the modal state (Back, Esc and reopen) keeps it.
+  // keep typed values if the modal is closed
   useEffect(() => {
     setProfile({ firstName, lastName, username });
   }, [firstName, lastName, username, setProfile]);
 
-  // Debounced availability check; a result only counts while it still matches the field.
+  // check username after user stops typing
   useEffect(() => {
     const value = username.trim();
     if (value.length === 0 || usernameFormatError(value)) return;
@@ -94,7 +93,7 @@ export function ProfileStep({ titleId }: { titleId: string }) {
         const data = (await response.json()) as { available: boolean; suggestions: string[] };
         setCheck({ username: value, ...data });
       } catch {
-        /* aborted or offline: leave the previous result */
+        // ignore
       }
     }, 450);
     return () => {
@@ -156,7 +155,7 @@ export function ProfileStep({ titleId }: { titleId: string }) {
         return;
       }
       startSession(account as Account);
-      setFinished(true); // the flow state is cleared next; don't treat that as "visitor skipped ahead"
+      setFinished(true); // so the redirect above does not run
       resetFlow();
       router.replace("/onboarding/website");
     } catch {

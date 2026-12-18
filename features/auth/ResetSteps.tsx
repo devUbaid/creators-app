@@ -19,7 +19,6 @@ async function requestResetLink(email: string): Promise<boolean> {
   }
 }
 
-/** 3b-recovery-1 — Reset password (request). */
 export function ResetStep({ titleId }: { titleId: string }) {
   const { go } = useAuthNav();
   const email = useAuthFlow((state) => state.email);
@@ -52,7 +51,6 @@ export function ResetStep({ titleId }: { titleId: string }) {
   );
 }
 
-/** 3b-recovery-2 — Check your inbox. */
 export function InboxStep({ titleId }: { titleId: string }) {
   const { go } = useAuthNav();
   const email = useAuthFlow((state) => state.email);

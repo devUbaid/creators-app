@@ -11,9 +11,7 @@ import type { UpcomingCall } from "@/types/bookings";
 
 interface AddUnavailableModalProps {
   existing: UnavailableRange[];
-  /** Booked calls, used for the "calls fall on these days" warning. */
   upcoming: UpcomingCall[];
-  /** Mock "today". */
   now: number;
   onClose: () => void;
   onAdd: (range: { start: string; end: string; note: string }) => void;
@@ -22,7 +20,6 @@ interface AddUnavailableModalProps {
 const MAX_NOTE = 60;
 const DAY_MS = 86_400_000;
 
-/** C27: calendar range picker, optional note and a warning about calls that are already booked. */
 export function AddUnavailableModal({ existing, upcoming, now, onClose, onAdd }: AddUnavailableModalProps) {
   const today = dayKey(new Date(now));
   const [start, setStart] = useState<string | null>(null);
@@ -42,7 +39,7 @@ export function AddUnavailableModal({ existing, upcoming, now, onClose, onAdd }:
     }
     const [lo, hi] = day < start ? [day, start] : [start, day];
     if (spansBlocked(lo, hi)) {
-      // The range would swallow days that are already off: start over from this day.
+      // range covers days already off, start again
       setStart(day);
       setEnd(null);
       return;
@@ -66,7 +63,7 @@ export function AddUnavailableModal({ existing, upcoming, now, onClose, onAdd }:
       onClose={onClose}
       labelledBy={titleId}
       backdropClassName="bg-overlay-modal"
-      // As in C27: the dialog starts 60px down and grows downwards, so it doesn’t move when the summary and warning appear.
+      // fixed top so it does not move when the warning appears
       panelClassName="max-w-[560px] rounded-2xl bg-surface-raised shadow-elevation-lg [@media(min-width:1024px)_and_(min-height:900px)]:mt-[max(0px,calc(50dvh-468px))]"
     >
       <form

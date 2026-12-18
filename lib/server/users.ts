@@ -14,7 +14,6 @@ export interface UserRow {
   site_font: SiteTheme["font"];
 }
 
-/** What the browser gets about an account. `complete` is false until the profile step was finished. */
 export function toAccount(row: UserRow) {
   const user: SessionUser = {
     email: row.email ?? "",
@@ -33,7 +32,6 @@ export async function findUserByEmail(email: string) {
   return row ?? null;
 }
 
-/** Null when the email already has an account. */
 export async function createEmailUser(email: string, passwordHash: string) {
   const db = await getDb();
   const [row] = await db.query<UserRow>(
@@ -50,7 +48,6 @@ export async function findOrCreatePhoneUser(phone: string) {
   return row;
 }
 
-/** The given names that another account already uses. */
 export async function takenUsernames(candidates: string[], ownId?: number) {
   if (candidates.length === 0) return new Set<string>();
   const db = await getDb();
@@ -69,7 +66,6 @@ interface Profile {
   avatarUrl: string;
 }
 
-/** Null when the username was taken in the meantime. */
 export async function saveProfile(id: number, profile: Profile) {
   const db = await getDb();
   try {
@@ -79,7 +75,7 @@ export async function saveProfile(id: number, profile: Profile) {
     );
     return row ?? null;
   } catch (error) {
-    if ((error as { code?: string }).code === "23505") return null; // unique_violation
+    if ((error as { code?: string }).code === "23505") return null; // username already taken
     throw error;
   }
 }

@@ -4,14 +4,12 @@ import { cn } from "@/lib/cn";
 interface PageContainerProps {
   title: string;
   subtitle?: string;
-  /** Right-aligned slot next to the title (e.g. "Manage availability & Pricing"). */
   actions?: ReactNode;
-  /** `intro` is the C0 frame, whose content starts 6px further right than the other bookings pages. */
+  // intro page has a bit more padding
   variant?: "default" | "intro";
   children: ReactNode;
 }
 
-/** Page header (title + subtitle) and the standard content gutters of the signed-in area. */
 export function PageContainer({ title, subtitle, actions, variant = "default", children }: PageContainerProps) {
   return (
     <div

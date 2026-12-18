@@ -4,7 +4,6 @@ import { Skeleton } from "@/components/ui/Skeleton";
 import { useClock } from "@/store/clockStore";
 import { useSession } from "@/store/sessionStore";
 
-/** Widths of the six bars in each large card, as drawn. */
 const LINES = ["w-[320px]", "w-[220px]", "w-[320px]", "w-[220px]", "w-[320px]", "w-[220px]"];
 
 function greetingFor(time: number) {
@@ -13,7 +12,6 @@ function greetingFor(time: number) {
   return hour < 17 ? "Good afternoon" : "Good evening";
 }
 
-/** Dashboard home, as drawn behind the call pop-ups in C51 / C51b: a greeting over placeholder cards. */
 export function HomeOverview() {
   const user = useSession((state) => state.user);
   const now = useClock((state) => state.now);

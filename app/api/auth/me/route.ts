@@ -3,7 +3,6 @@ import { fail } from "@/lib/server/api";
 import { currentUser } from "@/lib/server/session";
 import { toAccount } from "@/lib/server/users";
 
-/** The account behind the session cookie. */
 export async function GET() {
   try {
     const row = await currentUser();

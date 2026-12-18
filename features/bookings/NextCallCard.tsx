@@ -12,7 +12,6 @@ import { InitialAvatar } from "./parts";
 
 const weekday = new Intl.DateTimeFormat("en-US", { weekday: "short" });
 
-/** Dark "Next call" card: opens-later (C1), join window (C48) and live (C50) states. */
 export function NextCallCard({ call }: { call: UpcomingCall }) {
   const now = useClock((state) => state.now);
   const join = useJoinCall();

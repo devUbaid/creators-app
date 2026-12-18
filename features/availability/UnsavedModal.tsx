@@ -14,13 +14,11 @@ interface UnsavedModalProps {
 }
 
 const COPY: Record<UnsavedVariant, { body: string; save: string; stay: string }> = {
-  // C41: leaving the page (back link, sidebar, ...)
   leave: {
     body: "You changed your weekly hours. If you leave now, these changes won’t be saved.",
     save: "Save and leave",
     stay: "Keep editing",
   },
-  // C42: switching to the Pricing tab
   tab: {
     body: "You changed your weekly hours. Save them before you switch to Pricing, or they’ll be lost.",
     save: "Save availability",
@@ -28,7 +26,6 @@ const COPY: Record<UnsavedVariant, { body: string; save: string; stay: string }>
   },
 };
 
-/** C41 / C42: "Save changes to availability?" */
 export function UnsavedModal({ variant, onDiscard, onSave, onStay }: UnsavedModalProps) {
   const titleId = useId();
   const copy = COPY[variant];

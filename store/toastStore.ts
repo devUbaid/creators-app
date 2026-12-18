@@ -11,7 +11,6 @@ export interface ToastMessage {
   id: number;
   text: string;
   action?: ToastAction;
-  /** C40b draws the "saved" toast in a deeper green than the others. */
   tone?: "saved";
 }
 

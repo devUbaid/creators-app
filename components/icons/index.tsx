@@ -43,8 +43,6 @@ export function AppleIcon({ size = 20, ...props }: IconProps) {
   );
 }
 
-/* Line icons: Phosphor, the set the Figma file uses. */
-
 export function PhoneIcon({ size = 16, ...props }: PhosphorProps) {
   return <DeviceMobileIcon size={size} aria-hidden="true" {...props} />;
 }
@@ -101,7 +99,6 @@ export function ChevronDownIcon({ size = 8, ...props }: PhosphorProps) {
   return <CaretDownIcon size={size} aria-hidden="true" {...props} />;
 }
 
-/** Empty-avatar silhouette (head + shoulders), 3f. Drawn in a 40×40 box with a 4px stroke. */
 export function UserIcon({ size = 40, ...props }: IconProps) {
   return (
     <svg

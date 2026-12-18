@@ -4,7 +4,6 @@ import { ArrowUpRightIcon, GlobeIcon } from "@phosphor-icons/react/ssr";
 import { useCopyLink } from "@/lib/useCopyLink";
 import { useToast } from "@/store/toastStore";
 
-/** Floating "Your booking page creator.link/{username} [Copy] [Open]" pill, bottom right. */
 export function BookingLinkPill({ username }: { username: string }) {
   const showToast = useToast((state) => state.show);
   const link = `creator.link/${username}`;

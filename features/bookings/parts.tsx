@@ -4,10 +4,6 @@ import { PhoneIcon, VideoCameraIcon } from "@phosphor-icons/react/ssr";
 import { cn } from "@/lib/cn";
 import type { CallKind } from "@/types/bookings";
 
-/**
- * Small round avatar: a portrait when there is one (C1 request cards and upcoming rows), otherwise the initial on a
- * light disc (dark disc on the dark next-call card).
- */
 export function InitialAvatar({
   name,
   photo,
@@ -46,7 +42,6 @@ export function CallKindIcon({ kind, size = 14, className }: { kind: CallKind; s
   return <Icon aria-hidden="true" size={size} className={cn("shrink-0", className)} />;
 }
 
-/** Grey count bubble next to a section title ("NEEDS YOUR RESPONSE 2"). */
 export function CountPill({ children }: { children: ReactNode }) {
   return (
     <span className="inline-flex h-[22px] min-w-[23px] items-center justify-center rounded-full bg-surface-sidebar px-2 text-chip text-text-primary">

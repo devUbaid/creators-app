@@ -6,7 +6,6 @@ import { useBookings } from "@/store/bookingsStore";
 import { BookingsIntro } from "./BookingsIntro";
 import { BookingsLanding } from "./BookingsLanding";
 
-/** /dashboard/bookings: the C0 first-time intro until availability has been saved once, then the C1 landing. */
 export function BookingsHome() {
   const setupStarted = useBookings((state) => state.setupStarted);
   const router = useRouter();

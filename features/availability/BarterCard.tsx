@@ -1,4 +1,3 @@
-/** "Barter collaborations" (C5). Static: it follows the creator's Instagram follower count, which the mock fixes. */
 export function BarterCard() {
   return (
     <section aria-labelledby="barter-title" className="rounded-xl border border-border-default px-5 pb-[19px] pt-5">

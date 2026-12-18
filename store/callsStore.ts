@@ -2,7 +2,7 @@
 
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { SEED_REQUESTS, SEED_UPCOMING } from "@/features/bookings/seed";
+import { SEED_REQUESTS, SEED_UPCOMING } from "@/lib/seed";
 import { parseLocal } from "@/lib/time";
 import type { BookingRequest, UpcomingCall } from "@/types/bookings";
 
@@ -14,12 +14,12 @@ interface RemovedRequest {
 interface CallsState {
   requests: BookingRequest[];
   upcoming: UpcomingCall[];
-  /** What the last decline/accept removed, so "Undo" can put it back. */
+  // kept for undo
   lastRemoved: RemovedRequest | null;
   accept: (id: string) => void;
   decline: (id: string) => void;
   undo: () => void;
-  /** Calls removed by the last cancel, so "Undo" can put them back. */
+  // kept for undo
   lastCancelled: UpcomingCall[];
   cancel: (ids: string[]) => void;
   restoreCancelled: () => void;

@@ -6,7 +6,6 @@ import { useCopyLink } from "@/lib/useCopyLink";
 import { useSession } from "@/store/sessionStore";
 import { useToast } from "@/store/toastStore";
 
-/** "Your booking link" card under the next call (C36). */
 export function BookingLinkCard({ className }: { className?: string }) {
   const username = useSession((state) => state.user?.username);
   const showToast = useToast((state) => state.show);

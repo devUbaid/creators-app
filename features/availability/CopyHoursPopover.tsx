@@ -15,12 +15,11 @@ interface CopyHoursPopoverProps {
 const joinNames = (names: string[]) =>
   names.length <= 1 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 
-/** C26 / C26b: "Copy Monday's hours to" with a checkbox per other day. */
 export function CopyHoursPopover({ source, weekly, onApply, onClose }: CopyHoursPopoverProps) {
   const others = DAYS.filter((day) => day !== source);
   const same = others.filter((day) => sameHours(weekly[source], weekly[day]));
   const differing = others.filter((day) => !same.includes(day));
-  // Pre-pick the weekdays that differ; if none do, the enabled days that differ.
+  // preselect the days that are different
   const weekdayCandidates = differing.filter((day) => DAYS.indexOf(day) < 5 && weekly[day].enabled);
   const initial = weekdayCandidates.length > 0 ? weekdayCandidates : differing.filter((day) => weekly[day].enabled);
   const [picked, setPicked] = useState<DayName[]>(initial);
@@ -28,12 +27,12 @@ export function CopyHoursPopover({ source, weekly, onApply, onClose }: CopyHours
   const titleId = useId();
 
   useEffect(() => {
-    // On a phone the popover runs past the fold: bring its buttons into view (no scroll when it already fits).
+    // on mobile scroll the buttons into view
     rootRef.current?.scrollIntoView({ block: "nearest" });
     rootRef.current?.querySelector<HTMLElement>("input:not(:disabled)")?.focus({ preventScroll: true });
     const onPointer = (event: MouseEvent) => {
       const target = event.target as HTMLElement;
-      // Clicks on the "Copy" trigger are handled by the trigger itself.
+      // the copy button handles its own click
       if (!rootRef.current?.contains(target) && !target.closest?.("[data-copy-trigger]")) onClose();
     };
     const onKey = (event: KeyboardEvent) => {

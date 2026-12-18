@@ -11,7 +11,6 @@ interface AvatarProps {
   className?: string;
 }
 
-/** 32px dark circle with initials (or the uploaded photo), used by the sidebar. */
 export function Avatar({ firstName, lastName, src, className }: AvatarProps) {
   return (
     <span
@@ -22,7 +21,7 @@ export function Avatar({ firstName, lastName, src, className }: AvatarProps) {
       )}
     >
       {src ? (
-        // eslint-disable-next-line @next/next/no-img-element -- data URL from the avatar crop, nothing to optimise
+        // eslint-disable-next-line @next/next/no-img-element
         <img src={src} alt="" className="size-full object-cover" />
       ) : (
         initials(firstName, lastName)

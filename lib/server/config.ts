@@ -1,7 +1,4 @@
-/**
- * The demo account that is created in an empty database, and the fixed verification code (no SMS is sent). Values come
- * from env vars (see .env.example) with demo defaults.
- */
+// demo account and otp, can be changed from env
 export const demoConfig = {
   email: (process.env.DEMO_EMAIL ?? "aanya@example.com").toLowerCase(),
   password: process.env.DEMO_PASSWORD ?? "Creators@123",

@@ -15,14 +15,12 @@ const variants: Record<ButtonVariant, string> = {
     "bg-button-primary text-text-inverse hover:bg-button-primary-hover disabled:bg-button-disabled disabled:text-text-disabled",
   accent:
     "bg-button-accent text-text-inverse hover:bg-button-accent-hover disabled:bg-button-disabled disabled:text-text-disabled",
-  // Dark-grey "blocked" look (3f after a missing-photo error).
   muted: "bg-button-disabled-dark text-text-inverse disabled:cursor-not-allowed",
   danger: "bg-button-danger text-text-inverse hover:opacity-90 disabled:bg-button-disabled disabled:text-text-disabled",
   outline:
     "border border-border-default bg-surface-raised text-text-strong hover:bg-surface-hover disabled:text-text-disabled",
   social:
     "border border-border-default bg-surface-subtle text-text-primary hover:bg-surface-hover disabled:text-text-disabled",
-  // White button on the dark hero card.
   light: "bg-surface-raised text-text-strong hover:bg-surface-hover",
   ghost: "text-text-secondary hover:bg-surface-hover disabled:text-text-disabled",
 };

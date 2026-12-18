@@ -2,7 +2,6 @@ import { ArrowLeftIcon } from "@/components/icons";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
-/** Checkered avatar circle shown at the top of 3a. 4px squares, #fafafa / #ebebeb. */
 export function CheckerAvatar() {
   return (
     <div
@@ -19,7 +18,6 @@ export function CheckerAvatar() {
   );
 }
 
-/** The 560px auth card (Figma "Auth Card"): radius 24, 1px Border/Default, Elevation/MD. `narrow` = 440px (3f). */
 export function AuthCard({ children, className, narrow }: { children: ReactNode; className?: string; narrow?: boolean }) {
   return (
     <div
@@ -34,7 +32,6 @@ export function AuthCard({ children, className, narrow }: { children: ReactNode;
   );
 }
 
-/** Back arrow at the top of steps 3b–3e. */
 export function BackButton({ onClick, label = "Back" }: { onClick: () => void; label?: string }) {
   return (
     <button
@@ -48,7 +45,6 @@ export function BackButton({ onClick, label = "Back" }: { onClick: () => void; l
   );
 }
 
-/** Grey chip that repeats the email the user entered, with an "Edit" action. */
 export function EmailChip({ email, onEdit }: { email: string; onEdit: () => void }) {
   return (
     <div className="mt-6 flex h-14 items-center justify-between rounded-md bg-surface-muted px-4 pt-0.5">
@@ -60,7 +56,6 @@ export function EmailChip({ email, onEdit }: { email: string; onEdit: () => void
   );
 }
 
-/** Heading + supporting line used by 3b, 3c and the recovery steps. */
 export function StepHeading({ id, title, description }: { id: string; title: string; description: ReactNode }) {
   return (
     <>

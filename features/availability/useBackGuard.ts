@@ -4,15 +4,10 @@ import { useCallback, useEffect, useRef } from "react";
 
 const FALLBACK_MS = 1000;
 
-/**
- * Asks before the browser's Back button leaves a page with unsaved edits.
- *
- * While `active`, a second history entry for the current page sits on top (it keeps the router's own state, so the
- * page does not re-render). Back therefore lands on this page again: we step forward and call `onBack`.
- */
+// adds an extra history entry so we can catch the back button
 export function useBackGuard(active: boolean, onBack: () => void, fallback: () => void) {
   const armed = useRef(false);
-  /** Set while a history move of our own is in flight, so its popstate is ignored. */
+  // skip the popstate we caused
   const own = useRef<"restore" | "remove" | null>(null);
   const activeRef = useRef(active);
   const callbacks = useRef({ onBack, fallback });
@@ -66,24 +61,22 @@ export function useBackGuard(active: boolean, onBack: () => void, fallback: () =
     if (active && !armed.current) {
       arm();
     } else if (!active && armed.current) {
-      // Nothing left to lose: take the extra entry away again.
+      // no changes left, remove the extra entry
       armed.current = false;
       own.current = "remove";
       window.history.back();
     }
   }, [active, arm]);
 
-  /** Carry on with the Back the user asked for: past the extra entry and this page. */
   const leave = useCallback(() => {
     release();
-    // Deferred, so the unsaved-changes listeners are gone before the page unloads.
+    // wait so the beforeunload listener is removed first
     window.setTimeout(() => {
       window.history.go(-2);
-      // Opened directly (nothing to go back to): go to the parent page instead.
+      // nothing to go back to
       timer.current = window.setTimeout(() => callbacks.current.fallback(), FALLBACK_MS);
     }, 0);
   }, [release]);
 
-  /** `release` returns true when the extra entry is on top, so the caller should `replace` instead of `push`. */
   return { leave, release };
 }

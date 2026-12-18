@@ -8,18 +8,17 @@ import { ToastHost } from "@/components/ui/ToastHost";
 import { CallNotification } from "@/features/calls/CallNotification";
 import { Sidebar } from "./Sidebar";
 
-/** Signed-in layout: fixed 266px sidebar on desktop, top bar + slide-in drawer below 1024px. */
 export function AppShell({ children }: { children: ReactNode }) {
   const { ready } = useRequireAuth();
   const [drawerPath, setDrawerPath] = useState<string | null>(null);
   const pathname = usePathname();
-  // The drawer closes on its own when the route changes.
+  // close drawer on page change
   const drawerOpen = drawerPath === pathname;
 
   const drawerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  // Mobile drawer: Esc closes, Tab stays inside, page scroll is locked, focus returns to the menu button.
+  // esc closes it, keep focus inside and lock scroll
   useEffect(() => {
     if (!drawerOpen) return;
     const menuButton = menuButtonRef.current;

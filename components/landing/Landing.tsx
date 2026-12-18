@@ -2,7 +2,6 @@ import Link from "next/link";
 
 const NAV = ["Nav 1", "Nav 2", "Nav 3", "Nav 4"];
 
-/** Lo-fi dummy landing page ("Landing Page — Lo-Fi (Dummy)"). Sign-in entry points open the auth modal. */
 export function Landing() {
   return (
     <div className="min-h-dvh bg-surface-page text-[#333333]">

@@ -11,13 +11,10 @@ export interface ProfileDraft {
 
 const emptyProfile: ProfileDraft = { firstName: "", lastName: "", username: "", avatarUrl: "" };
 
-/** State for the registration / login flow (the modal on the landing page). */
 interface AuthFlowState {
   email: string;
   phone: string;
-  /** true when the email entered has no account yet (3c) or the phone is unknown. */
   isNewUser: boolean;
-  /** 3f draft, kept here so Back / re-opening the step doesn't lose what was typed. */
   profile: ProfileDraft;
   setProfile: (patch: Partial<ProfileDraft>) => void;
   setEmail: (email: string) => void;

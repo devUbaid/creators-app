@@ -11,7 +11,6 @@ const bodySchema = z.object({
   lastName: z.string().max(100).default(""),
 });
 
-/** Is this username free? If not, suggests free ones built from the person's name. */
 export const POST = jsonRoute(bodySchema, async (body) => {
   const username = body.username.trim().toLowerCase();
   const formatError = usernameFormatError(username);

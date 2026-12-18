@@ -15,7 +15,6 @@ const RESEND_SECONDS = 30;
 
 const clock = (seconds: number) => `00:${String(seconds).padStart(2, "0")}`;
 
-/** 3e — OTP verification for the mobile-number sign-in. */
 export function OtpStep({ titleId }: { titleId: string }) {
   const { go, router } = useAuthNav();
   const phone = useAuthFlow((state) => state.phone);
@@ -23,7 +22,7 @@ export function OtpStep({ titleId }: { titleId: string }) {
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  // The countdown is derived from a deadline, so a resend only has to move the deadline.
+  // store the end time, easier to reset on resend
   const [deadline, setDeadline] = useState(() => Date.now() + RESEND_SECONDS * 1000);
   const [now, setNow] = useState(() => Date.now());
   const errorId = "otp-error";
@@ -51,7 +50,7 @@ export function OtpStep({ titleId }: { titleId: string }) {
         setError(data.error ?? "Something went wrong. Please try again.");
         return;
       }
-      // A number that already has a profile is logged straight in.
+      // already has a profile, log in directly
       if (!data.complete) {
         go("profile");
         return;

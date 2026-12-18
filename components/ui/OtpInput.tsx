@@ -11,11 +11,9 @@ interface OtpInputProps {
   disabled?: boolean;
   label?: string;
   describedBy?: string;
-  /** Called when Enter is pressed in a box. */
   onEnter?: () => void;
 }
 
-/** Row of single-digit boxes: auto-advance, backspace-to-previous, arrow keys and paste of a full code. */
 export function OtpInput({
   value,
   onChange,
@@ -47,7 +45,7 @@ export function OtpInput({
       setDigits(next);
       return;
     }
-    // Typing over a filled box or autofill can deliver several digits: spread them forward.
+    // paste or autofill can send many digits at once
     const next = [...digits];
     entered.split("").forEach((digit, offset) => {
       if (index + offset < length) next[index + offset] = digit;

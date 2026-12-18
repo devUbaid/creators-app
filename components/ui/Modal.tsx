@@ -7,30 +7,21 @@ import { cn } from "@/lib/cn";
 const FOCUSABLE =
   'a[href],button:not([disabled]),textarea:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
-/** Open dialogs, topmost last. Only the topmost one reacts to Esc / Tab (e.g. crop modal over the profile card). */
+// open modals, only the top one reacts to Esc and Tab
 const openPanels: HTMLElement[] = [];
 
-/** false during SSR and hydration, true afterwards – the portal target only exists in the browser. */
 const useIsClient = () => useSyncExternalStore(() => () => {}, () => true, () => false);
 
 export interface ModalProps {
   onClose: () => void;
-  /** id of the element that titles the dialog. */
   labelledBy: string;
   children: ReactNode;
-  /** Classes for the full-screen backdrop (colour + backdrop-filter). */
   backdropClassName?: string;
-  /** Classes for the dialog panel itself. */
   panelClassName?: string;
   closeOnBackdrop?: boolean;
-  /** "center" (default) floats the panel in the middle; "right" docks it to the right edge as a full-height drawer. */
   placement?: "center" | "right";
 }
 
-/**
- * Accessible modal: role=dialog + aria-modal, focus trap, scroll lock, Esc to close,
- * focus restored to the trigger on unmount.
- */
 export function Modal({
   onClose,
   labelledBy,
@@ -47,7 +38,7 @@ export function Modal({
     onCloseRef.current = onClose;
   });
 
-  // scroll lock
+  // lock scroll
   useEffect(() => {
     if (!isClient) return;
     const previous = document.body.style.overflow;
@@ -57,13 +48,12 @@ export function Modal({
     };
   }, [isClient]);
 
-  // focus management + Esc + Tab trap
   useEffect(() => {
     const panel = panelRef.current;
     if (!isClient || !panel) return;
     const opener = document.activeElement as HTMLElement | null;
     const focusables = () => Array.from(panel?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []);
-    // Focus the dialog itself (no visible ring); the first Tab then lands on its first control.
+    // focus the dialog first, then Tab goes to the first control
     if (!panel?.contains(document.activeElement)) panel?.focus({ preventScroll: true });
     if (panel) openPanels.push(panel);
 
@@ -96,7 +86,7 @@ export function Modal({
       const index = panel ? openPanels.indexOf(panel) : -1;
       if (index >= 0) openPanels.splice(index, 1);
       document.removeEventListener("keydown", onKeyDown);
-      // Give focus back to the trigger, unless another dialog already took it (drawer -> decline modal hand-over).
+      // give focus back, unless another modal already took it
       const active = document.activeElement;
       if (!active || active === document.body || panel.contains(active)) opener?.focus?.({ preventScroll: true });
     };

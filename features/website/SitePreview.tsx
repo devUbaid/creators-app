@@ -2,11 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import { ChevronDownIcon, ImageIcon, PinIcon, SendIcon, VerifiedIcon } from "@/components/icons";
 
-/**
- * Static miniature of the creator site shown in the 3g browser frame (sample content from the design).
- * Everything is positioned in the frame's 798 × 720 content box, measured from the Figma export,
- * and is decorative: it is hidden from assistive tech and not focusable.
- */
+// static preview of the creator site
 
 const at = (left: number, top: number, width?: number, height?: number): CSSProperties => ({ left, top, width, height });
 
@@ -204,7 +200,7 @@ export function SitePreview({ username }: { username: string }) {
           <PlanCard top={301} height={97} name="Inner Circle" price="₹599" detail="Everything + 1:1 access" detailGap={-2} />
         </div>
 
-        {/* decorative scrollbar */}
+        {/* scrollbar */}
         <div className="absolute bottom-0 top-[43px] w-2 bg-[#d9d9d9]" style={{ left: 790 }}>
           <span className="absolute inset-x-0 top-[6px] h-[50px] rounded-full bg-[#8a8a94]" />
         </div>

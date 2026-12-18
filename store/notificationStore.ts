@@ -2,10 +2,9 @@
 
 import { create } from "zustand";
 
-/** Which call pop-ups the user closed or postponed. Keys are "<call id>:<phase>", so the "live" one still shows. */
+// key is callId:phase
 interface NotificationState {
   dismissed: string[];
-  /** Mock time until which a postponed pop-up stays hidden. */
   snoozed: Record<string, number>;
   dismiss: (key: string) => void;
   snooze: (key: string, until: number) => void;

@@ -7,7 +7,7 @@ const derive = (password: string, salt: Buffer) =>
     scrypt(password, salt, KEY_LENGTH, (error, key) => (error ? reject(error) : resolve(key)));
   });
 
-/** Salted scrypt hash, stored as `salt:key` in hex. */
+// saved as salt:hash
 export async function hashPassword(password: string): Promise<string> {
   const salt = randomBytes(16);
   const key = await derive(password, salt);

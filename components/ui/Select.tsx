@@ -8,7 +8,6 @@ export interface SelectOption {
   value: string;
   label: string;
   disabled?: boolean;
-  /** Small right-aligned note, e.g. "In use". */
   hint?: string;
 }
 
@@ -16,26 +15,18 @@ interface SelectProps {
   value: string;
   options: SelectOption[];
   onChange: (value: string) => void;
-  /** Accessible name of the trigger (the visible text only shows the value). */
   ariaLabel: string;
-  /** Classes of the trigger button (size, border, background). */
   triggerClassName?: string;
-  /** Classes of the wrapper (width, positioning). */
   className?: string;
   menuClassName?: string;
-  /** Classes of the scrolling option list (e.g. its max height). */
   listClassName?: string;
-  /** Extra line under the options, e.g. "Times already in your hours are greyed out." */
   footer?: ReactNode;
-  /** Icon shown before the value. */
   icon?: ReactNode;
-  /** Open as soon as it mounts (used by the inline time editor). */
   defaultOpen?: boolean;
   align?: "left" | "right";
   chevronClassName?: string;
 }
 
-/** Accessible listbox dropdown (button + role=listbox) with arrow-key navigation, Esc and outside-click closing. */
 export function Select({
   value,
   options,
@@ -68,13 +59,13 @@ export function Select({
     return () => document.removeEventListener("mousedown", onPointer);
   }, [open]);
 
-  // Keep the highlighted option in view.
+  // keep highlighted option visible
   useEffect(() => {
     if (!open) return;
     listRef.current?.querySelector<HTMLElement>(`[data-index="${active}"]`)?.scrollIntoView({ block: "nearest" });
   }, [open, active]);
 
-  // When the menu opens, show two options above the selected one (as in C25).
+  // show a couple of options above the selected one
   useEffect(() => {
     const list = listRef.current;
     const current = list?.querySelector<HTMLElement>('[aria-selected="true"]');
@@ -189,8 +180,8 @@ export function Select({
                 onMouseDown={(event) => event.preventDefault()}
                 onClick={() => choose(index)}
                 className={cn(
-                  "flex h-[33px] cursor-pointer items-center justify-between gap-3 whitespace-nowrap rounded-md px-2.5 text-body-sm",
-                  option.disabled ? "cursor-not-allowed text-text-disabled" : "text-text-primary",
+                  "flex h-[33px] items-center justify-between gap-3 whitespace-nowrap rounded-md px-2.5 text-body-sm",
+                  option.disabled ? "cursor-not-allowed text-text-disabled" : "cursor-pointer text-text-primary",
                   index === active && !option.disabled && "bg-surface-hover",
                   option.value === value && "font-semibold",
                 )}

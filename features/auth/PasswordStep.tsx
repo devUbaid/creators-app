@@ -10,7 +10,6 @@ import { startSession, type Account } from "./session";
 import { AuthCard, BackButton, EmailChip, StepHeading } from "./AuthShell";
 import { useAuthNav } from "./useAuthNav";
 
-/** 3b — Continue with email (existing account). */
 export function PasswordStep({ titleId }: { titleId: string }) {
   const { go, router } = useAuthNav();
   const inputId = useId();
@@ -35,7 +34,7 @@ export function PasswordStep({ titleId }: { titleId: string }) {
         setError(data.error ?? "Incorrect password. Try again or reset it.");
         return;
       }
-      // An account whose profile was never finished carries on where it stopped.
+      // profile not finished yet
       if (!data.complete) {
         go("profile");
         return;
