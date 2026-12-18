@@ -1,16 +1,19 @@
 "use client";
 
-import { CalendarDays, ChevronRight, Clock } from "lucide-react";
+import { CalendarDays, Check, ChevronRight, Clock } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { formatDay, formatInr, formatRange, parseLocal } from "@/lib/time";
 import { useClock } from "@/store/clockStore";
 import type { BookingRequest } from "@/types/bookings";
 import { CallKindIcon, InitialAvatar } from "./parts";
+import { AVATARS } from "./seed";
 
 interface RequestCardProps {
   request: BookingRequest;
   /** Black outline while its detail drawer is open (C23). */
   focused?: boolean;
+  /** Tick on the Accept button, as drawn once another request has been answered (C32). */
+  showCheck?: boolean;
   onView: () => void;
   onAccept: () => void;
   onDecline: () => void;
@@ -18,7 +21,7 @@ interface RequestCardProps {
 
 const firstSentence = (text: string) => text.split(/(?<=[!.?])\s/)[0];
 
-export function RequestCard({ request, focused, onView, onAccept, onDecline }: RequestCardProps) {
+export function RequestCard({ request, focused, showCheck, onView, onAccept, onDecline }: RequestCardProps) {
   const now = useClock((state) => state.now);
   const start = parseLocal(request.start);
   const respondHours = Math.max(0, Math.floor((parseLocal(request.respondBy) - now) / 3_600_000));
@@ -37,7 +40,7 @@ export function RequestCard({ request, focused, onView, onAccept, onDecline }: R
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <div className="flex items-center gap-2">
-              <InitialAvatar name={request.name} />
+              <InitialAvatar name={request.name} photo={AVATARS[request.name]} />
               <h3 className="text-card-title text-text-strong">{request.name}</h3>
             </div>
             <p className="flex items-center gap-1.5 text-micro-medium text-text-primary">
@@ -90,6 +93,7 @@ export function RequestCard({ request, focused, onView, onAccept, onDecline }: R
             Decline
           </Button>
           <Button size="action" onClick={onAccept} aria-label={`Accept ${firstName}'s request`}>
+            {showCheck ? <Check aria-hidden="true" size={14} strokeWidth={1.5} /> : null}
             Accept
           </Button>
         </div>

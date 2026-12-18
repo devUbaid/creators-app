@@ -53,7 +53,7 @@ export function RangeEditor({ day, ranges, index, initial, onConfirm, onCancel, 
         }}
         triggerClassName={triggerClass}
         className="min-w-[92px]"
-        menuClassName="w-[190px]"
+        menuClassName="mt-[41px] w-[190px]"
         listClassName="max-h-[198px]"
         defaultOpen={index === null}
         footer="Times already in your hours are greyed out."
@@ -68,7 +68,7 @@ export function RangeEditor({ day, ranges, index, initial, onConfirm, onCancel, 
         onChange={(value) => setTo(Number(value))}
         triggerClassName={triggerClass}
         className="min-w-[92px]"
-        menuClassName="w-[150px]"
+        menuClassName="mt-[41px] w-[150px]"
         listClassName="max-h-[198px]"
       />
       <button

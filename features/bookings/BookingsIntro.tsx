@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowUpRight, CalendarDays, HeartHandshake } from "lucide-react";
+import { ArrowUpRight, CalendarDays, Handshake } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 
 interface BookingsIntroProps {
@@ -71,7 +71,7 @@ function HeroArt() {
           </span>
           <div className="min-w-0 flex-1">
             <p className="text-[14px] font-semibold leading-4 text-text-strong">Priya Sharma</p>
-            <p className="text-micro text-text-secondary">Video · 30 min · Thu 4:00 PM</p>
+            <p className="whitespace-nowrap text-micro text-text-secondary">Video · 30 min · Thu 4:00 PM</p>
           </div>
           <p className="self-start text-[14px] font-semibold leading-4 text-text-strong">₹1,500</p>
         </div>
@@ -89,7 +89,7 @@ function HeroArt() {
         className="absolute flex h-[26px] w-[162px] items-center justify-center gap-1.5 rounded-full bg-surface-raised text-micro-medium text-text-strong"
         style={{ right: 104, top: 262 }}
       >
-        <HeartHandshake size={12} strokeWidth={1.5} />
+        <Handshake size={13} strokeWidth={1.5} />
         Nike wants a collab call
       </div>
     </div>

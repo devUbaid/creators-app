@@ -97,7 +97,7 @@ export function OtpStep({ titleId }: { titleId: string }) {
         <FieldError id={errorId} className={error ? "mt-6" : undefined}>
           {error}
         </FieldError>
-        <p className={`flex h-4 items-center justify-center gap-1 text-small ${error ? "mt-[23px]" : "mt-6"}`}>
+        <p className={`flex h-4 items-center justify-center gap-1 text-small ${error ? "mt-[23px]" : "mt-[21px]"}`}>
           <span className="text-text-secondary">Didn&apos;t get a code?</span>
           {seconds > 0 ? (
             <span className="text-text-primary" aria-live="off">

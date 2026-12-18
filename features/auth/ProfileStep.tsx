@@ -165,7 +165,7 @@ export function ProfileStep({ titleId }: { titleId: string }) {
   return (
     <>
       <AuthCard narrow>
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="px-6 pb-8 pt-8 sm:px-10 sm:pb-12 sm:pt-[45px]">
+        <form onSubmit={handleSubmit(onSubmit)} noValidate className="px-6 pb-8 pt-8 sm:px-10 sm:pb-[49px] sm:pt-[45px]">
           <h2 id={titleId} className="text-center text-heading-lg text-text-primary">
             Complete your profile
           </h2>
@@ -182,7 +182,10 @@ export function ProfileStep({ titleId }: { titleId: string }) {
           <div id={photoErrorId} role="status" aria-live="polite">
             {photoError ? (
               <p className="mt-6 flex items-center justify-center gap-1.5 text-field-error text-text-error-strong">
-                <WarningIcon size={16} className="shrink-0" />
+                <WarningIcon
+                  size={16}
+                  className={`shrink-0 ${photoError === "A profile photo is required" ? "text-border-error-soft" : "text-text-primary"}`}
+                />
                 <span>{photoError}</span>
               </p>
             ) : null}

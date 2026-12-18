@@ -23,7 +23,7 @@ export function CancelCallsModal({ calls, onKeep, onConfirm }: CancelCallsModalP
     <Modal
       onClose={onKeep}
       labelledBy={titleId}
-      backdropClassName="bg-overlay-dim"
+      backdropClassName="bg-overlay-modal"
       panelClassName="max-w-[440px] rounded-2xl bg-surface-raised shadow-elevation-lg"
     >
       <div className="px-6 pb-6 pt-6">

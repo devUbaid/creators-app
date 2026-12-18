@@ -5,6 +5,7 @@ import { useState } from "react";
 import { CalendarDays, ChevronRight } from "lucide-react";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { activeCalls, firstName } from "@/lib/calls";
+import { cn } from "@/lib/cn";
 import { formatInr } from "@/lib/time";
 import { useCalls } from "@/store/callsStore";
 import { useClock } from "@/store/clockStore";
@@ -88,14 +89,15 @@ export function BookingsLanding() {
         </Link>
       }
     >
-      <div className="mt-[31px]">
+      {/* C32 draws everything a little tighter than C1 once the summary tiles are showing. */}
+      <div className={showSummary ? "mt-[23px]" : "mt-[31px]"}>
         <StatCards />
         <hr className="mt-[23px] border-border-subtle lg:mr-[7px]" />
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+      <div className={cn("grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]", showSummary ? "mt-[25px]" : "mt-8")}>
         <div className="min-w-0">
-          <div className="-mt-px -mr-0.5 flex justify-end">
+          <div className={cn("-mr-0.5 flex justify-end", showSummary ? "-mt-[3px]" : "-mt-px")}>
             <Link
               href="/dashboard/bookings/past"
               className="flex h-5 items-center gap-1 rounded-sm text-body-sm-medium text-text-primary"
@@ -105,11 +107,16 @@ export function BookingsLanding() {
             </Link>
           </div>
 
-          <div className="mt-[22px] flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+          <div
+            className={cn(
+              "flex flex-wrap items-center justify-between gap-x-4 gap-y-1",
+              showSummary ? "mt-[18px]" : "mt-[22px]",
+            )}
+          >
             <SectionHeading count={requests.length}>Needs your response</SectionHeading>
             <p className="text-small text-text-muted">Unanswered requests expire after 48h, or 2h before the call</p>
           </div>
-          <div className="mt-[11px] flex flex-col gap-3">
+          <div className={cn("flex flex-col gap-3", showSummary ? "mt-[10px]" : "mt-[11px]")}>
             {requests.length === 0 ? (
               <p className="rounded-lg border border-border-default px-5 py-8 text-center text-body-sm text-text-secondary">
                 You’re all caught up. New requests show up here.
@@ -120,6 +127,7 @@ export function BookingsLanding() {
                   key={request.id}
                   request={request}
                   focused={viewingId === request.id}
+                  showCheck={showSummary}
                   onView={() => setViewingId(request.id)}
                   onAccept={() => accept(request)}
                   onDecline={() => setDecliningId(request.id)}
@@ -128,7 +136,7 @@ export function BookingsLanding() {
             )}
           </div>
 
-          <div className="mt-6">
+          <div className={showSummary ? "mt-[18px]" : "mt-6"}>
             <SectionHeading count={calls.length}>Upcoming</SectionHeading>
             <div className="mt-[11px]">
               <UpcomingList calls={calls} onDetails={setCallDetails} onCancel={setCancelling} />

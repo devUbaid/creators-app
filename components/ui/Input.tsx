@@ -41,7 +41,7 @@ export function FieldError({ id, children, className }: { id?: string; children?
     <div id={id} role="status" aria-live="polite" className={className}>
       {children ? (
         <p className="flex items-center gap-1.5 text-field-error text-text-error sm:whitespace-nowrap">
-          <WarningIcon size={14} className="shrink-0" />
+          <WarningIcon size={14} className="shrink-0 text-text-primary" />
           <span>{children}</span>
         </p>
       ) : null}

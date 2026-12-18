@@ -2,7 +2,7 @@ import {
   BookOpen,
   CalendarDays,
   ChartNoAxesColumn,
-  HeartHandshake,
+  Handshake,
   House,
   Images,
   MessageCircle,
@@ -37,7 +37,7 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     label: "Main",
     items: [
-      { label: "Brands & Work", href: "/dashboard/brands", icon: HeartHandshake, badge: 3 },
+      { label: "Brands & Work", href: "/dashboard/brands", icon: Handshake, badge: 3 },
       { label: "DM Automation", href: "/dashboard/dm-automation", icon: Zap },
       { label: "Scheduling Posts", href: "/dashboard/scheduling-posts", icon: Images },
     ],

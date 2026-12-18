@@ -57,6 +57,7 @@
   --color-surface-inverse: #18171d; /* Surface/Inverse – dark hero + next-call card (sampled) */
   --color-surface-inverse-raised: #2e2d34; /* Surface/Inverse Raised – button on dark card (sampled) */
   --color-surface-success: #1a9e58; /* Surface/Success – toast (sampled) */
+  --color-surface-success-deep: #2e9260; /* Surface/Success Deep – "Availability saved" toast in C40b (sampled) */
   --color-surface-success-subtle: #eafaf0; /* Surface/Success Subtle – "Starts in 8 min" pill (sampled) */
   --color-surface-danger: #d94848; /* Surface/Danger – Join now / Decline request (sampled) */
   --color-surface-danger-subtle: #ffebeb; /* Surface/Danger Subtle – "Live" pill (sampled) */
@@ -93,7 +94,7 @@
   --color-overlay-auth: rgb(255 255 255 / 0.5); /* Overlay/Auth – white veil behind auth steps 2+ (sampled) */
   --color-overlay-auth-light: rgb(255 255 255 / 0.8); /* Overlay/Auth Light – veil behind 3a email/phone (sampled) */
   --color-overlay-dim: rgb(0 0 0 / 0.2); /* Overlay/Dim – dashboard modal + drawer */
-  --color-overlay-modal: rgb(1 0 7 / 0.41); /* Overlay/Modal – darker veil behind availability modals (sampled 151,150,153 on white) */
+  --color-overlay-modal: rgb(1 0 7 / 0.41); /* Overlay/Modal – darker veil behind centred dashboard dialogs (sampled 151,150,153 on white) */
 
   /* --------------------------------------------------------------- Radius */
   --radius-*: initial;
@@ -216,7 +217,7 @@
   /* Typography/Field Error – validation messages (width-fitted: 12/600) */
   --text-field-error: 12px;
   --text-field-error--line-height: 16px;
-  --text-field-error--font-weight: 600;
+  --text-field-error--font-weight: 400;
   /* Typography/Subtitle – supporting line under the 3f / crop titles (width-fitted: 14.5/400) */
   --text-subtitle: 14.5px;
   --text-subtitle--line-height: 20px;

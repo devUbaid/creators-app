@@ -154,8 +154,8 @@ export function CropModal({ file, onCancel, onSave }: CropModalProps) {
       onClose={onCancel}
       labelledBy={titleId}
       closeOnBackdrop={false}
-      backdropClassName="items-center"
-      panelClassName="max-w-[440px] rounded-2xl bg-surface-raised px-8 pb-[33px] pt-[33px] shadow-elevation-lg"
+      // Same top-anchoring as the auth card: the upload-failed text grows downwards (top at y 160 in the 960px frames).
+      panelClassName="max-w-[440px] rounded-2xl bg-surface-raised px-8 pb-[33px] pt-[33px] shadow-elevation-lg [@media(min-width:1024px)_and_(min-height:900px)]:mt-[calc(50dvh-336px)]"
     >
       <h2 id={titleId} className="text-center text-title-md text-text-primary">
         {failed ? "Upload failed" : "Crop your photo"}

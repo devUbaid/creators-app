@@ -15,6 +15,7 @@ import { useLeaveGuard } from "@/store/leaveGuardStore";
 import { useSession } from "@/store/sessionStore";
 import { useToast } from "@/store/toastStore";
 import { AddUnavailableModal } from "./AddUnavailableModal";
+import { BarterCard } from "./BarterCard";
 import { BookingLinkPill } from "./BookingLinkPill";
 import { BookingRulesCard } from "./BookingRulesCard";
 import { UnavailableDaysCard } from "./UnavailableDaysCard";
@@ -56,7 +57,7 @@ export function AvailabilityPage() {
   const commit = useCallback(
     (then?: () => void) => {
       save(draft);
-      showToast("Availability saved · Your booked calls stay as they are");
+      showToast("Availability saved · Your booked calls stay as they are", undefined, "saved");
       then?.();
     },
     [draft, save, showToast],
@@ -208,6 +209,7 @@ export function AvailabilityPage() {
               onRemove={(id) => setDraft({ ...draft, unavailable: draft.unavailable.filter((range) => range.id !== id) })}
             />
             <BookingRulesCard rules={draft.rules} onChange={(rules) => setDraft({ ...draft, rules })} />
+            <BarterCard />
           </div>
         </div>
       ) : (

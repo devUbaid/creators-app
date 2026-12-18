@@ -192,6 +192,7 @@ export function Select({
                   "flex h-[33px] cursor-pointer items-center justify-between gap-3 whitespace-nowrap rounded-md px-2.5 text-body-sm",
                   option.disabled ? "cursor-not-allowed text-text-disabled" : "text-text-primary",
                   index === active && !option.disabled && "bg-surface-hover",
+                  option.value === value && "font-semibold",
                 )}
               >
                 <span>{option.label}</span>
@@ -200,7 +201,7 @@ export function Select({
               </li>
             ))}
           </ul>
-          {footer ? <div className="mt-1 border-t border-border-subtle px-2.5 pb-1 pt-2 text-micro text-text-muted">{footer}</div> : null}
+          {footer ? <div className="mx-px mt-px border-t border-border-subtle pb-1.5 pt-0.5 text-micro leading-[14px] text-text-muted">{footer}</div> : null}
         </div>
       ) : null}
     </div>

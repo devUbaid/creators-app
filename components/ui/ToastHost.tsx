@@ -22,7 +22,9 @@ export function ToastHost() {
       {toast ? (
         <div
           key={toast.id}
-          className="pointer-events-auto flex min-h-[41px] max-w-full animate-toast-in items-center gap-3 rounded-md bg-surface-success px-[18px] py-2.5 text-caption-medium text-text-inverse shadow-elevation-md"
+          className={`pointer-events-auto flex min-h-[41px] max-w-full animate-toast-in items-center gap-3 rounded-md px-[18px] py-2.5 text-caption-medium text-text-inverse shadow-elevation-md ${
+            toast.tone === "saved" ? "bg-surface-success-deep" : "bg-surface-success"
+          }`}
         >
           <Check aria-hidden="true" size={16} strokeWidth={1.5} className="shrink-0" />
           <span>{toast.text}</span>

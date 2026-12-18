@@ -1,20 +1,30 @@
 import type { ReactNode } from "react";
+import Image from "next/image";
 import { Phone, Video } from "lucide-react";
 import { cn } from "@/lib/cn";
 import type { CallKind } from "@/types/bookings";
 
-/** Small round "P" / "K" avatar. The frames use initials on a light disc (dark disc on the dark next-call card). */
+/**
+ * Small round avatar: a portrait when there is one (C1 request cards and upcoming rows), otherwise the initial on a
+ * light disc (dark disc on the dark next-call card).
+ */
 export function InitialAvatar({
   name,
+  photo,
   size = 24,
   tone = "light",
   className,
 }: {
   name: string;
+  photo?: string;
   size?: number;
   tone?: "light" | "dark";
   className?: string;
 }) {
+  if (photo) {
+    return <Image src={photo} alt="" width={size} height={size} className={cn("shrink-0 rounded-full", className)} />;
+  }
+
   return (
     <span
       aria-hidden="true"

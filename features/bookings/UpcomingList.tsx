@@ -10,6 +10,7 @@ import { dayTileLabel, formatCountdown, formatInr, formatRange, isSameDay, parse
 import { useClock } from "@/store/clockStore";
 import type { UpcomingCall } from "@/types/bookings";
 import { CallKindIcon, InitialAvatar } from "./parts";
+import { AVATARS } from "./seed";
 
 interface UpcomingListProps {
   calls: UpcomingCall[];
@@ -108,7 +109,7 @@ export function UpcomingList({ calls, onDetails, onCancel }: UpcomingListProps) 
                 <span className="text-subheading-lg leading-6">{new Date(start).getDate()}</span>
               </div>
               <div className="flex min-w-0 flex-1 basis-[190px] items-center gap-2">
-                <InitialAvatar name={call.name} className="self-start mt-[3px]" />
+                <InitialAvatar name={call.name} photo={AVATARS[call.name]} className="self-start mt-[3px]" />
                 <div className="min-w-0">
                   <p className="truncate text-[14px] font-medium leading-5 text-text-strong">{call.name}</p>
                   <p className="mt-0.5 flex items-center gap-[7px] text-caption text-text-secondary">
