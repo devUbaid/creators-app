@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { SlidersHorizontalIcon, XIcon } from "@phosphor-icons/react/ssr";
 import { DEMO_NOW, formatDay, formatTime, MINUTE } from "@/lib/time";
@@ -13,8 +13,6 @@ import { useNotifications } from "@/store/notificationStore";
 import { useSession } from "@/store/sessionStore";
 import { useToast } from "@/store/toastStore";
 
-const STORAGE_KEY = "creators-demo";
-
 const PRESETS = [
   { label: "Default", time: DEMO_NOW },
   { label: "10 min before", time: new Date(2026, 9, 5, 15, 50).getTime() },
@@ -24,10 +22,13 @@ const PRESETS = [
 
 const subscribe = () => () => {};
 
+// kept while clicking around, gone after a reload
+let demoOn = false;
+
 function readFlag() {
   const param = new URLSearchParams(window.location.search).get("demo");
-  if (param !== null) return param === "1";
-  return window.sessionStorage.getItem(STORAGE_KEY) === "1";
+  if (param !== null) demoOn = param === "1";
+  return demoOn;
 }
 
 const buttonClass =
@@ -42,11 +43,6 @@ export function DemoPanel() {
   const now = useClock((state) => state.now);
   const setNow = useClock((state) => state.setNow);
   const [open, setOpen] = useState(false);
-
-  // remember it across redirects
-  useEffect(() => {
-    if (enabled) window.sessionStorage.setItem(STORAGE_KEY, "1");
-  }, [enabled]);
 
   if (!enabled || !signedIn) return null;
 
