@@ -25,7 +25,6 @@ export function HomeOverview() {
   const upcoming = useCalls((state) => state.upcoming);
   const now = useClock((state) => state.now);
 
-  // nothing to show until bookings are set up
   const requests = setupStarted ? allRequests : [];
   const calls = setupStarted ? activeCalls(upcoming, now) : [];
   const brandRequests = setupStarted ? BRAND_REQUESTS : 0;

@@ -8,7 +8,7 @@ import { Modal } from "@/components/ui/Modal";
 const OUTPUT_SIZE = 320;
 const CIRCLE_RATIO = 0.745;
 const START_ZOOM = 0.27;
-const MAX_EXTRA_ZOOM = 2; // zoom goes from fit to 3x
+const MAX_EXTRA_ZOOM = 2; // up to 3x zoom
 
 interface CropModalProps {
   file: File;
@@ -29,7 +29,7 @@ export function CropModal({ file, onCancel, onSave }: CropModalProps) {
   const [zoom, setZoom] = useState(START_ZOOM);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
-  // data url, so nothing gets revoked on re-render
+  // data url stays valid after re-render
   useEffect(() => {
     let cancelled = false;
     const reader = new FileReader();

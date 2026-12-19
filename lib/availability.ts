@@ -14,7 +14,7 @@ export interface DayHours {
 
 export interface UnavailableRange {
   id: string;
-  // like 2026-10-15, inclusive
+  // like 2026-10-15, end day is included
   start: string;
   end: string;
   note: string;

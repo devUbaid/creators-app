@@ -6,7 +6,7 @@ interface StatTileProps {
   label: string;
   icon: Icon;
   value: ReactNode;
-  // smaller text for long values like a link
+  // smaller text for links
   small?: boolean;
   children: ReactNode;
 }

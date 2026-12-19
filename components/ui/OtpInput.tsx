@@ -45,7 +45,7 @@ export function OtpInput({
       setDigits(next);
       return;
     }
-    // paste or autofill can send many digits at once
+    // for paste and autofill
     const next = [...digits];
     entered.split("").forEach((digit, offset) => {
       if (index + offset < length) next[index + offset] = digit;

@@ -35,7 +35,7 @@ async function open(): Promise<Db> {
     const sql = neon(url);
     return { query: async <Row>(text: string, params: unknown[] = []) => (await sql.query(text, params)) as Row[] };
   }
-  // local db will not persist on vercel
+  // local db does not keep data on vercel
   if (process.env.VERCEL) throw new Error("DATABASE_URL is not set.");
 
   const [{ PGlite }, { mkdir }] = await Promise.all([import("@electric-sql/pglite"), import("node:fs/promises")]);
@@ -45,7 +45,6 @@ async function open(): Promise<Db> {
   return { query: async <Row>(text: string, params: unknown[] = []) => (await local.query<Row>(text, params)).rows };
 }
 
-// demo account for testing
 async function seedDemoAccount(db: Db) {
   const existing = await db.query("SELECT 1 FROM users WHERE email = $1", [demoConfig.email]);
   if (existing.length > 0) return;

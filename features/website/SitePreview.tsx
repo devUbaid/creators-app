@@ -2,7 +2,7 @@ import type { CSSProperties, ReactNode } from "react";
 import Image from "next/image";
 import { ChevronDownIcon, ImageIcon, PinIcon, SendIcon, VerifiedIcon } from "@/components/icons";
 
-// static preview of the creator site
+// sample creator site
 
 const at = (left: number, top: number, width?: number, height?: number): CSSProperties => ({ left, top, width, height });
 
@@ -39,7 +39,7 @@ export function SitePreview({ username }: { username: string }) {
   return (
     <div className="relative h-[763px] w-[800px] overflow-hidden rounded-2xl border border-border-default bg-white shadow-[0_4px_24px_0_rgb(0_0_0/0.04)]">
       <div className="relative h-full w-full" style={{ fontFamily: "var(--preview-font)" }}>
-        {/* browser chrome */}
+        {/* top bar */}
         <div className="absolute inset-x-0 top-0 h-[43px] bg-surface-muted">
           {[15, 31, 47].map((left) => (
             <span key={left} className="absolute top-[17px] size-2 rounded-full bg-[#d1d1d1]" style={{ left }} />
@@ -52,7 +52,7 @@ export function SitePreview({ username }: { username: string }) {
           </span>
         </div>
 
-        {/* site nav */}
+        {/* menu */}
         <div className="absolute inset-x-0 top-[43px] h-10 border-b border-[#f0eff2] bg-white">
           <span className="absolute text-[9px] font-bold leading-[11px] text-text-primary" style={{ left: 21, top: 15 }}>
             Home
@@ -72,7 +72,7 @@ export function SitePreview({ username }: { username: string }) {
           </span>
         </div>
 
-        {/* left: profile card */}
+        {/* profile card */}
         <div className="absolute rounded-xl bg-surface-muted" style={at(43, 110, 211, 342)}>
           <div className="absolute inset-x-0 top-0 h-[220px] overflow-hidden rounded-xl bg-[#1b1919]">
             <Image src="/images/preview-hero.png" alt="" width={211} height={190} priority className="block h-[190px] w-[211px] max-w-none" />
@@ -103,7 +103,7 @@ export function SitePreview({ username }: { username: string }) {
           </Button>
         </div>
 
-        {/* left: highlights */}
+        {/* highlights */}
         <div className="absolute overflow-hidden rounded-xl bg-surface-muted" style={at(43, 465, 211, 80)}>
           <span className="absolute text-[9.5px] font-semibold leading-3 text-text-primary" style={{ left: 7, top: 8 }}>
             Highlights
@@ -123,7 +123,7 @@ export function SitePreview({ username }: { username: string }) {
           ))}
         </div>
 
-        {/* middle: feed */}
+        {/* posts */}
         <div className="absolute" style={at(266, 110, 303, 640)}>
           <div className="absolute flex gap-[6px]" style={{ left: 0, top: 0 }}>
             <span className="flex h-[21px] w-7 items-center justify-center rounded-full bg-text-primary text-[7.5px] font-semibold text-white">All</span>
@@ -168,7 +168,7 @@ export function SitePreview({ username }: { username: string }) {
           <span className="absolute text-[6.5px] leading-[9px] text-text-muted" style={{ left: 1, top: 619 }}>18h ago</span>
         </div>
 
-        {/* right: event + subscriptions */}
+        {/* event and plans */}
         <div className="absolute" style={at(581, 110, 165, 420)}>
           <div
             className="absolute inset-x-0 top-0 h-[155px] overflow-hidden rounded-[10px]"

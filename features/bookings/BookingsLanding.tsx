@@ -49,7 +49,7 @@ export function BookingsLanding() {
   // summary cards show after you answer a request
   const showSummary = requests.length < SEED_REQUESTS.length;
 
-  // update the UI first, undo if the api fails
+  // update the screen first, undo if the api fails
   function send(change: object, takeBack?: () => void) {
     void sendJson("/api/bookings", "POST", change).then((ok) => {
       if (ok) return;
@@ -205,7 +205,6 @@ export function BookingsLanding() {
               </div>
             </>
           )}
-          {/* on mobile the link card goes below the list */}
           <BookingLinkCard className="mt-6 lg:hidden" />
         </div>
 

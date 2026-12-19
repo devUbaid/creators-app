@@ -31,7 +31,7 @@ export function GET() {
   return NextResponse.json(SEED_AVAILABILITY);
 }
 
-// only validates, the data is saved in the browser
+// only checks the data, the browser saves it
 export async function PUT(request: Request) {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: parsed.error.issues[0].message }, { status: 422 });

@@ -18,7 +18,7 @@ function backdropFor(step: AuthStep) {
     : "bg-overlay-auth backdrop-blur-auth";
 }
 
-// card top position for each step, so it does not jump when an error shows
+// fixed top for each step, so the card does not jump
 const CARD_TOP: Record<AuthStep, string> = {
   email: "[@media(min-width:1024px)_and_(min-height:900px)]:mt-[calc(50dvh-322px)]",
   phone: "[@media(min-width:1024px)_and_(min-height:900px)]:mt-[calc(50dvh-234px)]",

@@ -4,10 +4,10 @@ import { useCallback, useEffect, useRef } from "react";
 
 const FALLBACK_MS = 1000;
 
-// adds an extra history entry so we can catch the back button
+// adds a history entry to catch the back button
 export function useBackGuard(active: boolean, onBack: () => void, fallback: () => void) {
   const armed = useRef(false);
-  // skip the popstate we caused
+  // skip our own popstate
   const own = useRef<"restore" | "remove" | null>(null);
   const activeRef = useRef(active);
   const callbacks = useRef({ onBack, fallback });
@@ -61,7 +61,7 @@ export function useBackGuard(active: boolean, onBack: () => void, fallback: () =
     if (active && !armed.current) {
       arm();
     } else if (!active && armed.current) {
-      // no changes left, remove the extra entry
+      // no changes, remove the extra entry
       armed.current = false;
       own.current = "remove";
       window.history.back();
@@ -70,10 +70,10 @@ export function useBackGuard(active: boolean, onBack: () => void, fallback: () =
 
   const leave = useCallback(() => {
     release();
-    // wait so the beforeunload listener is removed first
+    // wait for the beforeunload listener to be removed
     window.setTimeout(() => {
       window.history.go(-2);
-      // nothing to go back to
+      // no page to go back to
       timer.current = window.setTimeout(() => callbacks.current.fallback(), FALLBACK_MS);
     }, 0);
   }, [release]);

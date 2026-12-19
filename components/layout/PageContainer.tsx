@@ -5,7 +5,6 @@ interface PageContainerProps {
   title: string;
   subtitle?: string;
   actions?: ReactNode;
-  // intro page has a bit more padding
   variant?: "default" | "intro";
   children: ReactNode;
 }

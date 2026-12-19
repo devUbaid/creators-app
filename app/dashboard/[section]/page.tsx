@@ -24,7 +24,7 @@ export default async function SectionPlaceholder({ params }: SectionProps) {
   if (!title) notFound();
 
   return (
-    <PageContainer title={title} subtitle="This section isn't part of the current designs.">
+    <PageContainer title={title} subtitle="This section is coming soon.">
       <div className="mt-8 rounded-2xl border border-border-default px-6 py-12 text-center text-body-sm text-text-secondary">
         Coming soon.
       </div>

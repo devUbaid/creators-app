@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 const FOCUSABLE =
   'a[href],button:not([disabled]),textarea:not([disabled]),input:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
-// open modals, only the top one reacts to Esc and Tab
+// only the top popup uses Esc and Tab
 const openPanels: HTMLElement[] = [];
 
 const useIsClient = () => useSyncExternalStore(() => () => {}, () => true, () => false);
@@ -38,7 +38,6 @@ export function Modal({
     onCloseRef.current = onClose;
   });
 
-  // lock scroll
   useEffect(() => {
     if (!isClient) return;
     const previous = document.body.style.overflow;
@@ -53,7 +52,7 @@ export function Modal({
     if (!isClient || !panel) return;
     const opener = document.activeElement as HTMLElement | null;
     const focusables = () => Array.from(panel?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? []);
-    // focus the dialog first, then Tab goes to the first control
+    // focus the popup first
     if (!panel?.contains(document.activeElement)) panel?.focus({ preventScroll: true });
     if (panel) openPanels.push(panel);
 
@@ -86,7 +85,7 @@ export function Modal({
       const index = panel ? openPanels.indexOf(panel) : -1;
       if (index >= 0) openPanels.splice(index, 1);
       document.removeEventListener("keydown", onKeyDown);
-      // give focus back, unless another modal already took it
+      // give focus back if no other popup took it
       const active = document.activeElement;
       if (!active || active === document.body || panel.contains(active)) opener?.focus?.({ preventScroll: true });
     };

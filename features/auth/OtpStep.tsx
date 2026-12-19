@@ -22,7 +22,7 @@ export function OtpStep({ titleId }: { titleId: string }) {
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
-  // store the end time, easier to reset on resend
+  // when the resend timer ends
   const [deadline, setDeadline] = useState(() => Date.now() + RESEND_SECONDS * 1000);
   const [now, setNow] = useState(() => Date.now());
   const errorId = "otp-error";
@@ -50,7 +50,7 @@ export function OtpStep({ titleId }: { titleId: string }) {
         setError(data.error ?? "Something went wrong. Please try again.");
         return;
       }
-      // already has a profile, log in directly
+      // existing account, just log in
       if (!data.complete) {
         go("profile");
         return;

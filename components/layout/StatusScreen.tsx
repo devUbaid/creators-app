@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 interface StatusScreenProps {
   title: string;
   message: string;
-  // buttons or links under the text
   children: ReactNode;
 }
 

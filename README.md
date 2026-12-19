@@ -1,6 +1,6 @@
 # Creators.app
 
-A responsive implementation of the Creators.app Figma design. It covers two flows:
+Creators.app is a responsive web app where creators set up their own page and manage call bookings from fans and brands. It has two main parts:
 
 1. **Registration and login:** sign in or sign up with email or mobile number, password reset, verification code, profile setup with photo cropping, and a first look at your website.
 2. **Bookings:** call requests from fans and brands, upcoming calls and join states, and weekly availability.
@@ -13,12 +13,12 @@ Sign-up and login are real: accounts are stored in Postgres with hashed password
 ## Stack
 
 - Next.js 16 (App Router) with TypeScript
-- Tailwind CSS 4, with the design tokens in [`app/globals.css`](app/globals.css)
+- Tailwind CSS 4, with the theme colours and fonts in [`app/globals.css`](app/globals.css)
 - `next/font` and `next/image`
 - React Hook Form and Zod for forms
 - Zustand for state (persisted to `localStorage`)
 - Route handlers with Postgres: [Neon](https://neon.tech) when deployed, [PGlite](https://pglite.dev) on a developer's machine
-- Phosphor icons, as used in the design file
+- Phosphor icons
 - No UI component library; the components are in [`components/ui`](components/ui)
 
 ## Run it locally
@@ -63,16 +63,6 @@ npm run lint
 - **Unsaved changes:** change the weekly hours, then use a link, the Pricing tab or the browser's Back button.
 - **Sign out:** open the account card at the bottom of the sidebar.
 
-### Demo controls
-
-Add `?demo=1` to any dashboard URL, for example `/dashboard/bookings?demo=1`, to get a **Demo** button. It lets you:
-
-- move the mock clock to 10 minutes before the next call, during it or after it, to see the join states and the call pop-up (the pop-up appears on dashboard pages other than Bookings)
-- show the first-time Bookings screen again
-- reset the demo data
-
-The app runs on a fixed "now" of **Monday, October 5, 2026, 1:45 PM**, so countdowns and dates match the design.
-
 ## Backend
 
 ### Accounts (stored in Postgres)
@@ -89,33 +79,6 @@ The app runs on a fixed "now" of **Monday, October 5, 2026, 1:45 PM**, so countd
 - Passwords are stored as salted scrypt hashes.
 - The session is a random token in an `httpOnly`, `SameSite=Lax` cookie (`Secure` over HTTPS) that lasts 30 days. The database holds only a hash of it, and logging out deletes it.
 - Request bodies are validated with Zod, queries use parameters, and database errors are not shown to the browser.
-
-### Demo APIs (nothing is stored)
-
-| Route | Methods | What it does |
-| --- | --- | --- |
-| `/api/auth/reset` | `POST` | Accepts a password reset request; no email is sent |
-| `/api/avatar` | `POST` | Checks the photo's type and size |
-| `/api/availability` | `GET`, `PUT` | Returns the starting hours; validates a save (no overlapping or reversed times) |
-| `/api/bookings` | `GET`, `POST` | Returns the starting requests and calls; checks accept, decline, cancel and undo |
-
-Availability and bookings are saved in the browser's `localStorage`, so visitors of the live demo cannot change each other's sample data. If a save or a booking change fails, the app says so and keeps the earlier state.
-
-## Screens
-
-| Route | What is there |
-| --- | --- |
-| `/` | Lo-fi landing page |
-| `/?auth=email`, `phone`, `password`, `reset`, `inbox`, `signup`, `otp`, `profile` | Sign-in and sign-up steps in a modal over the landing page |
-| `/onboarding/website` | Website preview with colour and font choices |
-| `/dashboard` | Home: totals, requests waiting for a reply and upcoming calls |
-| `/dashboard/bookings` | First-time screen, then requests, next call and upcoming calls, with the request drawer and decline and cancel dialogs |
-| `/dashboard/bookings/availability` | Weekly hours, copy hours, unavailable days, booking rules |
-| `/dashboard/bookings/past` | Placeholder |
-| `/dashboard/messages` | Greeting over grey placeholder cards, as drawn behind the call pop-ups |
-| Other sidebar items | Placeholders |
-
-`/dashboard/*` and `/onboarding/*` redirect to the sign-in modal when you are signed out. The redirect runs in the browser after asking the server about the session; the pages hold no private data of their own, and the routes that change an account check the session on the server.
 
 ## Screenshots
 
@@ -144,52 +107,6 @@ Availability and bookings are saved in the browser's `localStorage`, so visitors
 <img src="docs/screenshots/request-details-mobile.png" width="190" alt="Request details on a phone">
 <img src="docs/screenshots/availability-mobile.png" width="190" alt="Availability page on a phone">
 </p>
-
-## Decision notes
-
-### Responsive behaviour
-
-The design has desktop frames only, so the smaller layouts are my own. The 1440 px layout follows the frames.
-
-- Below 1024 px the sidebar becomes a drawer behind a menu button.
-- Below 1280 px the availability side cards move under the weekly hours.
-- On phones, stat cards sit two to a row and each day's hours stack.
-
-I checked the screens at 375, 768, 1024 and 1440 px for sideways overflow.
-
-### Where the frames disagree with each other
-
-- **Bookings header area:** the landing frames draw the stat cards, while the request-panel and decline frames draw the Brands/Fans toggle in their place. The page has both.
-- **Sidebar:** some availability frames draw a shorter sidebar. The full one is used everywhere.
-- **Availability header:** some frames show "Availability" without tabs, others "Availability & pricing" with tabs. The tabbed version is used everywhere, so content sits lower than in the first group.
-- **Request cards:** the fan's message is shown on every card, although one bookings frame omits it.
-- **Summary tiles** ("Needs your response", "Upcoming this week", "Earned") appear only after you accept or decline a request.
-- **Portraits** show on request cards and upcoming calls, although some frames draw initials.
-- **Barter collaborations card:** drawn in one availability frame, shown in every availability state.
-- **Home:** the only Figma frames with this greeting (C51, C51b) show grey blocks and are labelled "Any page". Home shows real details in the same layout, designed with the booking components, and the grey version is on Messages.
-
-### Intentionally different from the frames
-
-- A typo is fixed: "GET STARTED · 2 STEPS · 1 OPTIONAL".
-- The sidebar shows the signed-in user, not the name drawn in the frames.
-- Only dates before the demo "now" are greyed out in the calendar; the frame greys through October 11.
-- Countdowns and counts come from the app's data, so they can differ from the frames' sample values.
-- The booked-call warning also counts two calls from its frame (Ananya Rao on October 21 and Mamaearth on October 22), which are not in the Upcoming list.
-- "Save availability" stays disabled until something changes. It is also active before the first save, and while you edit hours, copy them or add days off, as the frames draw it. Saving with the hours editor open includes the range in it.
-- Cancelling calls asks for confirmation and offers Undo.
-
-### Not in the design, so kept minimal
-
-- **Pricing tab, Past calls and other sidebar sections:** placeholders.
-- **Brand calls:** the Brands tab and "Schedule a brand call" say they are not part of the demo, as no frame draws what they open.
-- **Call room and public booking page:** the Join, Open and "Preview booking page" buttons say they are not part of the demo.
-- **Messages I wrote:** the accept confirmation, the wrong-file-type error and the messages for a failed save or booking change.
-
-### Assets and fonts
-
-- Geist throughout, with Manrope for the sidebar's website pill, account card and initials, as in the design file.
-- Portraits were extracted from a PDF export of the design.
-- The photos in the website preview are 1x crops from the frames, so they are a little soft on high-density screens.
 
 ## Known limitations
 

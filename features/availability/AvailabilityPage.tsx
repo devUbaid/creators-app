@@ -49,12 +49,12 @@ export function AvailabilityPage() {
   const [pending, setPending] = useState<Pending>(null);
   const [editing, setEditing] = useState<EditingState | null>(null);
   const [copyFrom, setCopyFrom] = useState<DayName | null>(null);
-  // used to ignore a save that was discarded
+  // to ignore a discarded save
   const generation = useRef(0);
 
   const dirty = JSON.stringify(draft) !== JSON.stringify(saved);
 
-  // save stays enabled while editing, and includes the open range
+  // save also includes the open time range
   const pendingWeekly = editing ? applyEditing(draft.weekly, editing) : null;
   const inProgress = copyFrom !== null || addingDays || pendingWeekly !== null;
   // first time you can save without changes
@@ -99,7 +99,7 @@ export function AvailabilityPage() {
     setSaving(false);
   }
 
-  // confirm before leaving with unsaved changes
+  // ask before leaving with unsaved changes
   const requestLeave = useCallback((href: string) => setPending({ kind: "leave", href }), []);
   useEffect(() => {
     useLeaveGuard.getState().setGuard(dirty, requestLeave);
@@ -112,7 +112,7 @@ export function AvailabilityPage() {
     () => router.replace("/dashboard/bookings"),
   );
 
-  // reload or tab close
+  // warn on reload or tab close
   useEffect(() => {
     if (!dirty) return;
     const onBeforeUnload = (event: BeforeUnloadEvent) => {
@@ -268,7 +268,7 @@ export function AvailabilityPage() {
           <section className="rounded-xl border border-border-default px-6 py-12 text-center">
             <h2 className="text-step-title text-text-strong">Pricing</h2>
             <p className="mx-auto mt-2 max-w-sm text-body-sm text-text-secondary">
-              Prices per call length aren’t part of the current designs, so this tab is a placeholder.
+              Prices per call length are coming soon.
             </p>
           </section>
         </div>

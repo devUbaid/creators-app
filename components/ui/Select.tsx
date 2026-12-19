@@ -59,7 +59,7 @@ export function Select({
     return () => document.removeEventListener("mousedown", onPointer);
   }, [open]);
 
-  // keep highlighted option visible
+  // scroll to the highlighted option
   useEffect(() => {
     if (!open) return;
     listRef.current?.querySelector<HTMLElement>(`[data-index="${active}"]`)?.scrollIntoView({ block: "nearest" });

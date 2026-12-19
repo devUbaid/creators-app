@@ -3,7 +3,7 @@ import { Greeting } from "./Greeting";
 
 const LINES = ["w-[320px]", "w-[220px]", "w-[320px]", "w-[220px]", "w-[320px]", "w-[220px]"];
 
-// the grey blocks page from the figma call pop-up frames
+// placeholder page with grey blocks
 export function PlaceholderOverview() {
   return (
     <div className="px-4 pb-16 pt-6 sm:px-8 lg:pl-[34px] lg:pr-10 lg:pt-8">

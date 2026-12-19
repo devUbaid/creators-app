@@ -9,7 +9,7 @@ const bodySchema = z.object({
   firstName: z.string().trim().min(1).max(60),
   lastName: z.string().trim().min(1).max(60),
   username: z.string().trim().toLowerCase(),
-  // crop step gives a small jpeg, reject anything bigger
+  // reject big images
   avatarUrl: z.string().startsWith("data:image/jpeg;base64,").max(600_000),
 });
 

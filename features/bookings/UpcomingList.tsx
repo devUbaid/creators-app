@@ -31,7 +31,6 @@ export function UpcomingList({ calls, onDetails, onCancel }: UpcomingListProps) 
   useEffect(() => {
     if (!menuFor) return;
     rootRef.current?.querySelector<HTMLElement>("[data-menu-item]")?.focus({ preventScroll: true });
-    // scroll to the cancel all button
     cancelAllRef.current?.scrollIntoView({ block: "nearest" });
     const onPointer = (event: MouseEvent) => {
       if (!(event.target as HTMLElement).closest("[data-call-menu]")) setMenuFor(null);
@@ -40,7 +39,7 @@ export function UpcomingList({ calls, onDetails, onCancel }: UpcomingListProps) 
     return () => document.removeEventListener("mousedown", onPointer);
   }, [menuFor]);
 
-  // close the menu and restore focus before running the action
+  // close the menu first, then run
   function choose(action: () => void) {
     if (menuFor) triggerRefs.current.get(menuFor)?.focus();
     setMenuFor(null);

@@ -4,7 +4,7 @@ import type { UpcomingCall } from "@/types/bookings";
 // join opens 10 min before the call
 export const JOIN_WINDOW = 10 * MINUTE;
 
-/** later → join (lobby open) → live (started) → ended. */
+// later, join, live, ended
 export type CallPhase = "later" | "join" | "live" | "ended";
 
 export function callPhase(call: UpcomingCall, now: number): CallPhase {

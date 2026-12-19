@@ -9,7 +9,7 @@ const geist = Geist({
   display: "swap",
 });
 
-// manrope is only for the sidebar cards
+// font for the sidebar cards
 const manrope = Manrope({
   variable: "--font-manrope",
   subsets: ["latin"],

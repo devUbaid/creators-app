@@ -25,7 +25,7 @@ export function GET() {
   return NextResponse.json({ requests: SEED_REQUESTS, upcoming: SEED_UPCOMING });
 }
 
-// nothing is stored here, the browser keeps it
+// the browser saves it, not the server
 export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid request." }, { status: 400 });

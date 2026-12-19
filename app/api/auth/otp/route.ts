@@ -8,7 +8,7 @@ import { findOrCreatePhoneUser, toAccount } from "@/lib/server/users";
 
 const bodySchema = z.object({ phone: z.string().min(1).max(30), code: z.string().regex(/^\d{6}$/) });
 
-// no SMS service yet, so the code is fixed
+// no sms yet, so the code is fixed
 export const POST = jsonRoute(bodySchema, async ({ phone, code }) => {
   if (code !== demoConfig.otp) return fail("That code didn't match. Try again.", 401);
   const number = normalizePhone(phone);

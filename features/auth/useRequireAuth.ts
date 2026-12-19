@@ -11,7 +11,7 @@ function checkSession() {
   check ??= (async () => {
     const before = useSession.getState().user;
     const response = await fetch("/api/auth/me", { cache: "no-store" }).catch(() => null);
-    // user changed while we were waiting, ignore
+    // user changed, ignore
     if (useSession.getState().user !== before) return;
     if (response?.ok) {
       const account = (await response.json()) as Account;
@@ -20,12 +20,11 @@ function checkSession() {
     } else if (response?.status === 401) {
       useSession.getState().signOut();
     }
-    // on network error keep the user logged in
+    // stay logged in if the network fails
   })();
   return check;
 }
 
-// redirect to login if not signed in
 export function useRequireAuth() {
   const user = useSession((state) => state.user);
   const router = useRouter();

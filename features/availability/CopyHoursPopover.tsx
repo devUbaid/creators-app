@@ -19,7 +19,7 @@ export function CopyHoursPopover({ source, weekly, onApply, onClose }: CopyHours
   const others = DAYS.filter((day) => day !== source);
   const same = others.filter((day) => sameHours(weekly[source], weekly[day]));
   const differing = others.filter((day) => !same.includes(day));
-  // preselect the days that are different
+  // select the days that are different
   const weekdayCandidates = differing.filter((day) => DAYS.indexOf(day) < 5 && weekly[day].enabled);
   const initial = weekdayCandidates.length > 0 ? weekdayCandidates : differing.filter((day) => weekly[day].enabled);
   const [picked, setPicked] = useState<DayName[]>(initial);

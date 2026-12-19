@@ -39,7 +39,7 @@ export function AddUnavailableModal({ existing, upcoming, now, onClose, onAdd }:
     }
     const [lo, hi] = day < start ? [day, start] : [start, day];
     if (spansBlocked(lo, hi)) {
-      // range covers days already off, start again
+      // has days already off, pick again
       setStart(day);
       setEnd(null);
       return;
@@ -63,7 +63,7 @@ export function AddUnavailableModal({ existing, upcoming, now, onClose, onAdd }:
       onClose={onClose}
       labelledBy={titleId}
       backdropClassName="bg-overlay-modal"
-      // fixed top so it does not move when the warning appears
+      // stays in place when the warning shows
       panelClassName="max-w-[560px] rounded-2xl bg-surface-raised shadow-elevation-lg [@media(min-width:1024px)_and_(min-height:900px)]:mt-[max(0px,calc(50dvh-468px))]"
     >
       <form

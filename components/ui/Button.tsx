@@ -36,7 +36,7 @@ const sizes: Record<ButtonSize, string> = {
   hero: "h-12 rounded-md px-[23px] text-card-title",
 };
 
-// also used by links that look like buttons
+// for links that look like buttons
 export function buttonClasses(variant: ButtonVariant = "primary", size: ButtonSize = "lg") {
   return cn(
     "inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors duration-150 disabled:cursor-not-allowed",

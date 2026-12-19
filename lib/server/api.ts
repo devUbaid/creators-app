@@ -3,7 +3,7 @@ import type { z } from "zod";
 
 export const fail = (error: string, status: number) => NextResponse.json({ error }, { status });
 
-// validates the body and hides internal errors
+// checks the body and hides server errors
 export function jsonRoute<Schema extends z.ZodType>(schema: Schema, handle: (body: z.infer<Schema>) => Promise<Response>) {
   return async (request: Request) => {
     const parsed = schema.safeParse(await request.json().catch(() => null));

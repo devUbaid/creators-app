@@ -71,12 +71,12 @@ export function ProfileStep({ titleId }: { titleId: string }) {
     if (!finished && !email && !phone) router.replace("/?auth=email", { scroll: false });
   }, [finished, email, phone, router]);
 
-  // keep typed values if the modal is closed
+  // save typed values if the popup is closed
   useEffect(() => {
     setProfile({ firstName, lastName, username });
   }, [firstName, lastName, username, setProfile]);
 
-  // check username after user stops typing
+  // check username after typing stops
   useEffect(() => {
     const value = username.trim();
     if (value.length === 0 || usernameFormatError(value)) return;
@@ -155,7 +155,7 @@ export function ProfileStep({ titleId }: { titleId: string }) {
         return;
       }
       startSession(account as Account);
-      setFinished(true); // so the redirect above does not run
+      setFinished(true); // stops the redirect above
       resetFlow();
       router.replace("/onboarding/website");
     } catch {

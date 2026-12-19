@@ -1,4 +1,4 @@
-// fixed demo date so the screens match the design
+// fixed demo date for the sample data
 export const DEMO_NOW = new Date(2026, 9, 5, 13, 45).getTime();
 
 const MINUTE = 60_000;

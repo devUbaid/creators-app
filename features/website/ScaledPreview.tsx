@@ -31,7 +31,7 @@ export function ScaledPreview({ username, accent, fontFamily }: { username: stri
       style={{ height: HEIGHT * scale, overflow: scale < 1 ? "hidden" : "visible" }}
     >
       <div
-        // only a preview, not clickable
+        // preview is not clickable
         inert
         style={{ ...vars, width: WIDTH, height: HEIGHT, transform: `scale(${scale})`, transformOrigin: "top left" }}
       >

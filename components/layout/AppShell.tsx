@@ -12,13 +12,12 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { ready } = useRequireAuth();
   const [drawerPath, setDrawerPath] = useState<string | null>(null);
   const pathname = usePathname();
-  // close drawer on page change
   const drawerOpen = drawerPath === pathname;
 
   const drawerRef = useRef<HTMLElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
-  // esc closes it, keep focus inside and lock scroll
+  // esc key, focus and no scroll while open
   useEffect(() => {
     if (!drawerOpen) return;
     const menuButton = menuButtonRef.current;

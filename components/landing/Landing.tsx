@@ -4,7 +4,7 @@ const NAV = ["Nav 1", "Nav 2", "Nav 3", "Nav 4"];
 
 export function Landing() {
   return (
-    <div className="min-h-dvh bg-surface-page text-[#333333]">
+    <div className="landing-page min-h-dvh bg-surface-page text-[#333333]">
       <header className="flex h-[65px] items-center bg-[#f5f5f5] px-6">
         <div aria-hidden="true" className="h-6 w-[72px] shrink-0 sm:w-[110px] bg-[#bfbfbf]" />
         <nav aria-label="Primary" className="ml-[283px] hidden bg-white lg:block">

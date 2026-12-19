@@ -11,7 +11,7 @@ export interface Account {
   complete: boolean;
 }
 
-// clear local demo data if a different account logs in
+// clear demo data for a different account
 export function startSession({ user, site }: Account) {
   const { account, signIn, setSite } = useSession.getState();
   if (account && account !== (user.email || user.phone)) {
@@ -28,6 +28,6 @@ export function startSession({ user, site }: Account) {
 export const signOutState = { leaving: false };
 
 export async function endServerSession() {
-  // keepalive: still sends if the tab is closed
+  // still sends if the tab is closed
   await fetch("/api/auth/logout", { method: "POST", keepalive: true }).catch(() => undefined);
 }

@@ -4,7 +4,7 @@ import { z } from "zod";
 const MAX_BYTES = 5 * 1024 * 1024;
 const bodySchema = z.object({ fileName: z.string(), size: z.number().nonnegative(), type: z.string() });
 
-// file names with "fail" get rejected, to test the error state
+// a file named "fail" is rejected, to test the error
 export async function POST(request: Request) {
   const parsed = bodySchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return NextResponse.json({ error: "Invalid request." }, { status: 400 });
