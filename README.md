@@ -7,7 +7,7 @@ Creators.app is a responsive web app where creators set up their own page and ma
 
 Sign-up and login are real: accounts are stored in Postgres with hashed passwords (see [Backend](#backend)). Bookings and availability are demo data that stays in your browser.
 
-- **Live demo:** _added after deployment_
+- **Live demo:** <https://creators-app-flame.vercel.app>
 - **Repository:** <https://github.com/devUbaid/creators-app>
 
 ## Stack
