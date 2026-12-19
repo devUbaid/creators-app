@@ -80,6 +80,23 @@ npm run lint
 - The session is a random token in an `httpOnly`, `SameSite=Lax` cookie (`Secure` over HTTPS) that lasts 30 days. The database holds only a hash of it, and logging out deletes it.
 - Request bodies are validated with Zod, queries use parameters, and database errors are not shown to the browser.
 
+## Screens
+
+| Route | Screen |
+| --- | --- |
+| `/` | Landing page, with the sign-in popup on top |
+| `/onboarding/website` | Website preview with colour and font choices |
+| `/dashboard` | Home |
+| `/dashboard/bookings` | Booking requests and upcoming calls |
+| `/dashboard/bookings/availability` | Weekly hours and days off |
+
+## Decision notes
+
+- On small screens the sidebar becomes a menu and the cards stack.
+- Sign up and login use a real database; bookings are sample data kept in the browser.
+- The sample data uses a fixed date, 5 October 2026, so the calls always show as upcoming.
+- The public booking page, call room, past calls and pricing are not built yet.
+
 ## Screenshots
 
 ### Desktop (1440 px)
